@@ -34,9 +34,8 @@
 
 
 <p align="center">
-  <a href="https://norite.studio/apps/vectorcraft"><b>StibniteVector on norite.studio</b></a> ·
-  <a href="https://norite.studio/">Norite</a> ·
-  <a href="https://norite.studio/apps">All Crafting Apps</a>
+  <a href="https://norite.studio/stibnitevector"><b>StibniteVector on norite.studio</b></a> ·
+  <a href="https://norite.studio/">Norite</a>
 </p>
 
 <br>
@@ -56,7 +55,7 @@
   <a href="#quick-start">Quick start</a> ·
   <a href="#status">Status</a> ·
   <a href="#downloads">Downloads</a> ·
-  <a href="#the-crafting-apps">The Crafting Apps</a> ·
+  <a href="#the-norite-suite">The Norite Suite</a> ·
   <a href="#license-and-credits">License</a>
 </p>
 
@@ -273,7 +272,7 @@ signed and published. Every bundled asset is listed with its licence in [`ASSETS
 
 ## Downloads
 
-**New to StibniteVector?** Download it from the [StibniteVector page on norite.studio](https://norite.studio/apps/vectorcraft). That's the easiest way to install it.
+**New to StibniteVector?** Download it from the [StibniteVector page on norite.studio](https://norite.studio/stibnitevector). That's the easiest way to install it.
 
 **Want a specific build or format?** On GitHub, the [latest release](https://github.com/Tera-Tech-Group/stibnitevector/releases/latest) has every build listed below, and [all releases](https://github.com/Tera-Tech-Group/stibnitevector/releases) has earlier versions and their notes. `<ver>` in the file names is the version number, and `SHA256SUMS.txt` lists a checksum for every file.
 
@@ -357,7 +356,7 @@ It is based on VectorCraft (MIT OR Apache-2.0). Norite does not read or migrate 
 ## License and credits
 
 StibniteVector is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
-Copyright (c) Norite. Based on VectorCraft (Copyright (c) 2026 ArtCraft Team and the VectorCraft contributors). Required notices are in [NOTICE](NOTICE).
+Copyright (c) Norite. Required notices are in [NOTICE](NOTICE), [LICENSE-MIT](LICENSE-MIT), [LICENSE-APACHE](LICENSE-APACHE), and [ASSETS.md](ASSETS.md).
 
 Bundled fonts, icons, images and other assets keep their own open licenses; each one is listed
 with its author, source and license in [ASSETS.md](ASSETS.md). Release builds also embed the
