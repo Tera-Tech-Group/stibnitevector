@@ -33,25 +33,36 @@ concurrency:
   group: print-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
-  # Desktop printing on Windows, through the suite's shared gate. Pushes to main, the weekly run and
-  # manual runs on main save the cache; pull requests restore it and never save one.
   windows:
-    # Tracks @main so suite-wide CI fixes reach every app without a PR in each repository.
-    uses: storytold/craft-common-actions/.github/workflows/gate.yml@main
-    with:
-      os: '["windows-2022"]'
-      # A run that finds no cache builds everything cold, which took 76 to 126 minutes.
-      timeout-minutes: 150
-      # As in ci.yml: test binaries without debug info or symbols, and workspace crates without
-      # line tables. A panic still names its file and line.
-      dev-strip: true
-      dev-debug: "0"
-      # As before: printing builds and tests without craft-fonts, nextest or the wasm target.
-      craft-fonts-ref: ""
-      tools: ""
-      targets: ""
-      # The test run takes every test of the app (`--bin stibnitevector --test it`). The UI crate's
-      # `tests::printps` tests use mock print services and run in ci.yml's test shards.
-      command: |
-        cargo clippy --locked -p vectorcraft --all-targets -- -D warnings
-        cargo test --locked -p vectorcraft --bin stibnitevector --test it
+    name: Desktop printing (Windows)
+    runs-on: windows-2022
+    timeout-minutes: 180
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_PROFILE_TEST_STRIP: symbols
+      CARGO_PROFILE_DEV_DEBUG: "0"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+        with:
+          toolchain: 1.100.0
+          components: clippy, rustfmt
+          targets: wasm32-unknown-unknown
+      - name: Raise the Windows commit limit
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! pwsh -NoProfile -File .github/scripts/windows-paging-file.ps1; then
+            echo "CARGO_BUILD_JOBS=2" >>"$GITHUB_ENV"
+          fi
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          shared-key: print-windows
+          save-if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+      - name: Clippy and desktop printing tests
+        run: |
+          cargo clippy --locked -p vectorcraft --all-targets -- -D warnings
+          cargo test --locked -p vectorcraft --bin stibnitevector --test it

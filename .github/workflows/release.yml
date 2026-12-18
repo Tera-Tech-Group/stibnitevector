@@ -1,6 +1,15 @@
 # Release pipeline: a push to `release` builds installers and updates the draft GitHub Release.
-# Manual runs can build without signing or publishing. There is no schedule and no ArtCraft
-# services dispatch. Flatpak OCI images are not published to ghcr.io/storytold.
+# Manual runs can build without signing or publishing. Flatpak OCI images are not published.
+#
+# Signed releases read secrets from the repository's `release` environment:
+#   Windows: WINDOWS_CERTIFICATE + WINDOWS_CERTIFICATE_PASSWORD, or all of
+#            AZURE_TENANT_ID, AZURE_CLIENT_ID, AZURE_CLIENT_SECRET,
+#            AZURE_SIGNING_ENDPOINT, AZURE_SIGNING_ACCOUNT, AZURE_CERT_PROFILE
+#   macOS:   APPLE_CERTIFICATE, APPLE_CERTIFICATE_PASSWORD, KEYCHAIN_PASSWORD,
+#            APPLE_ID, APPLE_PASSWORD, APPLE_TEAM_ID
+#   Linux:   LINUX_SIGNING_KEY (ASCII-armored OpenPGP secret key, no passphrase)
+#
+# workflow_dispatch with dry-run builds unsigned Windows x64 and ARM64 only.
 name: Release
 
 on:
@@ -13,49 +22,524 @@ on:
         type: string
         default: ""
       dry-run:
-        description: "Build without signing or publishing a release"
+        description: "Build unsigned Windows packages without signing or publishing"
         type: boolean
         default: false
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: release-${{ github.ref }}
   cancel-in-progress: false
 
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+  RUST_BACKTRACE: 1
+  CRAFT_FONTS_REF: 16bbfc3d451fad51971ca3f2a28c1e69e279b67c
+
 jobs:
-  credits:
+  version:
+    name: version
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      date: ${{ steps.version.outputs.date }}
+      prerelease: ${{ steps.version.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: version
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          if [ -n "$INPUT_VERSION" ]; then
+            version="$INPUT_VERSION"
+          else
+            version="$(awk '
+              /^\[/ { in_pkg = ($0 == "[workspace.package]"); next }
+              in_pkg && $1 == "version" { gsub(/[" ]/, "", $3); print $3; exit }
+            ' Cargo.toml)"
+          fi
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::invalid version: $version"
+            exit 1
+          fi
+          date="$(date -u +%Y-%m-%d)"
+          prerelease=false
+          case "$version" in
+            *-*) prerelease=true ;;
+          esac
+          {
+            echo "version=$version"
+            echo "date=$date"
+            echo "prerelease=$prerelease"
+          } >>"$GITHUB_OUTPUT"
+          echo "StibniteVector $version ($date, prerelease=$prerelease)"
+
+  windows:
+    name: Windows ${{ matrix.arch }}
+    needs: version
+    timeout-minutes: 180
+    runs-on: ${{ matrix.runner }}
+    environment: ${{ github.ref == 'refs/heads/release' && !(github.event_name == 'workflow_dispatch' && inputs.dry-run) && 'release' || '' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x64, target: x86_64-pc-windows-msvc, runner: windows-latest }
+          - { arch: arm64, target: aarch64-pc-windows-msvc, runner: windows-11-arm }
+    env:
+      VECTORCRAFT_VERSION: ${{ needs.version.outputs.version }}
+      VECTORCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
+      VECTORCRAFT_BUILD_SHA: ${{ github.sha }}
+      CRAFT_FONTS_REQUIRED: "1"
+    steps:
+      - name: Require signing secrets on the release branch
+        if: github.ref == 'refs/heads/release' && !(github.event_name == 'workflow_dispatch' && inputs.dry-run)
+        shell: bash
+        env:
+          WINDOWS_CERTIFICATE: ${{ secrets.WINDOWS_CERTIFICATE }}
+          WINDOWS_CERTIFICATE_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          AZURE_SIGNING_ENDPOINT: ${{ secrets.AZURE_SIGNING_ENDPOINT }}
+          AZURE_SIGNING_ACCOUNT: ${{ secrets.AZURE_SIGNING_ACCOUNT }}
+          AZURE_CERT_PROFILE: ${{ secrets.AZURE_CERT_PROFILE }}
+        run: |
+          set -euo pipefail
+          if [ -n "$WINDOWS_CERTIFICATE" ] && [ -n "$WINDOWS_CERTIFICATE_PASSWORD" ]; then
+            exit 0
+          fi
+          missing=""
+          for name in AZURE_TENANT_ID AZURE_CLIENT_ID AZURE_CLIENT_SECRET AZURE_SIGNING_ENDPOINT AZURE_SIGNING_ACCOUNT AZURE_CERT_PROFILE; do
+            [ -n "${!name}" ] || missing="$missing $name"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Windows release builds must be signed, but there is no WINDOWS_CERTIFICATE pair and these Azure Trusted Signing secrets are empty:$missing"
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check out craft-fonts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: storytold/craft-fonts
+          ref: ${{ env.CRAFT_FONTS_REF }}
+          path: craft-fonts
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+        with:
+          toolchain: 1.100.0
+          components: clippy, rustfmt
+          targets: ${{ matrix.target }}, wasm32-unknown-unknown
+      - name: Apply version override
+        if: inputs.version != ''
+        shell: bash
+        run: cargo xtask version set "$VECTORCRAFT_VERSION"
+      - name: Raise the Windows commit limit
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! pwsh -NoProfile -File .github/scripts/windows-paging-file.ps1; then
+            echo "CARGO_BUILD_JOBS=2" >>"$GITHUB_ENV"
+          fi
+      - name: Install WiX
+        shell: pwsh
+        run: |
+          dotnet tool install --global wix --version 5.0.2
+          wix extension add -g WixToolset.UI.wixext/5.0.2
+          wix extension add -g WixToolset.Util.wixext/5.0.2
+      - name: Build, sign, package
+        shell: pwsh
+        env:
+          CRAFT_ALLOW_UNSIGNED: ${{ (github.ref == 'refs/heads/release' && !(github.event_name == 'workflow_dispatch' && inputs.dry-run)) && '' || '1' }}
+          WINDOWS_CERTIFICATE: ${{ (github.ref == 'refs/heads/release' && !(github.event_name == 'workflow_dispatch' && inputs.dry-run)) && secrets.WINDOWS_CERTIFICATE || '' }}
+          WINDOWS_CERTIFICATE_PASSWORD: ${{ (github.ref == 'refs/heads/release' && !(github.event_name == 'workflow_dispatch' && inputs.dry-run)) && secrets.WINDOWS_CERTIFICATE_PASSWORD || '' }}
+          AZURE_TENANT_ID: ${{ (github.ref == 'refs/heads/release' && !(github.event_name == 'workflow_dispatch' && inputs.dry-run)) && secrets.AZURE_TENANT_ID || '' }}
+          AZURE_CLIENT_ID: ${{ (github.ref == 'refs/heads/release' && !(github.event_name == 'workflow_dispatch' && inputs.dry-run)) && secrets.AZURE_CLIENT_ID || '' }}
+          AZURE_CLIENT_SECRET: ${{ (github.ref == 'refs/heads/release' && !(github.event_name == 'workflow_dispatch' && inputs.dry-run)) && secrets.AZURE_CLIENT_SECRET || '' }}
+          AZURE_SIGNING_ENDPOINT: ${{ (github.ref == 'refs/heads/release' && !(github.event_name == 'workflow_dispatch' && inputs.dry-run)) && secrets.AZURE_SIGNING_ENDPOINT || '' }}
+          AZURE_SIGNING_ACCOUNT: ${{ (github.ref == 'refs/heads/release' && !(github.event_name == 'workflow_dispatch' && inputs.dry-run)) && secrets.AZURE_SIGNING_ACCOUNT || '' }}
+          AZURE_CERT_PROFILE: ${{ (github.ref == 'refs/heads/release' && !(github.event_name == 'workflow_dispatch' && inputs.dry-run)) && secrets.AZURE_CERT_PROFILE || '' }}
+          CRAFT_FONTS_DIR: ${{ github.workspace }}/craft-fonts
+        run: ./packaging/windows/package.ps1 -Arch ${{ matrix.arch }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-windows-${{ matrix.arch }}
+          path: dist/release/*
+          if-no-files-found: error
+
+  macos-build:
+    name: macOS compile (${{ matrix.target }})
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry-run) }}
+    needs: version
+    runs-on: macos-15
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [aarch64-apple-darwin, x86_64-apple-darwin]
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "11.0"
+      VECTORCRAFT_VERSION: ${{ needs.version.outputs.version }}
+      VECTORCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
+      VECTORCRAFT_BUILD_SHA: ${{ github.sha }}
+      CRAFT_FONTS_DIR: ${{ github.workspace }}/craft-fonts
+      CRAFT_FONTS_REQUIRED: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check out craft-fonts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: storytold/craft-fonts
+          ref: ${{ env.CRAFT_FONTS_REF }}
+          path: craft-fonts
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+        with:
+          toolchain: 1.100.0
+          components: clippy, rustfmt
+          targets: ${{ matrix.target }}, wasm32-unknown-unknown
+      - name: Apply version override
+        if: inputs.version != ''
+        run: cargo xtask version set "$VECTORCRAFT_VERSION"
+      - name: Build architecture
+        run: cargo build --release --locked --target "$TARGET" -p vectorcraft -p vectorcraft-cli
+        env:
+          TARGET: ${{ matrix.target }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: macos-binaries-${{ matrix.target }}
+          path: |
+            target/${{ matrix.target }}/release/stibnitevector
+            target/${{ matrix.target }}/release/stibnitevector-cli
+          if-no-files-found: error
+
+  macos:
+    name: macOS universal
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry-run) }}
+    needs: [version, macos-build]
+    runs-on: macos-15
+    timeout-minutes: 300
+    environment: ${{ github.ref == 'refs/heads/release' && !(github.event_name == 'workflow_dispatch' && inputs.dry-run) && 'release' || '' }}
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "11.0"
+      VECTORCRAFT_VERSION: ${{ needs.version.outputs.version }}
+      VECTORCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
+      VECTORCRAFT_BUILD_SHA: ${{ github.sha }}
+      CRAFT_FONTS_DIR: ${{ github.workspace }}/craft-fonts
+      CRAFT_FONTS_REQUIRED: "1"
+    steps:
+      - name: Require signing secrets on the release branch
+        if: github.ref == 'refs/heads/release' && !(github.event_name == 'workflow_dispatch' && inputs.dry-run)
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set -euo pipefail
+          missing=""
+          for name in APPLE_CERTIFICATE APPLE_CERTIFICATE_PASSWORD KEYCHAIN_PASSWORD APPLE_ID APPLE_PASSWORD APPLE_TEAM_ID; do
+            [ -n "${!name}" ] || missing="$missing $name"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::macOS release builds must be signed and notarized, but these secrets are empty:$missing"
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check out craft-fonts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: storytold/craft-fonts
+          ref: ${{ env.CRAFT_FONTS_REF }}
+          path: craft-fonts
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+        with:
+          toolchain: 1.100.0
+          components: clippy, rustfmt
+          targets: aarch64-apple-darwin, x86_64-apple-darwin, wasm32-unknown-unknown
+      - name: Apply version override
+        if: inputs.version != ''
+        run: cargo xtask version set "$VECTORCRAFT_VERSION"
+      - name: Import signing certificate
+        env:
+          APPLE_CERTIFICATE: ${{ (github.ref == 'refs/heads/release' && !(github.event_name == 'workflow_dispatch' && inputs.dry-run)) && secrets.APPLE_CERTIFICATE || '' }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ (github.ref == 'refs/heads/release' && !(github.event_name == 'workflow_dispatch' && inputs.dry-run)) && secrets.APPLE_CERTIFICATE_PASSWORD || '' }}
+          KEYCHAIN_PASSWORD: ${{ (github.ref == 'refs/heads/release' && !(github.event_name == 'workflow_dispatch' && inputs.dry-run)) && secrets.KEYCHAIN_PASSWORD || '' }}
+        run: bash packaging/macos/import-cert.sh
+      - name: Download Apple Silicon binaries
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: macos-binaries-aarch64-apple-darwin
+          path: target/aarch64-apple-darwin/release
+      - name: Download Intel binaries
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: macos-binaries-x86_64-apple-darwin
+          path: target/x86_64-apple-darwin/release
+      - name: Verify architecture inputs
+        run: |
+          set -euo pipefail
+          for binary in stibnitevector stibnitevector-cli; do
+            lipo "target/aarch64-apple-darwin/release/$binary" -verify_arch arm64
+            lipo "target/x86_64-apple-darwin/release/$binary" -verify_arch x86_64
+            chmod +x "target/aarch64-apple-darwin/release/$binary" "target/x86_64-apple-darwin/release/$binary"
+          done
+      - name: Build, sign, notarize
+        env:
+          APPLE_ID: ${{ (github.ref == 'refs/heads/release' && !(github.event_name == 'workflow_dispatch' && inputs.dry-run)) && secrets.APPLE_ID || '' }}
+          APPLE_PASSWORD: ${{ (github.ref == 'refs/heads/release' && !(github.event_name == 'workflow_dispatch' && inputs.dry-run)) && secrets.APPLE_PASSWORD || '' }}
+          APPLE_TEAM_ID: ${{ (github.ref == 'refs/heads/release' && !(github.event_name == 'workflow_dispatch' && inputs.dry-run)) && secrets.APPLE_TEAM_ID || '' }}
+        run: bash packaging/macos/package.sh --arch universal --skip-build
+      - name: Verify signatures and notarization
+        env:
+          APPLE_ID: ${{ (github.ref == 'refs/heads/release' && !(github.event_name == 'workflow_dispatch' && inputs.dry-run)) && secrets.APPLE_ID || '' }}
+          APPLE_PASSWORD: ${{ (github.ref == 'refs/heads/release' && !(github.event_name == 'workflow_dispatch' && inputs.dry-run)) && secrets.APPLE_PASSWORD || '' }}
+          APPLE_TEAM_ID: ${{ (github.ref == 'refs/heads/release' && !(github.event_name == 'workflow_dispatch' && inputs.dry-run)) && secrets.APPLE_TEAM_ID || '' }}
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4; do
+            if bash packaging/macos/verify.sh --arch universal; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 4 ]; then
+              exit 1
+            fi
+            echo "macOS verification failed (attempt $attempt of 4); retrying in 20 seconds" >&2
+            sleep 20
+          done
+      - name: Remove temporary keychain
+        if: always()
+        run: |
+          if [ -n "${MACOS_KEYCHAIN:-}" ]; then
+            security delete-keychain "$MACOS_KEYCHAIN" || true
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-macos-universal
+          path: dist/release/*
+          if-no-files-found: error
+
+  linux:
+    name: Linux ${{ matrix.arch }}
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry-run) }}
+    needs: version
+    timeout-minutes: 120
+    runs-on: ${{ matrix.runner }}
+    environment: ${{ github.ref == 'refs/heads/release' && !(github.event_name == 'workflow_dispatch' && inputs.dry-run) && 'release' || '' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Ubuntu 22.04 keeps glibc 2.35, which packaging/linux/package.sh targets.
+          # The label stays available through its retirement window (April 2027).
+          - { arch: x86_64, runner: ubuntu-22.04, deb: amd64 }
+          - { arch: aarch64, runner: ubuntu-22.04-arm, deb: arm64 }
+    env:
+      VECTORCRAFT_VERSION: ${{ needs.version.outputs.version }}
+      VECTORCRAFT_BUILD_DATE: ${{ needs.version.outputs.date }}
+      VECTORCRAFT_BUILD_SHA: ${{ github.sha }}
+      CRAFT_FONTS_DIR: ${{ github.workspace }}/craft-fonts
+      CRAFT_FONTS_REQUIRED: "1"
+    steps:
+      - name: Require the Linux signing key on the release branch
+        if: github.ref == 'refs/heads/release' && !(github.event_name == 'workflow_dispatch' && inputs.dry-run)
+        env:
+          LINUX_SIGNING_KEY: ${{ secrets.LINUX_SIGNING_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "$LINUX_SIGNING_KEY" ]; then
+            echo "::error::Linux release builds must be signed, but LINUX_SIGNING_KEY is empty"
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check out craft-fonts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: storytold/craft-fonts
+          ref: ${{ env.CRAFT_FONTS_REF }}
+          path: craft-fonts
+          persist-credentials: false
+      - name: Add swap
+        run: |
+          set -euo pipefail
+          sudo fallocate -l 4G /swapfile
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile >/dev/null
+          sudo swapon /swapfile
+      - name: Install build and packaging tools
+        env:
+          DEB_ARCH: ${{ matrix.deb }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential pkg-config curl ca-certificates \
+            libxkbcommon-dev libwayland-dev libx11-dev libxrandr-dev libxi-dev libxcursor-dev \
+            libxcb1-dev libgl1-mesa-dev libasound2-dev libdbus-1-dev \
+            libfontconfig1-dev libfreetype-dev \
+            desktop-file-utils appstream python3-yaml zsync rpm
+          nfpm_version=2.47.0
+          curl -fsSL -o "$RUNNER_TEMP/nfpm.deb" \
+            "https://github.com/goreleaser/nfpm/releases/download/v${nfpm_version}/nfpm_${nfpm_version}_${DEB_ARCH}.deb"
+          sudo apt-get install -y "$RUNNER_TEMP/nfpm.deb"
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+        with:
+          toolchain: 1.100.0
+          components: clippy, rustfmt
+          targets: wasm32-unknown-unknown
+      - name: Apply version override
+        if: inputs.version != ''
+        run: cargo xtask version set "$VECTORCRAFT_VERSION"
+      - name: Build and package
+        run: bash packaging/linux/package.sh
+      - name: Import the Linux signing key
+        id: linux-signing
+        if: github.ref == 'refs/heads/release' && !(github.event_name == 'workflow_dispatch' && inputs.dry-run)
+        env:
+          LINUX_SIGNING_KEY: ${{ secrets.LINUX_SIGNING_KEY }}
+        run: |
+          set -euo pipefail
+          home="$RUNNER_TEMP/release-gnupg"
+          mkdir -p "$home"
+          chmod 700 "$home"
+          printf '%s\n' "$LINUX_SIGNING_KEY" | gpg --homedir "$home" --batch --quiet --import
+          fpr="$(gpg --homedir "$home" --batch --with-colons --list-secret-keys \
+            | awk -F: '$1 == "sec" || $1 == "ssb" { usable = ($2 !~ /[erd]/ && ($12 ~ /s/ || $12 ~ /S/)) } $1 == "fpr" && usable { f = $10 } END { print f }')"
+          if [ -z "$fpr" ]; then
+            echo "::error::LINUX_SIGNING_KEY has no secret key that can sign"
+            exit 1
+          fi
+          if ! printf 'check' | gpg --homedir "$home" --batch --pinentry-mode error --local-user "$fpr" --detach-sign -o /dev/null; then
+            echo "::error::LINUX_SIGNING_KEY cannot sign without a passphrase"
+            exit 1
+          fi
+          {
+            echo "GNUPGHOME=$home"
+            echo "SIGNING_FPR=$fpr"
+          } >>"$GITHUB_ENV"
+          echo "enabled=true" >>"$GITHUB_OUTPUT"
+      - name: Sign the RPM packages
+        if: steps.linux-signing.outputs.enabled == 'true'
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          rpms=(dist/release/*.rpm)
+          if [ "${#rpms[@]}" -eq 0 ]; then
+            echo "::error::No .rpm files in dist/release to sign"
+            exit 1
+          fi
+          gpg_bin="$(command -v gpg)"
+          pubkey="$RUNNER_TEMP/rpm-signing-key.asc"
+          gpg --batch --armor --export "$SIGNING_FPR" >"$pubkey"
+          rpm --import "$pubkey"
+          export GPG_TTY="${GPG_TTY-}"
+          for pkg in "${rpms[@]}"; do
+            rpm --addsign \
+              --define "__gpg $gpg_bin" \
+              --define "_gpg_name $SIGNING_FPR" \
+              --define "_gpg_digest_algo sha256" \
+              "$pkg" >/dev/null
+            if ! rpmkeys --checksig "$pkg" 2>&1 | grep -q "signatures OK"; then
+              echo "::error::${pkg##*/} is not signed by $SIGNING_FPR"
+              rpmkeys --checksig "$pkg" 2>&1 || true
+              exit 1
+            fi
+            echo "signed ${pkg##*/}"
+          done
+      - name: Check the packages
+        run: |
+          set -euo pipefail
+          dpkg-deb --info dist/release/*.deb
+          dpkg-deb --contents dist/release/*.deb | grep -E 'usr/bin/|metainfo|applications'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-linux-${{ matrix.arch }}
+          path: dist/release/*
+          if-no-files-found: error
+
+  publish:
+    name: Draft GitHub Release
+    needs: [version, windows, macos, linux]
+    if: ${{ github.ref == 'refs/heads/release' && !(github.event_name == 'workflow_dispatch' && inputs.dry-run) && needs.version.result == 'success' && needs.windows.result == 'success' && needs.macos.result == 'success' && needs.linux.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: release
     permissions:
-      contents: read
-      pull-requests: read
-    uses: storytold/craft-common-actions/.github/workflows/refresh-contributors.yml@main
-  release:
-    needs: credits
-    # Intentionally tracked at @main so shared release fixes propagate.
-    uses: storytold/craft-common-actions/.github/workflows/release.yml@main
-    with:
-      dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry-run }}
-      app-name: stibnitevector
-      app-title: StibniteVector
-      macos-runner: macos-15
-      macos-split-build: true
-      craft-fonts-ref: 16bbfc3d451fad51971ca3f2a28c1e69e279b67c
-      version: ${{ inputs.version }}
-      contributors-artifact: ${{ needs.credits.outputs.artifact-name }}
-    secrets:
-      APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
-      APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
-      KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
-      APPLE_ID: ${{ secrets.APPLE_ID }}
-      APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
-      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-      WINDOWS_CERTIFICATE: ${{ secrets.WINDOWS_CERTIFICATE }}
-      WINDOWS_CERTIFICATE_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
-      AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
-      AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
-      AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
-      AZURE_SIGNING_ENDPOINT: ${{ secrets.AZURE_SIGNING_ENDPOINT }}
-      AZURE_SIGNING_ACCOUNT: ${{ secrets.AZURE_SIGNING_ACCOUNT }}
-      AZURE_CERT_PROFILE: ${{ secrets.AZURE_CERT_PROFILE }}
-      LINUX_SIGNING_KEY: ${{ secrets.LINUX_SIGNING_KEY }}
+      contents: write
+    steps:
+      - name: Download release packages
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: release-*
+          path: dist/release
+          merge-multiple: true
+      - name: Write checksums
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+          LINUX_SIGNING_KEY: ${{ secrets.LINUX_SIGNING_KEY }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq gnupg
+          cd dist/release
+          sha256sum -- * >"$RUNNER_TEMP/SHA256SUMS.txt"
+          mv "$RUNNER_TEMP/SHA256SUMS.txt" SHA256SUMS.txt
+          if [ -n "${LINUX_SIGNING_KEY:-}" ]; then
+            home="$RUNNER_TEMP/release-gnupg"
+            mkdir -p "$home"
+            chmod 700 "$home"
+            printf '%s\n' "$LINUX_SIGNING_KEY" | gpg --homedir "$home" --batch --quiet --import
+            fpr="$(gpg --homedir "$home" --batch --with-colons --list-secret-keys \
+              | awk -F: '$1 == "fpr" { print $10; exit }')"
+            gpg --homedir "$home" --batch --pinentry-mode error --local-user "$fpr" \
+              --armor --detach-sign --output SHA256SUMS.txt.asc SHA256SUMS.txt
+          fi
+          {
+            echo "StibniteVector ${VERSION}"
+            echo
+            echo "Draft release built from ${GITHUB_SHA}."
+          } >"$RUNNER_TEMP/notes.md"
+      - name: Update the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.version.outputs.version }}
+          PRERELEASE: ${{ needs.version.outputs.prerelease }}
+        run: |
+          set -euo pipefail
+          tag="v$VERSION"
+          shopt -s nullglob
+          files=(dist/release/*)
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "::error::no release files to publish"
+            exit 1
+          fi
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" --clobber "${files[@]}"
+          else
+            extra=()
+            if [ "$PRERELEASE" = true ]; then
+              extra+=(--prerelease)
+            fi
+            gh release create "$tag" --draft --target "$GITHUB_SHA" \
+              --title "StibniteVector $VERSION" --notes-file "$RUNNER_TEMP/notes.md" \
+              "${extra[@]}" "${files[@]}"
+          fi
+          echo "Updated draft $tag." >>"$GITHUB_STEP_SUMMARY"

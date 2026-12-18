@@ -16,12 +16,25 @@ concurrency:
 jobs:
   package:
     runs-on: windows-latest
+    timeout-minutes: 180
+    env:
+      CRAFT_ALLOW_UNSIGNED: "1"
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
         with:
           toolchain: 1.100.0
-          targets: x86_64-pc-windows-msvc
+          components: clippy, rustfmt
+          targets: x86_64-pc-windows-msvc, wasm32-unknown-unknown
+      - name: Raise the Windows commit limit
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! pwsh -NoProfile -File .github/scripts/windows-paging-file.ps1; then
+            echo "CARGO_BUILD_JOBS=2" >>"$GITHUB_ENV"
+          fi
       - name: Install WiX
         shell: pwsh
         run: |
@@ -49,7 +62,7 @@ jobs:
           if ($zips[0].FullName -ne (Resolve-Path -LiteralPath $zip).Path) { throw "zip path is not $zip" }
           "msi=$msi" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           "zip=$zip" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: stibnitevector-windows-x64
           path: |

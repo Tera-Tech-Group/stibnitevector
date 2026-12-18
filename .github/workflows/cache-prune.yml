@@ -1,11 +1,8 @@
 name: Cache prune
 
-# Keeps one rolling gate entry on main, so the repository stays within its 10 GB Actions cache
-# budget, where GitHub evicts entries a run still needs. Each main CI attempt's `cache warm` leg
-# saves a new rolling entry; this deletes the entry it replaced once the attempt ends. It runs once
-# after every attempt, re-runs of failed jobs and canceled runs included (craft-common-actions
-# actions/cache-prune). It also starts print.yml on main when main has no Desktop printing cache
-# entry for pull requests to restore.
+# After CI on main, drop leftover rolling cache keys from the previous gate, keeping the newest
+# match, and start print.yml on main when main has no Desktop printing cache entry for pull
+# requests to restore.
 on:
   workflow_run:
     workflows: [CI]
@@ -34,13 +31,28 @@ jobs:
         uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
         with:
           egress-policy: audit
-      # The gate's `cache replace` job (ci.yml's `cache-replace`) deletes the replaced rolling entry
-      # as soon as the new one is saved; this pass deletes the other replaced entries and any rolling
-      # entry that job missed, and skips an entry that is already gone. A failed pass warns; the next
-      # run's prune deletes what it missed.
+      # Keep the newest leftover rolling key and delete the older ones. A failed pass warns; the
+      # next run's prune deletes what it missed.
       - name: Prune replaced cache entries
-        uses: storytold/craft-common-actions/actions/cache-prune@main
         continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mapfile -t rows < <(gh api --paginate "repos/$REPO/actions/caches?per_page=100" \
+            --jq '.actions_caches[] | select(.key | test("v2-rust-gate-crates-Linux-x64")) | [.created_at, (.id | tostring)] | @tsv' \
+            | sort)
+          if [ "${#rows[@]}" -le 1 ]; then
+            echo "No older rolling cache entries to prune."
+            exit 0
+          fi
+          last=$((${#rows[@]} - 1))
+          for ((i = 0; i < last; i++)); do
+            id="${rows[$i]#*$'\t'}"
+            echo "Deleting cache $id"
+            gh api -X DELETE "repos/$REPO/actions/caches/$id" >/dev/null
+          done
       # Pull requests' Desktop printing runs restore main's Windows gate entry, and only a run of
       # print.yml on main saves one. When GitHub has evicted that entry, this starts print.yml on
       # main, unless a run of it is queued or in progress or one already ran on main's head commit.
