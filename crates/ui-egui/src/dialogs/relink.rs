@@ -359,7 +359,7 @@ mod tests {
 
     /// A fresh folder with the PNG files `names` → (app with a document, folder).
     fn setup(name: &str, names: &[&str]) -> (VectorcraftApp, std::path::PathBuf) {
-        let dir = std::env::temp_dir().join(format!("vectorcraft-relink-{name}-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("stibnitevector-relink-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(dir.join("new")).unwrap();
         for n in names {

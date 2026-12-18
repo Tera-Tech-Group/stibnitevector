@@ -7,7 +7,7 @@ short="${3%%-*}"
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 stage() {
-  local kind="$1" binary="$2" name="VectorCraft$1"
+  local kind="$1" binary="$2" name="StibniteVector$1"
   local contents="$app/Contents/PlugIns/$name.appex/Contents"
   mkdir -p "$contents/MacOS"
   cp "$bins/$binary" "$contents/MacOS/$name"

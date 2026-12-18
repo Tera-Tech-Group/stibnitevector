@@ -493,7 +493,7 @@ fn every_pdf_leaves_out_an_image_that_cant_be_decoded() {
     // Export for Screens, a native file carrying a PDF, and the PDF that Copy offers are written.
     let r = s.execute("document.exportForScreens", &json!({"formats": [{"format": "pdf"}]})).unwrap();
     assert_eq!(drawn(&b64(&r["files"][0])), [false]);
-    assert!(s.execute("file.saveCopy", &json!({"format": "vectorcraft", "pdfCompatible": true})).is_ok());
+    assert!(s.execute("file.saveCopy", &json!({"format": "stibnitevector", "pdfCompatible": true})).is_ok());
     s.execute("select.set", &json!({"ids": [cut.0]})).unwrap();
     s.execute("edit.copy", &json!({})).unwrap();
     assert!(b64(&s.execute("clipboard.exportPdf", &json!({})).unwrap()).starts_with(b"%PDF"));

@@ -71,7 +71,7 @@ fn native_help_and_app_menus_keep_community_routes_on_home() {
     assert!(menus::home_showing(&m.app));
     let layout = mac_layout(&m.app.menus.bar, &menus::native::options());
     let help = layout.bar.menus.iter().find(|menu| menu.role == MenuRole::Help).expect("the Help menu");
-    for id in ["help.discord", "help.website", "help.appPage", "help.github"] {
+    for id in ["help.website", "help.appPage", "help.docs"] {
         assert!(help.children.iter().any(|row| matches!(row, Node::Item(item) if item.command.id == id)), "{id} is in Help");
     }
     let app = layout.bar.menus.iter().find(|menu| menu.role == MenuRole::App).expect("the app menu");

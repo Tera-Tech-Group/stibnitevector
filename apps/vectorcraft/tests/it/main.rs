@@ -12,10 +12,10 @@ mod help;
 
 /// Nextest relocates archived binaries; Cargo's compile-time path still names the build runner.
 fn bin() -> std::path::PathBuf {
-    std::env::var_os("NEXTEST_BIN_EXE_vectorcraft")
-        .or_else(|| std::env::var_os("CARGO_BIN_EXE_vectorcraft"))
+    std::env::var_os("NEXTEST_BIN_EXE_stibnitevector")
+        .or_else(|| std::env::var_os("CARGO_BIN_EXE_stibnitevector"))
         .map(std::path::PathBuf::from)
-        .unwrap_or_else(|| env!("CARGO_BIN_EXE_vectorcraft").into())
+        .unwrap_or_else(|| env!("CARGO_BIN_EXE_stibnitevector").into())
 }
 
 /// Waits for `child`, spawned with piped stdout and stderr, to exit and returns its output. Both

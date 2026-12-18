@@ -453,7 +453,7 @@ fn native_save_and_open_keep_the_role_table_and_the_roles() {
     s.execute("swatch.new", &json!({"name": "Die", "color": {"model": "cmyk", "c": 0, "m": 0.8, "y": 0.2, "k": 0}, "spot": true})).unwrap();
     s.execute("addon.packaging.setRoleSwatch", &json!({"role": "cut", "swatch": "Die"})).unwrap();
     set_role(&mut s, json!({"role": "cut", "ids": [a.0]}));
-    let saved = s.execute("document.export", &json!({"format": "vectorcraft"})).unwrap();
+    let saved = s.execute("document.export", &json!({"format": "stibnitevector"})).unwrap();
     s.execute("document.open", &json!({"name": "box.vectorcraft", "dataBase64": saved["dataBase64"]})).unwrap();
     assert_eq!(s.doc().unwrap().doc.unknown.get("packagingRoles").unwrap()["cut"], json!("Die"));
     s.execute("select.none", &json!({})).unwrap();

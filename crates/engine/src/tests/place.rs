@@ -328,7 +328,7 @@ fn a_file_read_apart_from_the_session_places_as_file_place_does() {
     let mut src = Session::new();
     src.execute("file.new", &json!({"width": 100, "height": 50})).unwrap();
     src.execute("shape.rectangle", &json!({"x": 5, "y": 5, "width": 20, "height": 10})).unwrap();
-    let (pdf, native, eps) = (serialize(&mut src, "pdf"), serialize(&mut src, "vectorcraft"), eps_of(&mut src));
+    let (pdf, native, eps) = (serialize(&mut src, "pdf"), serialize(&mut src, "stibnitevector"), eps_of(&mut src));
     // SVG is serialized as text.
     let svg = src.execute("document.serialize", &json!({"format": "svg"})).unwrap()["text"].as_str().unwrap().as_bytes().to_vec();
     let dxf = serialize(&mut src, "dxf");
@@ -699,7 +699,7 @@ fn pdf_pages_and_native_artboards_place_as_clipped_groups() {
     let b1 = src.doc().unwrap().doc.artboards[1].rect;
     src.execute("shape.rectangle", &json!({"x": b1.x0 + 5.0, "y": 5, "width": 20, "height": 10})).unwrap();
     let pdf = serialize(&mut src, "pdf");
-    let native = serialize(&mut src, "vectorcraft");
+    let native = serialize(&mut src, "stibnitevector");
     let mut s = session();
     for (name, bytes) in [("two.pdf", &pdf), ("two.vectorcraft", &native)] {
         let r = place(&mut s, name, bytes, json!({"page": 2}));
@@ -724,7 +724,7 @@ fn bounding_native_placement_measures_aligned_point_type() {
         let shown = vectorcraft_render::encode::art_bounds(&src.doc().unwrap().doc).unwrap();
         let width = node(&src, &square).geometric_bounds().unwrap().width();
         assert!(close(shown.width(), width), "the {justify}-aligned text starts inside the square");
-        let native = serialize(&mut src, "vectorcraft");
+        let native = serialize(&mut src, "stibnitevector");
 
         let mut placed = session();
         let r = place(&mut placed, "aligned.vectorcraft", &native, json!({"crop": "bounding", "link": false}));
@@ -741,7 +741,7 @@ fn bounding_native_placement_measures_aligned_point_type() {
 fn bounding_box_placement_measures_only_the_art_that_shows() {
     let (mut src, shown) = group_with_a_hidden_member();
     let eps = eps_of(&mut src);
-    let native = serialize(&mut src, "vectorcraft");
+    let native = serialize(&mut src, "stibnitevector");
     let svg = br#"<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><g><rect x="20" y="20" width="40" height="40"/><rect x="100" y="100" width="170" height="42" style="display:none"/></g></svg>"#;
     // The sample's group `Pair` has a hidden member 42 pt tall; what shows is 170 × 40 pt.
     let sample = vectorcraft_testkit::ai::eps(&vectorcraft_testkit::ai::sample_data(), vectorcraft_testkit::ai::page_ps());
@@ -807,7 +807,7 @@ fn bounding_box_placement_counts_a_drop_shadow() {
     let export = vectorcraft_render::encode::art_bounds(&src.doc().unwrap().doc).unwrap();
     assert!(export.width() > square.width() + 7.0, "{export:?}");
     let eps = eps_of(&mut src);
-    let native = serialize(&mut src, "vectorcraft");
+    let native = serialize(&mut src, "stibnitevector");
     let cases: [(&str, &[u8]); 2] = [("shadow.eps", &eps), ("shadow.vectorcraft", &native)];
     for (name, bytes) in cases {
         let mut s = session();
@@ -843,7 +843,7 @@ fn a_placed_symbol_instance_is_measured_by_its_art() {
 fn crop_placement_keeps_the_artboard_with_a_hidden_member() {
     let (mut src, _) = group_with_a_hidden_member();
     let eps = eps_of(&mut src);
-    let native = serialize(&mut src, "vectorcraft");
+    let native = serialize(&mut src, "stibnitevector");
     let svg = br#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><g><rect x="20" y="20" width="40" height="40"/><rect x="100" y="100" width="170" height="42" style="display:none"/></g></svg>"#;
     let cases: [(&str, &[u8]); 3] = [("pair.eps", &eps), ("pair.vectorcraft", &native), ("pair.svg", svg)];
     for (name, bytes) in cases {
@@ -868,7 +868,7 @@ fn a_group_whose_only_part_on_the_artboard_is_hidden_is_left_out() {
     let ghost = src.execute("shape.rectangle", &json!({"x": 300, "y": 200, "width": 20, "height": 20})).unwrap()["id"].clone();
     src.execute("object.hide", &json!({"ids": [ghost]})).unwrap();
     let eps = eps_of(&mut src);
-    let native = serialize(&mut src, "vectorcraft");
+    let native = serialize(&mut src, "stibnitevector");
     let cases: [(&str, &[u8]); 2] = [("parts.eps", &eps), ("parts.vectorcraft", &native)];
     for (name, bytes) in cases {
         let mut s = session();
@@ -891,7 +891,7 @@ fn placed_art_brings_its_symbols_and_swatches_renaming_on_conflict() {
     src.execute("paint.setFill", &json!({"swatch": "Brand"})).unwrap();
     src.execute("shape.ellipse", &json!({"x": 50, "y": 10, "width": 20, "height": 20})).unwrap();
     src.execute("symbol.new", &json!({"name": "Star"})).unwrap();
-    let bytes = serialize(&mut src, "vectorcraft");
+    let bytes = serialize(&mut src, "stibnitevector");
     // The document: its own, different "Brand" and "Star".
     let mut s = session();
     s.execute("swatch.new", &json!({"name": "Brand", "color": "#00ff00", "global": true})).unwrap();
@@ -940,7 +940,7 @@ fn placed_art_brings_its_symbols_and_patterns_with_ids_of_the_documents_own() {
     let tile = src.doc().unwrap().selection.objects[0];
     src.execute("object.pattern.make", &json!({"ids": [tile.0], "edit": false, "name": "Dots"})).unwrap();
     src.execute("paint.setFill", &json!({"ids": [tile.0], "swatch": "Dots"})).unwrap();
-    let bytes = serialize(&mut src, "vectorcraft");
+    let bytes = serialize(&mut src, "stibnitevector");
     // The document's objects take the same ids the file's do.
     let mut s = session();
     for x in [0, 20, 40, 60] {
@@ -967,7 +967,7 @@ fn placing_the_same_art_again_shares_its_symbols_and_patterns() {
     let tile = src.doc().unwrap().selection.objects[0];
     src.execute("object.pattern.make", &json!({"ids": [tile.0], "edit": false, "name": "Dots"})).unwrap();
     src.execute("paint.setFill", &json!({"ids": [tile.0], "swatch": "Dots"})).unwrap();
-    let bytes = serialize(&mut src, "vectorcraft");
+    let bytes = serialize(&mut src, "stibnitevector");
     let mut s = session();
     let counts = |s: &Session| {
         let doc = &s.doc().unwrap().doc;
@@ -993,7 +993,7 @@ fn placed_art_does_not_share_a_symbol_whose_pattern_moves() {
     src.execute("object.pattern.make", &json!({"ids": [tile.0], "edit": false, "name": "Dots"})).unwrap();
     src.execute("paint.setFill", &json!({"ids": [tile.0], "swatch": "Dots"})).unwrap();
     src.execute("symbol.new", &json!({"name": "Star", "ids": [tile.0]})).unwrap();
-    let bytes = serialize(&mut src, "vectorcraft");
+    let bytes = serialize(&mut src, "stibnitevector");
     let mut s = session();
     place(&mut s, "logo.vectorcraft", &bytes, json!({}));
     // The document's "Dots" changes; its "Star" still matches the file's.
@@ -1033,7 +1033,7 @@ fn placed_art_brings_its_brushes_renaming_on_conflict() {
     src.execute("brush.apply", &json!({"name": "Nib"})).unwrap();
     src.execute("shape.rectangle", &json!({"x": 50, "y": 10, "width": 20, "height": 20})).unwrap();
     src.execute("brush.apply", &json!({"name": "Charcoal"})).unwrap();
-    let bytes = serialize(&mut src, "vectorcraft");
+    let bytes = serialize(&mut src, "stibnitevector");
     let brushes = |n: &Node| {
         let mut names = vec![];
         n.walk(&mut |c| names.extend(c.appearance.stroke().and_then(|st| st.brush.clone())));
@@ -1057,7 +1057,7 @@ fn placed_art_brings_its_brushes_renaming_on_conflict() {
     src.execute("brush.new", &json!({"type": "calligraphic", "name": "Nib 2", "params": {"angle": 40, "roundness": 50, "size": 5}})).unwrap();
     src.execute("shape.rectangle", &json!({"x": 90, "y": 10, "width": 20, "height": 20})).unwrap();
     src.execute("brush.apply", &json!({"name": "Nib 2"})).unwrap();
-    let bytes = serialize(&mut src, "vectorcraft");
+    let bytes = serialize(&mut src, "stibnitevector");
     let mut s = session();
     s.execute("brush.new", &json!({"type": "calligraphic", "name": "Nib", "params": {"angle": 90, "roundness": 100, "size": 2}})).unwrap();
     let r = place(&mut s, "art.vectorcraft", &bytes, json!({"crop": "bounding"}));
@@ -1130,7 +1130,7 @@ fn a_placed_brush_whose_art_uses_a_renamed_image_is_copied() {
         })
         .unwrap();
         s.execute("brush.apply", &json!({"name": "Speck"})).unwrap();
-        serialize(&mut s, "vectorcraft")
+        serialize(&mut s, "stibnitevector")
     };
     let mut s = session();
     let first = place(&mut s, "one.vectorcraft", &file(0), json!({"crop": "bounding"}));
@@ -1219,7 +1219,7 @@ fn info_reports_size_resolution_colour_mode_and_link() {
     assert_eq!((thumb.width(), thumb.height()), (16, 8));
     assert!(top_children(&s).is_empty(), "info places nothing");
     // A path is linked by default.
-    let path = std::env::temp_dir().join(format!("vectorcraft-place-{}.png", std::process::id()));
+    let path = std::env::temp_dir().join(format!("stibnitevector-place-{}.png", std::process::id()));
     std::fs::write(&path, &gray).unwrap();
     let path = path.to_string_lossy().to_string();
     let r = s.execute("file.place", &json!({"path": path})).unwrap();
@@ -1394,7 +1394,7 @@ fn hpgl_cursor_click_params_use_at_only_for_plot_clicks() {
 /// one it links to, is not read then. One loaded outside any roots places as before.
 #[test]
 fn the_place_cursor_places_within_the_roots_it_was_loaded_in() {
-    let base = std::env::temp_dir().join(format!("vectorcraft-place-roots-{}", std::process::id()));
+    let base = std::env::temp_dir().join(format!("stibnitevector-place-roots-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&base);
     std::fs::create_dir_all(base.join("in")).unwrap();
     let outside = base.join("outside.png");

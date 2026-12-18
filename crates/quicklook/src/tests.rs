@@ -112,7 +112,7 @@ fn streaming_preview_stops_at_the_end_of_the_requested_blob() {
 #[test]
 fn files_from_before_the_rename_and_older_versions_have_thumbnails() {
     let text = String::from_utf8(saved(Some(png(64, 32)), false)).unwrap();
-    let legacy = text.replacen("\"format\":\"vectorcraft\"", "\"format\":\"drawcraft\"", 1);
+    let legacy = text.replacen("\"format\":\"stibnitevector\"", "\"format\":\"drawcraft\"", 1);
     let expected = Picture { width: 128, height: 64, rgba: [200, 30, 60, 255].repeat(128 * 64) };
     assert_eq!(thumbnail(legacy.as_bytes(), 128.0, 128.0).unwrap(), expected);
     for version in 1..VERSION {
@@ -147,7 +147,7 @@ fn files_without_anything_to_show_are_errors() {
     let newer = text.replacen(&format!("\"version\":{VERSION}"), "\"version\":99", 1);
     let e = thumbnail(newer.as_bytes(), 128.0, 128.0).unwrap_err();
     assert!(matches!(e, QuickLookError::Format(FormatError::TooNew(99))), "{e}");
-    for junk in [&b""[..], b"{}", b"not a document", b"\x1f\x8b\x08\x00junk", b"{\"format\":\"vectorcraft\",\"version\":4,\"preview\":7}"] {
+    for junk in [&b""[..], b"{}", b"not a document", b"\x1f\x8b\x08\x00junk", b"{\"format\":\"stibnitevector\",\"version\":4,\"preview\":7}"] {
         assert!(thumbnail(junk, 128.0, 128.0).is_err(), "{junk:?}");
     }
     // Bytes that aren't a PNG, and a PNG larger than the reader decodes.
@@ -192,7 +192,7 @@ fn thumbnails_scale_the_large_preview_down() {
         assert_eq!(t.rgba[..4], [200, 30, 60, 255]);
     }
     let whole = thumbnail(&bytes, f64::from(side), f64::from(side)).unwrap();
-    assert_eq!((whole.width, whole.height), (side, side / 2), "the largest preview VectorCraft saves decodes whole");
+    assert_eq!((whole.width, whole.height), (side, side / 2), "the largest preview StibniteVector saves decodes whole");
 }
 
 #[test]

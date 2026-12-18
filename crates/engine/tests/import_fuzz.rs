@@ -827,7 +827,7 @@ fn arb_svg_attr() -> impl Strategy<Value = String> {
         "stroke",
         "stop-color",
         "mask-type",
-        "data-vectorcraft-mask",
+        "data-stibnitevector-mask",
         "href",
         "baseline-shift",
         "word-spacing",
@@ -2282,7 +2282,7 @@ fn raster_samples() -> Vec<(&'static str, Vec<u8>)> {
     let gray =
         vectorcraft_testkit::tiff::Tiff { width: 5, height: 3, photometric: 1, bits: 16, extra: &[2], planar: true, ppi: None, channels: &gray };
     out.push(("planar-gray.tif", vectorcraft_testkit::tiff::tiff(&gray)));
-    // A layered PSD with transparency (as VectorCraft exports it), and a PackBits PSB by hand.
+    // A layered PSD with transparency (as StibniteVector exports it), and a PackBits PSB by hand.
     let mut s = rich_session();
     let r = s.execute("document.export", &json!({"format": "psd", "ppi": 2})).unwrap();
     out.push(("a.psd", vectorcraft_format::base64_decode(r["dataBase64"].as_str().unwrap()).unwrap()));
@@ -3102,7 +3102,7 @@ proptest! {
 
     #[test]
     fn mutated_pdf_presets_never_panic(cut in 0usize..20_000, edits in prop::collection::vec(arb_edit(), 0..10)) {
-        let text = saved("pdf.preset.export", json!({"names": ["VectorCraft Default", "Smallest File Size", "PDF/X-4:2010"]}));
+        let text = saved("pdf.preset.export", json!({"names": ["StibniteVector Default", "Smallest File Size", "PDF/X-4:2010"]}));
         pdf_presets("mutated pdf presets", &mutate_text(&text, cut, &edits))?;
     }
 }
@@ -3739,7 +3739,7 @@ fn the_cmyk_images_fixture_reads_its_inks_and_mask() {
 /// PostScript is read.
 fn foreign_eps_sample() -> Vec<u8> {
     let mut bytes = eps_sample();
-    let marker = b"%VectorCraft_BeginData: native";
+    let marker = b"%StibniteVector_BeginData: native";
     let at = bytes.windows(marker.len()).position(|w| w == marker).unwrap();
     bytes[at + marker.len() - 1] = b'x';
     bytes

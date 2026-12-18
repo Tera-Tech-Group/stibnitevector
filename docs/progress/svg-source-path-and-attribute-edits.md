@@ -1,6 +1,6 @@
 The SVG Source panel applies edits to ordinary path data, SVG IDs, and classes as one undo step.
 `document.editSvgSource` requires the drawing's identity for drafts. Recorded edits use `{recorded}` by itself.
-ID edits reject the reserved `vectorcraft-id-` prefix and changes that would break same-document fragment links.
+ID edits reject the reserved `stibnitevector-id-` prefix and changes that would break same-document fragment links.
 A Layer Names export preserves explicit IDs that look like Unique export IDs when reopened.
 A draft can assign up to 128 classes per object, each up to 256 bytes. SVG import keeps up to 128 distinct classes
 per element. Synthetic text outlines have no editable path marker. Restoring the draft to the original source

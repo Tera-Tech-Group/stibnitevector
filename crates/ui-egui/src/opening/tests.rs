@@ -38,7 +38,7 @@ fn synchronous_and_background_pdf_open_honor_embedded_font_preferences_and_overr
     glyph.outline.line_to((500.0, 700.0));
     glyph.outline.line_to((0.0, 700.0));
     glyph.outline.close_path();
-    let info = FileFontInfo { family: "VectorCraftUIOpenPreference".into(), style: "Regular".into(), ..Default::default() };
+    let info = FileFontInfo { family: "StibniteVectorUIOpenPreference".into(), style: "Regular".into(), ..Default::default() };
     let font_bytes = build_file_font(&info, &[glyph]).unwrap();
     let mut hex = String::with_capacity(font_bytes.len() * 2);
     for b in font_bytes {
@@ -47,11 +47,11 @@ fn synchronous_and_background_pdf_open_honor_embedded_font_preferences_and_overr
     let n = first_extra(1);
     let page = PdfPage { resources: format!("/Font << /F1 {n} 0 R >>"), ..PdfPage::new(100.0, 100.0, "BT /F1 24 Tf 10 40 Td (x) Tj ET") };
     let font = format!(
-        "<< /Type /Font /Subtype /TrueType /BaseFont /ABCDEF+VectorCraftUIOpenPreference /FirstChar 120 /LastChar 120 /Widths [600] /Encoding /WinAnsiEncoding /FontDescriptor {} 0 R >>",
+        "<< /Type /Font /Subtype /TrueType /BaseFont /ABCDEF+StibniteVectorUIOpenPreference /FirstChar 120 /LastChar 120 /Widths [600] /Encoding /WinAnsiEncoding /FontDescriptor {} 0 R >>",
         n + 1
     );
     let descriptor = format!(
-        "<< /Type /FontDescriptor /FontName /ABCDEF+VectorCraftUIOpenPreference /Flags 34 /FontBBox [0 -200 500 900] /ItalicAngle 0 /Ascent 900 /Descent -200 /CapHeight 700 /StemV 80 /FontFile2 {} 0 R >>",
+        "<< /Type /FontDescriptor /FontName /ABCDEF+StibniteVectorUIOpenPreference /Flags 34 /FontBBox [0 -200 500 900] /ItalicAngle 0 /Ascent 900 /Descent -200 /CapHeight 700 /StemV 80 /FontFile2 {} 0 R >>",
         n + 2
     );
     let program = format!("<< /Length {} /Filter /ASCIIHexDecode >>\nstream\n{hex}>\nendstream", hex.len() + 1);
@@ -678,7 +678,7 @@ fn a_file_read_off_the_ui_thread_opens_as_one_read_at_once() {
     assert_eq!((st.path.as_deref(), st.doc.artboards[0].rect.width()), (Some("/art/Poster.vectorcraft"), 120.0));
     assert_eq!(app.ui.recent_files.first().map(String::as_str), Some("/art/Poster.vectorcraft"));
     // A file that can't be read: reported, nothing opened, not a recent file.
-    start(&mut app, "/art/Broken.vectorcraft", b"{\"format\":\"vectorcraft\"".to_vec());
+    start(&mut app, "/art/Broken.vectorcraft", b"{\"format\":\"stibnitevector\"".to_vec());
     open_ready(&mut app);
     assert_eq!(app.session.documents().len(), before + 1);
     assert!(app.ui.status.starts_with("Couldn't open Broken.vectorcraft"), "{}", app.ui.status);
@@ -972,7 +972,7 @@ fn a_pdf_being_opened_counts_its_pages_in_the_progress_window() {
     assert_eq!(app.session.doc().unwrap().doc.artboards.len(), 4);
     start(&mut app, "/art/Big.vectorcraft", bytes("Big"));
     wait_read(&mut app);
-    assert_eq!(app.opening.pending[0].pages.counts(), None, "a VectorCraft document reports no pages");
+    assert_eq!(app.opening.pending[0].pages.counts(), None, "a StibniteVector document reports no pages");
     age(&mut app);
     progress(&mut app, &ctx);
     let texts = progress(&mut app, &ctx);

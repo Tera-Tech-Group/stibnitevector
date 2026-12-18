@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local regression checks for VectorCraft nightly workflow and signing-policy contracts."""
+"""Local regression checks for StibniteVector nightly workflow and signing-policy contracts."""
 import copy
 from decimal import Decimal
 import io
@@ -29,11 +29,11 @@ def security_bound_problem(maximum):
         return "the security bound stays A..E"
     return None
 
-APP_NAME = "vectorcraft"
-PRODUCER_WORKFLOW_NAME = "VectorCraft unsigned nightly"
+APP_NAME = "stibnitevector"
+PRODUCER_WORKFLOW_NAME = "StibniteVector unsigned nightly"
 
 NIGHTLY_PLATFORMS = ("windows-x86_64", "linux-x86_64", "macos-aarch64")
-# The pinned shared registry enables Windows, Linux and macOS for VectorCraft.
+# The pinned shared registry enables Windows, Linux and macOS for StibniteVector.
 SIGNER_SECRETS = {
     "AZURE_CERT_PROFILE", "AZURE_CLIENT_ID", "AZURE_CLIENT_SECRET", "AZURE_SIGNING_ACCOUNT",
     "AZURE_SIGNING_ENDPOINT", "AZURE_TENANT_ID", "LINUX_SIGNING_KEY", "APPLE_CERTIFICATE",
@@ -72,7 +72,7 @@ def assert_nightly_serialization(source):
         if "#" in value:
             raise ValueError("malformed nightly concurrency entry")
         values[row[1]] = value.rstrip()
-    if values != {"group": "vectorcraft-nightly-release", "cancel-in-progress": "false"}:
+    if values != {"group": "stibnitevector-nightly-release", "cancel-in-progress": "false"}:
         raise ValueError("nightly serialization must use its stable group and no cancellation")
 
 
@@ -275,8 +275,8 @@ class TrustedSourcePreparation(unittest.TestCase):
             ("cancel-in-progress: false", "cancel-in-progress: true"),
             ("cancel-in-progress: false", "cancel-in-progress: ${{ github.event_name == 'push' }}"),
             ("cancel-in-progress: false\n", ""),
-            ("group: vectorcraft-nightly-release", "group: ${{ github.run_id }}"),
-            ("group: vectorcraft-nightly-release", "group: release-${{ github.ref }}"),
+            ("group: stibnitevector-nightly-release", "group: ${{ github.run_id }}"),
+            ("group: stibnitevector-nightly-release", "group: release-${{ github.ref }}"),
             ("concurrency:\n", "concurrency: ${{ github.run_id }}\n"),
             ("concurrency:\n", "  concurrency:\n"),
         ):
@@ -377,10 +377,10 @@ class NightlyEnabledCallers(unittest.TestCase):
     """Producer and signer run only in their exact context, for the reviewed manual actor."""
 
     GUARDS = {
-        "nightly.yml": "github.repository == 'storytold/vectorcraft' && github.ref == 'refs/heads/main' && "
+        "nightly.yml": "github.repository == 'storytold/stibnitevector' && github.ref == 'refs/heads/main' && "
                        "github.ref_type == 'branch' && (github.event_name == 'schedule' || "
                        "github.event_name == 'workflow_dispatch')",
-        "nightly-sign.yml": "github.repository == 'storytold/vectorcraft' && github.event_name == 'workflow_dispatch' && "
+        "nightly-sign.yml": "github.repository == 'storytold/stibnitevector' && github.event_name == 'workflow_dispatch' && "
                             "github.ref == 'refs/heads/nightly-signer' && github.ref_type == 'branch'",
     }
 
@@ -453,7 +453,7 @@ class NightlyInstalledPolicy(unittest.TestCase):
                     "max_artifact_bytes", "platforms"}
         self.assertEqual(set(self.policy), expected)
         self.assertEqual(self.policy["schema"], "craft-nightly-release-policy/v3")
-        self.assertEqual(self.policy["repository"], "storytold/vectorcraft")
+        self.assertEqual(self.policy["repository"], "storytold/stibnitevector")
         self.assertEqual(self.policy["release_branch"], SIGNER_BRANCH,
                          "the signer runs on its dedicated branch")
         self.assertIs(type(self.policy["repository_id"]), int)
@@ -491,7 +491,7 @@ class NightlyInstalledPolicy(unittest.TestCase):
         candidate = self.policy["candidate_policy"]
         self.assertEqual(set(candidate), {"schema", "epoch", "repository", "branch", "required_workflows", "sonar"})
         self.assertEqual(candidate["schema"], "craft-nightly-candidate-policy/v3")
-        self.assertEqual((candidate["repository"], candidate["branch"]), ("storytold/vectorcraft", "main"))
+        self.assertEqual((candidate["repository"], candidate["branch"]), ("storytold/stibnitevector", "main"))
         self.assertTrue(isinstance(candidate["epoch"], str) and 0 < len(candidate["epoch"]) <= 128)
         rows = candidate["required_workflows"]
         self.assertTrue(rows)
@@ -946,7 +946,7 @@ def dispatch_triggers(source):
 class NightlyDispatchTransport(unittest.TestCase):
     """The scheduled transport keeps its exact context guard and can only reach the signer branch."""
 
-    EXPECTED_GUARD = "github.repository == 'storytold/vectorcraft' && github.event_name == 'workflow_run'"
+    EXPECTED_GUARD = "github.repository == 'storytold/stibnitevector' && github.event_name == 'workflow_run'"
 
     def setUp(self):
         self.source = (ROOT / ".github/workflows/nightly-dispatch.yml").read_text()
@@ -1016,14 +1016,14 @@ class FakeGitHub:
 
 
 def run_dispatch(github):
-    producer = {"head_repository": {"full_name": "storytold/vectorcraft"}, "path": ".github/workflows/nightly.yml",
+    producer = {"head_repository": {"full_name": "storytold/stibnitevector"}, "path": ".github/workflows/nightly.yml",
                 "head_branch": "main", "status": "completed", "conclusion": "success", "event": "schedule",
                 "id": 7, "run_attempt": 1, "head_sha": SONAR_SOURCE}
-    event = {"action": "completed", "repository": {"full_name": "storytold/vectorcraft"}, "workflow_run": producer}
+    event = {"action": "completed", "repository": {"full_name": "storytold/stibnitevector"}, "workflow_run": producer}
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "event.json"
         path.write_text(json.dumps(event))
-        env = {"GITHUB_REPOSITORY": "storytold/vectorcraft", "GITHUB_EVENT_NAME": "workflow_run",
+        env = {"GITHUB_REPOSITORY": "storytold/stibnitevector", "GITHUB_EVENT_NAME": "workflow_run",
                "GITHUB_EVENT_PATH": str(path), "GH_TOKEN": "token"}
         with mock.patch.dict(os.environ, env), \
                 mock.patch("urllib.request.build_opener", return_value=github), \

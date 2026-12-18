@@ -495,7 +495,7 @@ fn revert_reads_a_pdf_with_the_text_choice_it_opened_with() {
     s.execute("document.save", &json!({"path": native_pdf, "preserveEditing": true})).unwrap();
     s.execute("file.close", &json!({})).unwrap();
     s.execute("document.open", &json!({"path": native_pdf, "page": 1})).unwrap();
-    assert!(!s.active().unwrap().opened_from_pdf_content, "a page of a PDF with its VectorCraft document");
+    assert!(!s.active().unwrap().opened_from_pdf_content, "a page of a PDF with its StibniteVector document");
     s.execute("file.close", &json!({})).unwrap();
     // A native document is not read from PDF content.
     let native = dir.join("doc.vectorcraft").to_string_lossy().into_owned();
@@ -549,7 +549,7 @@ fn text_as_default_opens_a_pdf_without_an_editors_copy() {
     s.execute("document.save", &json!({"path": native, "preserveEditing": true})).unwrap();
     s.execute("file.close", &json!({})).unwrap();
     s.execute("document.open", &json!({"path": native, "page": 1, "textAsDefault": "outlines"})).unwrap();
-    assert!(type_objects(&s) > 0, "a VectorCraft document");
+    assert!(type_objects(&s) > 0, "a StibniteVector document");
     assert_eq!(s.active().unwrap().opened_text_as, Text);
     s.execute("file.close", &json!({})).unwrap();
     s.execute("document.open", &json!({"path": path, "linkPages": true, "textAsDefault": "outlines"})).unwrap();
@@ -601,7 +601,7 @@ fn text_as_default_applies_to_embedded_pdfs_without_an_editors_copy() {
     assert!(placed(json!({"path": path, "textAsDefault": "outlines"})).1, "linked");
     assert_eq!(placed(json!({"name": "copy.pdf", "dataBase64": b64(&with_copy), "textAsDefault": "outlines"})), (1, false), "an editor's copy");
     // A PDF that carries its VectorCraft document keeps its text as type too.
-    assert!(placed(json!({"name": "native.pdf", "dataBase64": b64(&native), "textAsDefault": "outlines"})).0 > 0, "a VectorCraft document");
+    assert!(placed(json!({"name": "native.pdf", "dataBase64": b64(&native), "textAsDefault": "outlines"})).0 > 0, "a StibniteVector document");
     s.execute("file.new", &json!({})).unwrap();
     let e = s.execute("file.place", &json!({"name": "text.pdf", "dataBase64": b64(&plain), "textAsDefault": "glyphs"})).unwrap_err().to_string();
     assert!(e.contains("textAsDefault must be one of text, outlines"), "{e}");

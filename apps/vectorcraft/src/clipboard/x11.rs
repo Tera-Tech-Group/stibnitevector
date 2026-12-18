@@ -51,7 +51,7 @@ const MAX_PAIRS: usize = 64;
 /// The most targets of another owner's `TARGETS` list kept (untrusted data).
 const MAX_TARGETS: u32 = 256;
 /// The property a reader's conversions arrive in.
-const PASTE_PROPERTY: &[u8] = b"VECTORCRAFT_CLIPBOARD";
+const PASTE_PROPERTY: &[u8] = b"STIBNITEVECTOR_CLIPBOARD";
 
 /// The atoms the owner and the reader use.
 #[derive(Clone, Copy, Debug)]

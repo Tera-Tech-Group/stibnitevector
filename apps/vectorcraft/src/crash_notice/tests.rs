@@ -3,7 +3,7 @@ use super::*;
 const DAY: u64 = DAY_SECS;
 
 fn entry(secs: u64, message: &str) -> String {
-    format!("=== VectorCraft 1.0.0 (unix {secs})\n{message} (at src/x.rs:1, thread main)\n   0: frame\n\n")
+    format!("=== StibniteVector 1.0.0 (unix {secs})\n{message} (at src/x.rs:1, thread main)\n   0: frame\n\n")
 }
 
 fn write(dir: &Path, secs: u64, text: &str) {
@@ -173,7 +173,7 @@ fn entries_from_several_days_come_oldest_first_and_other_files_are_not_read() {
     write(dir.path(), now - 2 * DAY, &entry(now - 2 * DAY, "first"));
     write(dir.path(), now + 5, &entry(now + 5, "second"));
     std::fs::write(dir.path().join("crash-x.log"), entry(now - 3, "not a crash log")).unwrap();
-    std::fs::write(dir.path().join("vectorcraft.log"), entry(now - 2, "the log")).unwrap();
+    std::fs::write(dir.path().join("stibnitevector.log"), entry(now - 2, "the log")).unwrap();
     let text = entries_since(dir.path(), at(0, 0)).unwrap();
     assert_eq!(text, entry(now - 2 * DAY, "first") + &entry(now + 5, "second"));
 }
@@ -191,7 +191,7 @@ fn a_large_file_is_read_from_its_last_entries_and_the_text_is_bounded() {
     write(dir.path(), now, &text);
     let found = entries_since(dir.path(), at(0, 0)).unwrap();
     assert!(found.len() <= MAX_TEXT_BYTES, "{}", found.len());
-    assert!(found.starts_with("=== VectorCraft"), "the newest complete entries fill the report");
+    assert!(found.starts_with("=== StibniteVector"), "the newest complete entries fill the report");
     assert!(found.ends_with(&entry(now - 61, &big)), "the newest entry is kept");
 }
 
@@ -201,7 +201,7 @@ fn one_entry_larger_than_the_limit_is_cut() {
     let now = 100 * DAY;
     write(dir.path(), now, &entry(now, &"é".repeat(MAX_TEXT_BYTES)));
     let found = entries_since(dir.path(), at(0, 0)).unwrap();
-    assert!(found.starts_with(&format!("=== VectorCraft 1.0.0 (unix {now})\n")));
+    assert!(found.starts_with(&format!("=== StibniteVector 1.0.0 (unix {now})\n")));
     assert!(found.ends_with(&format!("\n[cut at {MAX_TEXT_BYTES} bytes]\n")));
 }
 
@@ -246,11 +246,11 @@ fn a_launch_without_a_log_folder_reads_nothing() {
 
 #[test]
 fn header_lines_are_read_strictly() {
-    assert_eq!(header_secs("=== VectorCraft 1.0.0 (unix 42)\n"), Some(42));
-    assert_eq!(header_secs("=== VectorCraft  (unix 42)"), Some(42));
-    assert_eq!(header_secs("== VectorCraft 1.0.0 (unix 42)"), None);
-    assert_eq!(header_secs("=== VectorCraft 1.0.0 (unix )"), None);
-    assert_eq!(header_secs("=== VectorCraft 1.0.0 (unix -4)"), None);
+    assert_eq!(header_secs("=== StibniteVector 1.0.0 (unix 42)\n"), Some(42));
+    assert_eq!(header_secs("=== StibniteVector  (unix 42)"), Some(42));
+    assert_eq!(header_secs("== StibniteVector 1.0.0 (unix 42)"), None);
+    assert_eq!(header_secs("=== StibniteVector 1.0.0 (unix )"), None);
+    assert_eq!(header_secs("=== StibniteVector 1.0.0 (unix -4)"), None);
     assert_eq!(day_of("crash-20000.log"), Some(20_000));
     assert_eq!(day_of("crash-.log"), None);
     assert_eq!(day_of("crash-2x.log"), None);

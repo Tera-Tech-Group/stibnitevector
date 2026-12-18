@@ -1210,7 +1210,7 @@ pub fn jobs(s: &mut Session, store: &Arc<dyn RecoveryStore>) -> Result<(Vec<Reco
     let mut taken: Vec<String> =
         copies_in(&store.list().map_err(EngineError::Other)?).into_iter().filter(|(a, _)| *a == area).map(|(_, f)| f).collect();
     taken.extend(s.documents().iter().filter_map(|d| d.recovery.as_ref()).map(|c| c.file.clone()));
-    let native = fileio::format("vectorcraft").ok_or_else(|| EngineError::Other("no native format".into()))?;
+    let native = fileio::format("stibnitevector").ok_or_else(|| EngineError::Other("no native format".into()))?;
     let saved = store.now();
     let mut out = vec![];
     for st in s.documents().iter().filter(|st| skip_reason(s, st).is_none()) {
@@ -1245,12 +1245,12 @@ pub fn jobs(s: &mut Session, store: &Arc<dyn RecoveryStore>) -> Result<(Vec<Reco
             title: title.clone(),
             path: st.path.clone(),
             format: st.format.to_string(),
-            native_pdf_compatible: if matches!(st.format, "vectorcraft" | "template") {
+            native_pdf_compatible: if matches!(st.format, "stibnitevector" | "template") {
                 st.save_options.get("pdfCompatible").and_then(Value::as_bool)
             } else {
                 None
             },
-            native_preview: if matches!(st.format, "vectorcraft" | "template") {
+            native_preview: if matches!(st.format, "stibnitevector" | "template") {
                 st.save_options.get("preview").and_then(Value::as_bool)
             } else {
                 None
@@ -1518,7 +1518,7 @@ fn targets(s: &mut Session, store: &dyn RecoveryStore, cmd: &str, p: &Value) -> 
                 out.push((area.to_string(), files, hold));
             }
             (Owner::Mine, Some(f)) => return Err(bad(cmd, format!("`{f}` is the copy of a document open now"))),
-            (Owner::Running, Some(f)) => return Err(bad(cmd, format!("`{f}` belongs to a VectorCraft that is running"))),
+            (Owner::Running, Some(f)) => return Err(bad(cmd, format!("`{f}` belongs to a StibniteVector that is running"))),
             _ => {}
         }
     }
@@ -1610,7 +1610,7 @@ fn restore_one(s: &mut Session, store: &Arc<dyn RecoveryStore>, file: &str) -> R
     st.import_losses = meta.import_losses.clone();
     st.opened_text_as = meta.text_as.unwrap_or_default();
     st.opened_from_pdf_content = meta.from_pdf_content;
-    st.format = SAVE_FORMATS.iter().copied().find(|f| *f == meta.format).unwrap_or("vectorcraft");
+    st.format = SAVE_FORMATS.iter().copied().find(|f| *f == meta.format).unwrap_or("stibnitevector");
     if meta.svg_open_standard_sizing {
         st.svg_open_sizing = vectorcraft_svg::ImportSizing::Standard;
     }
@@ -1698,7 +1698,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Recovery Data",
             [],
             None,
-            "{} the recovery copies in the store → {copies: [{file (\"<area>/<name>\"), title, path (the document's file, if it had one), format, saved (Unix seconds or null), open (the copy of a document open here), running (kept by another VectorCraft that is running)}], location}; copies neither open nor running were left behind by a crash; under automation read roots, path is null when the document's file is outside them, and location when the recovery folder is",
+            "{} the recovery copies in the store → {copies: [{file (\"<area>/<name>\"), title, path (the document's file, if it had one), format, saved (Unix seconds or null), open (the copy of a document open here), running (kept by another StibniteVector that is running)}], location}; copies neither open nor running were left behind by a crash; under automation read roots, path is null when the document's file is outside them, and location when the recovery folder is",
             has_store,
             list
         ),
@@ -1707,7 +1707,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Restore Recovered Documents",
             [],
             None,
-            "{file?} open a copy left behind by a crash (default: every one; a running VectorCraft's copies are never taken) as a new document titled \"<name> [Recovered]\": modified, and Save asks where to save it (suggesting its original file) → {restored: [{index, title, file, path, warnings, missingLinks, modifiedLinks, updatedLinks}], failed: [{file, error}] (damaged copies, when restoring every one; a named one fails the command)}; under automation read roots, path is null when the original file is outside them. When cancellation stops a batch after at least one copy opens, the engine result lists those copies with cancelled: true. An MCP request canceled by the client receives no reply. The copy moves to this app's area and stays until the document is saved or closed",
+            "{file?} open a copy left behind by a crash (default: every one; a running StibniteVector's copies are never taken) as a new document titled \"<name> [Recovered]\": modified, and Save asks where to save it (suggesting its original file) → {restored: [{index, title, file, path, warnings, missingLinks, modifiedLinks, updatedLinks}], failed: [{file, error}] (damaged copies, when restoring every one; a named one fails the command)}; under automation read roots, path is null when the original file is outside them. When cancellation stops a batch after at least one copy opens, the engine result lists those copies with cancelled: true. An MCP request canceled by the client receives no reply. The copy moves to this app's area and stays until the document is saved or closed",
             has_store,
             restore
         ),
@@ -1716,7 +1716,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Discard Recovered Documents",
             [],
             None,
-            "{file?} delete a copy left behind by a crash (default: every one; copies of open documents and of running VectorCraft apps stay) → {discarded: [file…]}",
+            "{file?} delete a copy left behind by a crash (default: every one; copies of open documents and of running StibniteVector apps stay) → {discarded: [file…]}",
             has_store,
             discard
         ),

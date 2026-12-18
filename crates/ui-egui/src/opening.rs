@@ -222,10 +222,10 @@ pub fn long_operation_busy(app: &VectorcraftApp) -> bool {
 
 /// Does opening happen off the UI thread here? Not on wasm (no threads), in unit tests (they look
 /// at the document right after asking for it, unless one turns it on: [`tests::with_threads`]), or
-/// with `VECTORCRAFT_SYNC_OPEN` set.
+/// with `STIBNITEVECTOR_SYNC_OPEN` set.
 #[cfg(not(test))]
 pub fn available() -> bool {
-    !(cfg!(target_arch = "wasm32") || std::env::var_os("VECTORCRAFT_SYNC_OPEN").is_some())
+    !(cfg!(target_arch = "wasm32") || std::env::var_os("STIBNITEVECTOR_SYNC_OPEN").is_some())
 }
 
 #[cfg(test)]
@@ -267,7 +267,7 @@ fn start_with_then(app: &mut VectorcraftApp, path: &str, bytes: Vec<u8>, params:
     let pages = Arc::new(PageCount::default());
     let counted = Arc::clone(&pages);
     app.jobs().spawn(
-        "vectorcraft-open",
+        "stibnitevector-open",
         Box::new(move || {
             let r = scope
                 .run(|| {
@@ -314,7 +314,7 @@ pub(crate) fn finish_answered(app: &mut VectorcraftApp, path: &str, file: ReadFi
     let pages = Arc::new(PageCount::default());
     let counted = Arc::clone(&pages);
     app.jobs().spawn(
-        "vectorcraft-open",
+        "stibnitevector-open",
         Box::new(move || {
             let mut file = file;
             let r = run
@@ -356,7 +356,7 @@ pub(crate) fn convert_drawing(app: &mut VectorcraftApp, name: &str, bytes: Vec<u
     let scope = ScopeHandle::capture();
     let run = scope.clone();
     app.jobs().spawn(
-        "vectorcraft-dwg",
+        "stibnitevector-dwg",
         Box::new(move || {
             let info = run
                 .run(|| {

@@ -226,7 +226,7 @@ fn export_for_screens_includes_the_fill_unless_unchecked() {
     assert_eq!(s.execute("document.exportSettings", &json!({})).unwrap()["settings"]["includeArtboardFill"], false, "remembered");
     assert!(s.execute("document.exportForScreens", &json!({"includeArtboardFill": "no", "formats": [{"format": "png"}]})).is_err());
     // A document row's artboard keeps its color, as a color.
-    let r = screens(&mut s, json!({"formats": [{"format": "vectorcraft"}]}));
+    let r = screens(&mut s, json!({"formats": [{"format": "stibnitevector"}]}));
     let back = vectorcraft_format::load(&b64(&r["files"][0])).unwrap();
     assert_eq!(back.artboards[0].color, s.doc().unwrap().doc.artboards[0].color);
     assert_eq!(back.layers.len(), 1, "not as art");

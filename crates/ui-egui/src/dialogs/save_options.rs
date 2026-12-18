@@ -291,7 +291,8 @@ fn option_rows(f: &Format, o: &FormatOption, menus: &Arc<Menus>, legacy: bool) -
             let versions = NATIVE_VERSIONS
                 .iter()
                 .map(|(n, release)| {
-                    let name = crate::i18n::fmt(tl!("VectorCraft {release} and later (version {n})"), &[("release", release), ("n", &n.to_string())]);
+                    let name =
+                        crate::i18n::fmt(tl!("StibniteVector {release} and later (version {n})"), &[("release", release), ("n", &n.to_string())]);
                     (n.to_string(), Label::from(name))
                 })
                 .collect();

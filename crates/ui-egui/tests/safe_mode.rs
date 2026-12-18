@@ -90,7 +90,7 @@ fn launch(dir: &Path, launch: &Path, flag: bool) -> VectorcraftApp {
 /// A marker left by a launch that stopped while the stored plug-in x was loading.
 fn stopped_while_loading_x(launch: &Path, dir: &Path) {
     let x = std::fs::read_dir(dir).unwrap().flatten().map(|e| e.path()).find(|p| p.to_string_lossy().contains("test_ui_x")).unwrap();
-    let item = json!({"format": "vectorcraft-launch", "version": 1, "item": {"file": x.display().to_string()}});
+    let item = json!({"format": "stibnitevector-launch", "version": 1, "item": {"file": x.display().to_string()}});
     std::fs::create_dir_all(launch).unwrap();
     std::fs::write(launch.join("launch-1-dead.json"), item.to_string()).unwrap();
 }
@@ -158,7 +158,7 @@ fn disable_and_continue_loads_every_plug_in_but_the_one_that_was_loading() {
     confirm(&mut app, &ctx);
     assert!(!safe_mode::active() && !ui::choosing(&app));
     assert!(registry::get("test.ui.x").is_none() && registry::get("test.ui.y").is_some(), "only the one that was loading is off");
-    assert_eq!(chrome::window_title(&app), "VectorCraft");
+    assert_eq!(chrome::window_title(&app), "StibniteVector");
     assert!(dir.join("disabled.json").is_file(), "kept off at later launches");
     ui::end_launch();
 
@@ -179,7 +179,7 @@ fn stopped_while_loading_both(launch: &Path, dir: &Path) {
         json!({"file": p.display().to_string()})
     };
     let (x, y) = (file("test_ui_x"), file("test_ui_y"));
-    let marker = json!({"format": "vectorcraft-launch", "version": 1, "item": x, "items": [x, y]});
+    let marker = json!({"format": "stibnitevector-launch", "version": 1, "item": x, "items": [x, y]});
     std::fs::create_dir_all(launch).unwrap();
     std::fs::write(launch.join("launch-1-dead.json"), marker.to_string()).unwrap();
 }
@@ -228,7 +228,7 @@ fn startup_scripts_wait_for_the_choice_and_disable_and_continue_leaves_out_the_o
     std::fs::write(scripts.join("b.jsx"), "vc.log('b');").unwrap();
     let launch_dir = dir.join("Launch");
     std::fs::create_dir_all(&launch_dir).unwrap();
-    let item = json!({"format": "vectorcraft-launch", "version": 1, "item": {"file": a.display().to_string(), "name": "a.jsx"}});
+    let item = json!({"format": "stibnitevector-launch", "version": 1, "item": {"file": a.display().to_string(), "name": "a.jsx"}});
     std::fs::write(launch_dir.join("launch-1-dead.json"), item.to_string()).unwrap();
     let stopped = ui::begin_launch(Some(&launch_dir), false);
     let mut session = Session::new();
@@ -302,7 +302,7 @@ fn a_disabled_list_that_cannot_be_saved_says_so() {
     let launch_dir = dir.join("Launch");
     stopped_while_loading_x(&launch_dir, &dir);
     // A later version's list, which a save keeps as it is.
-    let later = r#"{"format": "vectorcraft-disabled-plugins", "version": 2, "items": []}"#;
+    let later = r#"{"format": "stibnitevector-disabled-plugins", "version": 2, "items": []}"#;
     std::fs::write(dir.join("disabled.json"), later).unwrap();
     let unsaved = "Couldn't save the disabled plug-ins for the next launch";
     let mut app = launch(&dir, &launch_dir, false);

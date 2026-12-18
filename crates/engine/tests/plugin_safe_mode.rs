@@ -114,7 +114,7 @@ fn saving_the_disabled_list_keeps_what_another_window_saved_meanwhile() {
     // The other window disabled b and saved its list.
     let other = |ids: &[&str]| {
         let items: Vec<Value> = ids.iter().map(|id| json!({"id": id})).collect();
-        let file = json!({"format": "vectorcraft-disabled-plugins", "version": 1, "items": items});
+        let file = json!({"format": "stibnitevector-disabled-plugins", "version": 1, "items": items});
         std::fs::write(dir.join(vectorcraft_engine::store::DISABLED_FILE), serde_json::to_vec(&file).unwrap()).unwrap();
     };
     other(&["test.sm.a", "test.sm.b"]);
@@ -341,7 +341,7 @@ fn a_disabled_list_this_version_cannot_read_is_kept() {
     let dir = tmp_dir("kept");
     let file = dir.join(vectorcraft_engine::store::DISABLED_FILE);
     let mut s = launch(&dir);
-    let later = serde_json::to_vec(&json!({"format": "vectorcraft-disabled-plugins", "version": 2, "items": [{"id": "test.sm.k"}]})).unwrap();
+    let later = serde_json::to_vec(&json!({"format": "stibnitevector-disabled-plugins", "version": 2, "items": [{"id": "test.sm.k"}]})).unwrap();
     let large = vec![b' '; safe_mode::MAX_DISABLED_FILE_BYTES as usize + 1];
     for (kept, id) in [(later, "test.sm.a"), (large, "test.sm.b")] {
         std::fs::write(&file, &kept).unwrap();
@@ -349,7 +349,7 @@ fn a_disabled_list_this_version_cannot_read_is_kept() {
         assert_eq!((r["changed"].clone(), r["saved"].clone()), (json!(true), json!(false)), "{id}");
         assert!(std::fs::read(&file).unwrap() == kept, "{id}: the file is kept");
     }
-    std::fs::write(&file, b"{\"format\": \"vectorcraft-disab").unwrap();
+    std::fs::write(&file, b"{\"format\": \"stibnitevector-disab").unwrap();
     let r = s.execute("plugin.setEnabled", &json!({"id": "test.sm.c", "enabled": false})).unwrap();
     assert_eq!(r["saved"], true);
     let ids: Vec<String> = safe_mode::parse_disabled_file(&std::fs::read(&file).unwrap()).into_iter().filter_map(|i| i.id).collect();
@@ -365,7 +365,7 @@ fn a_disable_that_finds_the_saved_list_full_is_not_saved() {
     let dir = tmp_dir("full-merge");
     let mut s = launch(&dir);
     let items: Vec<Value> = (0..safe_mode::MAX_DISABLED).map(|i| json!({"id": format!("test.sm.full{i}")})).collect();
-    let file = json!({"format": "vectorcraft-disabled-plugins", "version": 1, "items": items});
+    let file = json!({"format": "stibnitevector-disabled-plugins", "version": 1, "items": items});
     std::fs::write(dir.join(vectorcraft_engine::store::DISABLED_FILE), serde_json::to_vec(&file).unwrap()).unwrap();
     let r = s.execute("plugin.setEnabled", &json!({"id": "test.sm.late", "enabled": false})).unwrap();
     assert_eq!((r["changed"].clone(), r["saved"].clone()), (json!(true), json!(false)));
@@ -384,7 +384,7 @@ fn in_safe_mode_the_plug_in_folder_and_commands_load_and_run_nothing() {
     vectorcraft_engine::cmd::plugin::start_in_safe_mode();
     let mut s = launch(&dir);
     assert!(!installed("test.sm.s"), "stored plug-ins don't load");
-    let safe = "Safe Mode is on: plug-ins don't load or run until VectorCraft starts normally";
+    let safe = "Safe Mode is on: plug-ins don't load or run until StibniteVector starts normally";
     let install = s.execute("plugin.install", &json!({"dataBase64": vectorcraft_format::base64_encode(&filter("test.sm.t"))}));
     assert!(install.unwrap_err().to_string().contains(safe));
     let reload = s.execute("plugin.reload", &json!({"path": extra.to_string_lossy()}));

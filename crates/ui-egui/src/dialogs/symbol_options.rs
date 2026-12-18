@@ -345,7 +345,7 @@ mod document_tests {
         app.run("file.new", json!({"width": 200, "height": 200})).unwrap();
         app.run("shape.rectangle", json!({"x": 0, "y": 0, "width": 30, "height": 30})).unwrap();
         app.run("symbol.new", json!({"name": "Badge"})).unwrap();
-        let file = std::env::temp_dir().join(format!("vectorcraft-symbol-options-revert-{}.vectorcraft", std::process::id()));
+        let file = std::env::temp_dir().join(format!("stibnitevector-symbol-options-revert-{}.vectorcraft", std::process::id()));
         app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|err| err.to_string())));
         app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|err| err.to_string())));
         app.run("file.saveAs", json!({"path": file.to_string_lossy()})).unwrap();

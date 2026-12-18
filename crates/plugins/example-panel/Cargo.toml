@@ -1,6 +1,6 @@
 [package]
 name = "vectorcraft-plugin-csv-rows"
-description = "Example VectorCraft WebAssembly panel plug-in: CSV Rows"
+description = "Example StibniteVector WebAssembly panel plug-in: CSV Rows"
 version = "1.0.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"

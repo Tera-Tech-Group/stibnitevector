@@ -669,7 +669,7 @@ fn delete_confirmation_keeps_matching_swatches_in_another_drawing() {
 fn delete_confirmation_keeps_the_swatch_restored_by_revert() {
     let mut app = app();
     let key = crate::dialogs::confirm::KIND;
-    let file = std::env::temp_dir().join(format!("vectorcraft-swatch-delete-revert-{}.vectorcraft", std::process::id()));
+    let file = std::env::temp_dir().join(format!("stibnitevector-swatch-delete-revert-{}.vectorcraft", std::process::id()));
     app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|err| err.to_string())));
     app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|err| err.to_string())));
     app.run("file.saveAs", json!({"path": file.to_string_lossy()})).unwrap();

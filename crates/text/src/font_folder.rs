@@ -5,13 +5,13 @@
 //! zip), as `Contents/Resources/fonts` (macOS app bundle), or as `share/vectorcraft/fonts` beside
 //! `bin` (Linux and FreeBSD).
 //!
-//! The folder is found once, the first time a face is wanted: `VECTORCRAFT_FONTS_DIR` when it is
+//! The folder is found once, the first time a face is wanted: `STIBNITEVECTOR_FONTS_DIR` when it is
 //! set, else the first of those places (and then the build's own folder) that holds a listed file.
 //! `VECTORCRAFT_PACKAGED=1`, or a nonempty `VECTORCRAFT_BUILD_SHA` when `VECTORCRAFT_PACKAGED` is
 //! unset, makes a packaged build and omits the build's own folder from lookup outside unit tests.
 //! Any other explicit `VECTORCRAFT_PACKAGED` value, including `0`, keeps the build's own folder in lookup.
 //! On first use, files in the installed folders are memory-mapped, and files in the build's own
-//! folder or the folder selected by `VECTORCRAFT_FONTS_DIR` are read into memory. Missing files,
+//! folder or the folder selected by `STIBNITEVECTOR_FONTS_DIR` are read into memory. Missing files,
 //! files that can't be opened, files of the wrong size, and unreadable faces are skipped with a
 //! warning, and text falls back to the other fonts. A build made with `VECTORCRAFT_EMBED_FONTS=1`
 //! lists no files here: it compiles every face in.
@@ -264,7 +264,7 @@ fn read_at_most(input: impl std::io::Read, size: u64) -> Option<Vec<u8>> {
     Some(bytes)
 }
 
-/// Where the folder may be, in order: `VECTORCRAFT_FONTS_DIR` alone when it is set; else beside the
+/// Where the folder may be, in order: `STIBNITEVECTOR_FONTS_DIR` alone when it is set; else beside the
 /// executable, in the macOS bundle's `Resources`, under `share/vectorcraft` beside `bin`, and the
 /// build's own folder when supplied.
 fn candidates(override_dir: Option<PathBuf>, build_folder: Option<&Path>) -> Vec<PathBuf> {
@@ -290,7 +290,7 @@ fn candidates(override_dir: Option<PathBuf>, build_folder: Option<&Path>) -> Vec
 
 /// The places beside an executable in `dir` that the packages install the folder to.
 fn beside(dir: &Path) -> [PathBuf; 3] {
-    [dir.join(list::NAME), dir.join("../Resources").join(list::NAME), dir.join("../share/vectorcraft").join(list::NAME)]
+    [dir.join(list::NAME), dir.join("../Resources").join(list::NAME), dir.join("../share/stibnitevector").join(list::NAME)]
 }
 
 /// The first of `candidates` that holds any of `files`.
@@ -311,7 +311,7 @@ mod tests {
 
     /// A folder in a new temporary directory holding `files` (path, bytes).
     fn temp_folder(name: &str, files: &[(&str, &[u8])]) -> PathBuf {
-        let dir = std::env::temp_dir().join(format!("vectorcraft-font-folder-{name}-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("stibnitevector-font-folder-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         for (path, bytes) in files {
             let file = dir.join(path);
@@ -325,12 +325,12 @@ mod tests {
     fn a_missing_folder_gives_no_fonts_and_does_not_panic() {
         let folder = leak(Folder::new(None, vec![("bundled/Inter-Regular.ttf", 10)]));
         assert_eq!(folder.bundled("Inter-Regular.ttf"), None);
-        let gone = leak(Folder::new(Some(std::env::temp_dir().join("vectorcraft-no-such-font-folder")), vec![("a/A.ttf", 10)]));
+        let gone = leak(Folder::new(Some(std::env::temp_dir().join("stibnitevector-no-such-font-folder")), vec![("a/A.ttf", 10)]));
         assert_eq!(gone.file("a/A.ttf"), None);
         static SERVED: &[ServedFace] =
             &[ServedFace { family: "A", style: "Regular", scripts: &["Latn"], index: 0, url: "a/A.ttf", size: 10, integrity: "", coverage: &[] }];
         assert!(gone.craft_faces_of(SERVED, &[]).is_empty());
-        assert!(find(&[std::env::temp_dir().join("vectorcraft-no-such-font-folder")], &[("a/A.ttf", 10)]).is_none());
+        assert!(find(&[std::env::temp_dir().join("stibnitevector-no-such-font-folder")], &[("a/A.ttf", 10)]).is_none());
     }
 
     #[test]
@@ -501,7 +501,7 @@ mod tests {
         let build_folder = PathBuf::from(list::BUILD_DIR);
         let exe = std::env::current_exe().unwrap();
         let dir = exe.parent().unwrap();
-        let installed = [dir.join(list::NAME), dir.join("../Resources").join(list::NAME), dir.join("../share/vectorcraft").join(list::NAME)];
+        let installed = [dir.join(list::NAME), dir.join("../Resources").join(list::NAME), dir.join("../share/stibnitevector").join(list::NAME)];
         let without_build_folder = candidates(None, None);
         assert!(without_build_folder.starts_with(&installed));
         assert!(!without_build_folder.contains(&build_folder));
@@ -514,12 +514,12 @@ mod tests {
     #[test]
     fn the_folder_is_found_where_the_packages_put_it() {
         let root =
-            temp_folder("find", &[("app/bin/vectorcraft", b"x"), ("app/share/vectorcraft/fonts/b/B.ttf", b"x"), ("other/fonts/readme.txt", b"x")]);
+            temp_folder("find", &[("app/bin/stibnitevector", b"x"), ("app/share/stibnitevector/fonts/b/B.ttf", b"x"), ("other/fonts/readme.txt", b"x")]);
         // The first listed file is missing; the folder is still found by the second.
         let files = [("a/A.ttf", 1), ("b/B.ttf", 1)];
         // A `fonts` folder without the listed files is passed over.
         let candidates: Vec<PathBuf> = beside(&root.join("other")).into_iter().chain(beside(&root.join("app/bin"))).collect();
-        assert_eq!(find(&candidates, &files), Some(root.join("app/bin/../share/vectorcraft/fonts")));
+        assert_eq!(find(&candidates, &files), Some(root.join("app/bin/../share/stibnitevector/fonts")));
         let _ = std::fs::remove_dir_all(root);
     }
 

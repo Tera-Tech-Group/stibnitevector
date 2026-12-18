@@ -46,7 +46,7 @@ impl Gate {
 /// where the test says.
 pub(crate) fn with_jobs(app: &mut VectorcraftApp, jobs: Arc<dyn craft::host::Jobs>) {
     let ctx = crate::testing::ui_context();
-    craft::host::Host::builder(craft::host::AppInfo { id: "vectorcraft", name: "VectorCraft", version: env!("CARGO_PKG_VERSION") })
+    craft::host::Host::builder(craft::host::AppInfo { id: "stibnitevector", name: "StibniteVector", version: env!("CARGO_PKG_VERSION") })
         .jobs(jobs)
         .install(&ctx);
     app.ui_ctx = Some(ctx);
@@ -193,7 +193,7 @@ fn a_background_save_names_its_format_and_unused_options_at_once() {
     gate.open();
     background::wait_all(&mut app);
     let r = app.run("file.save", json!({"path": "/out/b.vectorcraft", "compress": true})).unwrap();
-    assert_eq!((r["background"].as_bool(), r["format"].as_str()), (Some(true), Some("vectorcraft")), "{r}");
+    assert_eq!((r["background"].as_bool(), r["format"].as_str()), (Some(true), Some("stibnitevector")), "{r}");
     assert_eq!(r["warnings"], json!([]), "{r}");
     background::wait_all(&mut app);
     assert_eq!(written(&files), ["/out/a.svg", "/out/b.vectorcraft"]);
@@ -275,7 +275,7 @@ fn a_canceled_save_writes_nothing_and_keeps_the_document_modified() {
     assert_eq!(st.path.as_deref(), Some("/docs/first.vectorcraft"), "written before the Cancel took effect");
     let st = doc(&app, second);
     assert!(st.is_dirty() && st.path.is_none(), "the canceled save left the document as it was");
-    assert_eq!(st.format, "vectorcraft");
+    assert_eq!(st.format, "stibnitevector");
     assert!(io::recent_files(&app).iter().any(|p| p == "/docs/first.vectorcraft"));
     assert!(!io::recent_files(&app).iter().any(|p| p == "/docs/second.svg"));
     assert!(app.told.0.is_empty(), "no error is shown");

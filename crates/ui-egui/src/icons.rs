@@ -10,10 +10,10 @@ const FILLS: &[(&str, &[u8], [u8; 4])] = &[("dc-selection", DC_ARROW_FILL, [0, 0
 
 /// The app's own icons, for `register_app_icons`. The stroke width is the documents' own, so the framework redraws
 /// their strokes at the width it draws the catalog's.
-pub static APP_ICONS: AppIcons = AppIcons::new("vectorcraft", Some(1.5), ICONS).with_fills(FILLS);
+pub static APP_ICONS: AppIcons = AppIcons::new("stibnitevector", Some(1.5), ICONS).with_fills(FILLS);
 
 /// The Lucide icons the catalog lacks, with Lucide's own stroke width.
-pub static LUCIDE_APP_ICONS: AppIcons = AppIcons::new("vectorcraft-lucide", Some(2.0), LUCIDE_ICONS);
+pub static LUCIDE_APP_ICONS: AppIcons = AppIcons::new("stibnitevector-lucide", Some(2.0), LUCIDE_ICONS);
 
 /// Registers both of the app's icon sets beside the framework's catalog.
 pub fn register() {
@@ -42,7 +42,7 @@ const CLASSIC: &[(&str, &[u8])] = &[
 ];
 
 /// The Classic tool icons the app's set does not hold, for `register_app_icons`, with Lucide's own stroke width.
-pub static CLASSIC_ICONS: AppIcons = AppIcons::new("vectorcraft-classic", Some(2.0), CLASSIC);
+pub static CLASSIC_ICONS: AppIcons = AppIcons::new("stibnitevector-classic", Some(2.0), CLASSIC);
 
 /// The pictures the tools are shown with (Preferences › User Interface › Tool Icons, `uiToolIcons`).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
@@ -397,7 +397,7 @@ mod tests {
     }
 
     /// Appearance (effects) and Pathfinder both lived in the icon column; they used the same
-    /// overlapping-squares motif (storytold/vectorcraft#2681).
+    /// overlapping-squares motif (storytold/stibnitevector#2681).
     #[test]
     fn appearance_panel_icon_is_not_the_pathfinder_icon() {
         let appearance = String::from_utf8_lossy(include_bytes!("../../../assets/icons/dc-appearance.svg"));
@@ -406,7 +406,7 @@ mod tests {
         assert!(appearance.contains("<circle") && !pathfinder.contains("<circle"), "appearance should read as a list, not overlapping squares");
     }
 
-    // Regression test for storytold/vectorcraft#9229: the Stroke panel's three cap icons looked
+    // Regression test for storytold/stibnitevector#9229: the Stroke panel's three cap icons looked
     // almost the same. The end-of-path line sat at a different x in Round, and the stroke bar was
     // as opaque as the line, so the line vanished where it crossed the bar.
     #[test]
@@ -438,7 +438,7 @@ mod tests {
 
     /// These tools used general-purpose library icons whose picture did not show the tool (a tornado
     /// for Spiral, waves for Warp, a printer for Print Tiling). Each has an icon drawn for
-    /// VectorCraft that no other tool uses.
+    /// StibniteVector that no other tool uses.
     #[test]
     fn tools_with_drawn_icons_do_not_fall_back_to_library_icons() {
         let tools = [
@@ -485,7 +485,7 @@ mod tests {
         assert_ne!(add, delete, "plus and minus differ");
     }
 
-    /// The seven type tools each have an icon of their own, drawn for VectorCraft (the vertical
+    /// The seven type tools each have an icon of their own, drawn for StibniteVector (the vertical
     /// Area and Path tools used to borrow the horizontal ones' icons).
     #[test]
     fn every_type_tool_has_its_own_icon_with_the_same_t() {

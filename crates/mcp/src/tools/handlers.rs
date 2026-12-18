@@ -516,7 +516,7 @@ fn old_window_capture(b: &mut dyn Backend, max: Option<u32>, viewport: Option<&s
 fn new_capture_folder(parent: &std::path::Path) -> Result<std::path::PathBuf, String> {
     static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
     loop {
-        let dir = parent.join(format!("vectorcraft-window-{}-{}", std::process::id(), NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed)));
+        let dir = parent.join(format!("stibnitevector-window-{}-{}", std::process::id(), NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed)));
         match private_folder().create(&dir) {
             Ok(()) => return Ok(dir),
             Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => {}

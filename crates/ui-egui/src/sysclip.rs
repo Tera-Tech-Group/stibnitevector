@@ -157,7 +157,7 @@ pub fn remember_shortcut_offer(
     offer: impl Fn(&[&str], Option<u32>) -> Option<DeferredClipboardRead> + Send + Sync + 'static,
 ) {
     ctx.data_mut(|data| {
-        data.get_temp_mut_or_default::<ShortcutOffers>(egui::Id::unique("vectorcraft.clipboard.shortcut_offers"))
+        data.get_temp_mut_or_default::<ShortcutOffers>(egui::Id::unique("stibnitevector.clipboard.shortcut_offers"))
             .push((time.to_bits(), std::sync::Arc::new(offer)));
     });
 }
@@ -165,14 +165,14 @@ pub fn remember_shortcut_offer(
 /// Clears offers after the app has dispatched the runtime's frame output.
 #[cfg(windows)]
 pub fn clear_shortcut_offers(ctx: &egui::Context) {
-    ctx.data_mut(|data| data.remove::<ShortcutOffers>(egui::Id::unique("vectorcraft.clipboard.shortcut_offers")));
+    ctx.data_mut(|data| data.remove::<ShortcutOffers>(egui::Id::unique("stibnitevector.clipboard.shortcut_offers")));
 }
 
 /// Returns the captured offer for a paste key.
 #[cfg(windows)]
 pub(crate) fn shortcut_offer(ctx: &egui::Context, time: f64) -> Option<PrepareClipboardRead> {
     let offer = ctx.data_mut(|data| {
-        let offers = data.get_temp_mut_or_default::<ShortcutOffers>(egui::Id::unique("vectorcraft.clipboard.shortcut_offers"));
+        let offers = data.get_temp_mut_or_default::<ShortcutOffers>(egui::Id::unique("stibnitevector.clipboard.shortcut_offers"));
         offers.iter().find(|(at, _)| *at == time.to_bits()).map(|(_, offer)| std::sync::Arc::clone(offer))
     })?;
     Some(Box::new(move |mimes, ours| offer(mimes, ours)))

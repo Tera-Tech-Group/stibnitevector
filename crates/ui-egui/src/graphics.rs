@@ -31,7 +31,7 @@ impl GraphicsLoss {
     /// second report before then adds nothing.
     pub fn report(&self, ctx: &egui::Context, why: impl Into<String>) {
         let why = why.into();
-        log::error!("vectorcraft: the graphics device was lost: {why}");
+        log::error!("stibnitevector: the graphics device was lost: {why}");
         self.0.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert(why);
         ctx.request_repaint();
     }
@@ -46,7 +46,7 @@ impl GraphicsLoss {
 /// context's.
 pub(crate) fn context_tag(ctx: &egui::Context) -> u64 {
     static NEXT: AtomicU64 = AtomicU64::new(1);
-    let id = egui::Id::unique("vectorcraft-context-tag");
+    let id = egui::Id::unique("stibnitevector-context-tag");
     if let Some(tag) = ctx.data(|d| d.get_temp::<u64>(id)) {
         return tag;
     }
@@ -99,7 +99,7 @@ impl VectorcraftApp {
     /// every modified document has an up-to-date copy (none modified counts).
     pub fn graphics_lost(&mut self, why: &str) -> bool {
         if let Err(e) = self.session.execute("file.recovery.save", &serde_json::json!({})) {
-            log::warn!("vectorcraft: no recovery copies after losing the graphics ({why}): {e}");
+            log::warn!("stibnitevector: no recovery copies after losing the graphics ({why}): {e}");
         }
         self.session.documents().iter().filter(|st| st.is_dirty()).all(|st| st.recovery.as_ref().is_some_and(|c| st.same_content(&c.doc)))
     }
@@ -122,7 +122,7 @@ impl VectorcraftApp {
             // Deferred profile questions have no host yet and still get their turn.
             self.pending_plugin_install = None;
             crate::dialogs::profile_mismatch::cancel_open(self);
-            log::info!("vectorcraft: new graphics context: uploading the UI again");
+            log::info!("stibnitevector: new graphics context: uploading the UI again");
             forget_textures();
             // The IME tracker's pass numbers are per context. A new context starts at pass 0; only
             // an explicit teardown guarantees it cannot look continuous with the old context's

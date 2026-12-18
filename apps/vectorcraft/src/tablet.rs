@@ -485,7 +485,7 @@ struct MouseAdmission(std::sync::Arc<std::sync::atomic::AtomicUsize>);
 #[cfg(any(target_os = "linux", test))]
 impl egui::Plugin for MouseAdmission {
     fn debug_name(&self) -> &'static str {
-        "vectorcraft.mouse_admission"
+        "stibnitevector.mouse_admission"
     }
 
     fn on_begin_pass(&mut self, ui: &mut egui::Ui) {
@@ -671,7 +671,7 @@ impl WaylandPenStart {
             let input = WaylandInput::default();
             ctx.add_plugin(MouseAdmission(input.mouse_pending.clone()));
             // Capture readings without publishing them until their events reach the runtime.
-            let options = craft::tablet::egui::Options::new("vectorcraft").frame_force(false).sink(events.sink());
+            let options = craft::tablet::egui::Options::new("stibnitevector").frame_force(false).sink(events.sink());
             WaylandPen { tablet: craft::tablet::egui::Tablet::start(ctx, Some(self.window), options), input, events, pen: self.pen }
         }
         #[cfg(not(target_os = "linux"))]
@@ -731,7 +731,7 @@ mod x11 {
         pens.set_devices(query_devices(&conn));
         log::info!("tablet: {}", pens.summary());
         std::thread::Builder::new()
-            .name("vectorcraft-tablet-x11".into())
+            .name("stibnitevector-tablet-x11".into())
             .spawn(move || run(&conn, &mut pens, &pen))
             .map(drop)
             .map_err(|e| format!("can't start the tablet thread: {e}"))
@@ -1096,7 +1096,7 @@ mod tests {
     /// An X11 window (XWayland included) gets the XInput2 reader and a native Wayland window gets
     /// the tablet v2 reader: the window opened through XWayland (Linux Display Server's X11 choice,
     /// or a pen attached) is an X11 window, and the one that stays on Wayland (no X display,
-    /// `VECTORCRAFT_NATIVE_WAYLAND` without the X11 preference) is a Wayland window. No window,
+    /// `STIBNITEVECTOR_NATIVE_WAYLAND` without the X11 preference) is a Wayland window. No window,
     /// or another window system, gets none.
     #[test]
     fn each_window_system_gets_its_own_pen_reader() {

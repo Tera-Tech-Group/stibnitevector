@@ -6,7 +6,7 @@ use super::*;
 
 /// A plug-in store holding a file that isn't a plug-in yet, at `<store>/<id>.wasm`.
 fn store_with_broken(tag: &str, id: &str) -> (std::path::PathBuf, std::path::PathBuf) {
-    let dir = std::env::temp_dir().join(format!("vectorcraft-ui-failed-plugins-{tag}-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("stibnitevector-ui-failed-plugins-{tag}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     let file = dir.join(format!("{id}.wasm"));
@@ -56,7 +56,7 @@ fn retry_all_runs_under_the_read_roots_the_list_opened_under() {
     let mut app = app();
     app.session.attach_plugin_store(dir.clone());
     std::fs::write(&file, wat::parse_str(tpl::returning(&tpl::manifest(id, "filter", "{}"), r#"{"objects":[]}"#)).unwrap()).unwrap();
-    let elsewhere = std::env::temp_dir().join(format!("vectorcraft-ui-failed-plugins-elsewhere-{}", std::process::id()));
+    let elsewhere = std::env::temp_dir().join(format!("stibnitevector-ui-failed-plugins-elsewhere-{}", std::process::id()));
     std::fs::create_dir_all(&elsewhere).unwrap();
     let roots = vectorcraft_engine::file_access::AutomationRoots::new(&[elsewhere.as_path()], &[]).unwrap();
     vectorcraft_engine::file_access::confine(roots.as_ref(), || app.run(COMMAND, json!({}))).unwrap();

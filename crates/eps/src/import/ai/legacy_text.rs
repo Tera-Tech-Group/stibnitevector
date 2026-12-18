@@ -47,7 +47,7 @@ const MAX_TAB_POSITION: f64 = 100_000.0;
 /// it take the default stops, with a warning.
 const MAX_STORY_TABS: usize = 1 << 20;
 /// The warning when [`MAX_STORY_TABS`] leaves tab stops out.
-const TABS_LEFT_OUT: &str = "tab stops past VectorCraft's limits were left out";
+const TABS_LEFT_OUT: &str = "tab stops past StibniteVector's limits were left out";
 /// A pattern on the frame or path of type that isn't read: that fill or stroke is left out.
 const TYPE_PATH_PATTERN_LEFT_OUT: &str = "pattern fills on the frame or path of type were left out";
 /// Most values read before one operator in a re-encoding section.
@@ -60,7 +60,7 @@ const MAX_TEXT_PATHS: usize = 4096;
 /// warning.
 const MAX_THREAD_WORK: usize = MAX_CHARS;
 /// The warning when [`MAX_TEXT_PATHS`] or [`MAX_THREAD_WORK`] leaves frames of linked areas out.
-const LINKED_AREAS_LEFT_OUT: &str = "linked type areas past VectorCraft's limits were left out";
+const LINKED_AREAS_LEFT_OUT: &str = "linked type areas past StibniteVector's limits were left out";
 /// The warning when type set in a mask rendering mode can't be a clipping path: type in linked
 /// areas (several frames), in wraparound text or in a compound path doesn't clip.
 const MASK_NOT_CLIPPED: &str = "type used as a mask in linked areas, wraparound text or a compound path doesn't clip";

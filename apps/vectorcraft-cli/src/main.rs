@@ -1,15 +1,15 @@
-//! `vectorcraft-cli`: VectorCraft from the command line.
+//! `stibnitevector-cli`: StibniteVector from the command line.
 //!
 //! ```text
-//! vectorcraft-cli --safe-mode SUBCOMMAND ...
-//! vectorcraft-cli mcp [--headless] [--when-closed launch|headless|error] [--automation-read-root DIR]... [--automation-write-root DIR]...
-//! vectorcraft-cli run [--in FILE] [--cmd id [--params '{json}'] | --commands FILE|-]... [--export out.svg]... [--scale 2] [--ppi 300] [--width 1920] [--height 1080] [--background transparent]
-//! vectorcraft-cli commands
-//! vectorcraft-cli convert IN OUT [--scale 2] [--ppi 300] [--width 1920] [--height 1080] [--background transparent] [--artboard 0 | --range 1-3,5] [--outline-text] [--decimals N] [--replace-lossy] [--editing-data] [--legacy-name-encoding ENC] [--preserve-editing] [--ai-version 7|pdf] [--hidden-objects layer|omit|visible] [--transparent-images flatten|omit]
-//! vectorcraft-cli info FILE
-//! vectorcraft-cli thumbnail [--size 256] IN OUT
-//! vectorcraft-cli bench FILE [--size 2880x1800] [--iters 5]
-//! vectorcraft-cli perf [--paths 50000] [--deep]
+//! stibnitevector-cli --safe-mode SUBCOMMAND ...
+//! stibnitevector-cli mcp [--headless] [--when-closed launch|headless|error] [--automation-read-root DIR]... [--automation-write-root DIR]...
+//! stibnitevector-cli run [--in FILE] [--cmd id [--params '{json}'] | --commands FILE|-]... [--export out.svg]... [--scale 2] [--ppi 300] [--width 1920] [--height 1080] [--background transparent]
+//! stibnitevector-cli commands
+//! stibnitevector-cli convert IN OUT [--scale 2] [--ppi 300] [--width 1920] [--height 1080] [--background transparent] [--artboard 0 | --range 1-3,5] [--outline-text] [--decimals N] [--replace-lossy] [--editing-data] [--legacy-name-encoding ENC] [--preserve-editing] [--ai-version 7|pdf] [--hidden-objects layer|omit|visible] [--transparent-images flatten|omit]
+//! stibnitevector-cli info FILE
+//! stibnitevector-cli thumbnail [--size 256] IN OUT
+//! stibnitevector-cli bench FILE [--size 2880x1800] [--iters 5]
+//! stibnitevector-cli perf [--paths 50000] [--deep]
 //! ```
 // Denied, not forbidden: the font listers shared with the desktop app allow it for their
 // DirectWrite (Windows) and CoreText (macOS) calls, and nothing else may.
@@ -72,38 +72,38 @@ fn stdout_failed(e: std::io::Error) -> ! {
     if e.kind() == std::io::ErrorKind::BrokenPipe {
         std::process::exit(0);
     }
-    eprintln!("vectorcraft-cli: can't write to stdout: {e}");
+    eprintln!("stibnitevector-cli: can't write to stdout: {e}");
     std::process::exit(1);
 }
 
 const USAGE: &str = "\
-vectorcraft-cli — VectorCraft automation
+stibnitevector-cli — StibniteVector automation
 
 USAGE:
-  vectorcraft-cli --safe-mode SUBCOMMAND ...
+  stibnitevector-cli --safe-mode SUBCOMMAND ...
       Run any subcommand without plug-ins: none loads or runs, and plug-in commands report that
       Safe Mode is on. Plug-ins stay installed. `--safe-mode mcp` serves a headless session and
       does not take --connect.
 
-  vectorcraft-cli mcp [--headless] [--when-closed launch|headless|error] [--automation-read-root DIR]... [--automation-write-root DIR]... [--allow-plugin-grants]
-      Run the MCP server on stdio. Every tool call goes to the open VectorCraft window while AI
+  stibnitevector-cli mcp [--headless] [--when-closed launch|headless|error] [--automation-read-root DIR]... [--automation-write-root DIR]... [--allow-plugin-grants]
+      Run the MCP server on stdio. Every tool call goes to the open StibniteVector window while AI
       agents may use it (Preferences › AI Integrations: \"Let AI agents use this window\" and Allow Agent Control on;
-      with the suite's AI-MCP flag, ArtCraft Launcher › Settings › AI agents), found
+      with the suite's AI-MCP flag, Norite Launcher › Settings › AI agents), found
       through the connection file the window publishes in the settings folder: no port or token to
       configure in the MCP client, and an app opened after the session started is found too. Otherwise the call runs in a session without
-      a window. While agents may use VectorCraft but it is closed, the saved closed-app choice
-      applies (open VectorCraft, the default; a session without a window in the agent folders; or
+      a window. While agents may use StibniteVector but it is closed, the saved closed-app choice
+      applies (open StibniteVector, the default; a session without a window in the agent folders; or
       an error); --when-closed overrides it. Files of the open window's agent requests stay in the
-      saved agent folders (Documents/ArtCraft/Agents/VectorCraft when none is set); the
+      saved agent folders (Documents/Norite/Agents/StibniteVector when none is set); the
       agent_folders tool names them. With the suite's AI-MCP flag, Preferences › AI Integrations
       shows both; without it, they keep their saved values. --headless always runs without a window.
       --connect ADDR (deprecated, removed in a later release) drives an app started with
-      vectorcraft --control PORT and its VECTORCRAFT_CONTROL_TOKEN.
+      stibnitevector --control PORT and its STIBNITEVECTOR_CONTROL_TOKEN.
       --automation-read-root / --automation-write-root confine the files the agent's commands read
       (open, place, relink, library loads…) and write (save, export, package, library saves…) to
       DIR, links followed; each may be given more than once, a path inside any of its folders being
       allowed, and a kind left out grants none of its access. They imply --headless: a running app
-      enforces its own (vectorcraft --control PORT --automation-read-root DIR …).
+      enforces its own (stibnitevector --control PORT --automation-read-root DIR …).
       --allow-plugin-grants lets plugin.install's grant and allowHeavy take effect in this session,
       so whoever sends the commands can give a plug-in the permissions it lists, and a heavy budget,
       with nobody approving them. Without it they are refused, and a plug-in that lists permissions
@@ -112,10 +112,10 @@ USAGE:
       recorded and counts as approved in later sessions. It implies --headless. It can't be used
       with --automation-read-root or --automation-write-root: a server confined to folders has no
       plug-in store, so it reads no grants.json, and a plug-in that lists permissions or asks for a
-      heavy budget does not install there. With VECTORCRAFT_NO_PREFS set there is no store either,
+      heavy budget does not install there. With STIBNITEVECTOR_NO_PREFS set there is no store either,
       and a grant accepted under this flag lasts for that session only.
 
-  vectorcraft-cli run [--in FILE] [--cmd ID [--params JSON] | --commands FILE|-]... [--export FILE]... [--scale N] [--ppi N] [--width N] [--height N] [--background V] [--allow-plugin-grants]
+  stibnitevector-cli run [--in FILE] [--cmd ID [--params JSON] | --commands FILE|-]... [--export FILE]... [--scale N] [--ppi N] [--width N] [--height N] [--background V] [--allow-plugin-grants]
       Headless batch: open FILE (any readable format) or start a new document, run commands in
       order, export each FILE in the format its extension picks (see Writable formats; a .ait FILE
       is a template, written as file.saveAsTemplate writes it). Raster exports use the document's
@@ -132,10 +132,10 @@ USAGE:
       --allow-plugin-grants lets plugin.install's grant and allowHeavy take effect in this run, as
       for mcp.
 
-  vectorcraft-cli commands
+  stibnitevector-cli commands
       Print the command catalogue as JSON.
 
-  vectorcraft-cli convert IN OUT [--scale N] [--ppi N] [--width N] [--height N] [--background V] [--artboard I | --range R] [--outline-text] [--decimals N] [--replace-lossy] [--editing-data] [--legacy-name-encoding ENC] [--preserve-editing] [--compress] [--ai-version 7|pdf] [--hidden-objects layer|omit|visible] [--transparent-images flatten|omit]
+  stibnitevector-cli convert IN OUT [--scale N] [--ppi N] [--width N] [--height N] [--background V] [--artboard I | --range R] [--outline-text] [--decimals N] [--replace-lossy] [--editing-data] [--legacy-name-encoding ENC] [--preserve-editing] [--compress] [--ai-version 7|pdf] [--hidden-objects layer|omit|visible] [--transparent-images flatten|omit]
       Open IN (any readable format) and export OUT in the format its extension picks (see Writable
       formats). Raster size: --width, else --height (pixels, the other side in proportion, within
       0.01 to 64 pixels per point), else --ppi, else 72 times --scale, else the document's raster
@@ -159,7 +159,7 @@ USAGE:
       attachment is written the result's warnings say so (it is left out, with its own warning, for
       --artboard or a --range without every artboard).
       --compress writes native .vectorcraft or .drawcraft output as gzip. It reopens normally in
-      VectorCraft. Omit the flag to keep the output readable as text.
+      StibniteVector. Omit the flag to keep the output readable as text.
       The result has the export's warnings, and importWarnings for what reading IN left out.
       --ai-version 7 writes a .ai as the legacy version 7 (layers, groups and type kept; one file
       per artboard, OUT-<artboard>.ai when there are several; default pdf, PDF-compatible), with
@@ -167,27 +167,27 @@ USAGE:
       visible), --transparent-images (default flatten, with the art under them; omit) and
       --outline-text (type as outlines instead of text).
 
-  vectorcraft-cli info FILE
+  stibnitevector-cli info FILE
       Print a JSON summary: the import warnings (what didn't come in as it was, such as an EPS
       read from its preview and why), title, colour mode, units, artboards, object counts by
       kind, fonts.
 
-  vectorcraft-cli thumbnail [--size N] IN OUT
+  stibnitevector-cli thumbnail [--size N] IN OUT
       Open IN (any readable format) and write OUT as a PNG of its first artboard (else the art),
       N pixels on its longer side (1 to 1024, default 256), with a transparent background. A
-      VectorCraft document or template saved with the Preview option and a preview at least N
+      StibniteVector document or template saved with the Preview option and a preview at least N
       pixels on its longer side gets that preview scaled down, without opening the document. Linux
       file managers run it for .vectorcraft, .drawcraft and .vctemplate files through
-      share/thumbnailers/ai.storyteller.vectorcraft.thumbnailer, and the Windows thumbnail
+      share/thumbnailers/studio.norite.stibnitevector.thumbnailer, and the Windows thumbnail
       handler (vectorcraft_thumbnail_handler.dll) runs it for Explorer. It exits with an error
       and writes nothing when IN is larger than 256 MiB, can't be opened, shows nothing, or takes
       longer than 20 seconds.
 
-  vectorcraft-cli bench FILE [--size WxH] [--iters N]
+  stibnitevector-cli bench FILE [--size WxH] [--iters N]
       Render FILE (any readable format) fitted to WxH (default 2880x1800) and print ms per frame
       (warm), multithreaded and single-threaded.
 
-  vectorcraft-cli perf [--paths N] [--deep] [--native-io [--artboards 1..4]]
+  stibnitevector-cli perf [--paths N] [--deep] [--native-io [--artboards 1..4]]
       Check the performance budgets (render, pan, hit test, save/load, SVG, Pathfinder, handle
       and segment drags) on a synthetic N-path document (default 50000). Exits non-zero if a
       budget is exceeded, unless the report says the machine is busy. --deep also times work with
@@ -258,7 +258,7 @@ fn main() -> ExitCode {
     let mut args = match text_args(std::env::args_os().skip(1)) {
         Ok(args) => args,
         Err(e) => {
-            let _ = writeln!(std::io::stderr(), "vectorcraft-cli: {e}");
+            let _ = writeln!(std::io::stderr(), "stibnitevector-cli: {e}");
             return ExitCode::FAILURE;
         }
     };
@@ -283,20 +283,20 @@ fn main() -> ExitCode {
         Some("perf") => perf::run(&args[1..]),
         Some("-h" | "--help" | "help") | None => help(),
         Some("-V" | "--version") => {
-            outln!("vectorcraft-cli {}", env!("CARGO_PKG_VERSION"));
+            outln!("stibnitevector-cli {}", env!("CARGO_PKG_VERSION"));
             Ok(())
         }
         Some(other) => Err(format!("unknown subcommand `{other}`\n\n{}", usage())),
     };
     if subcommand != Some("mcp") {
         for warning in vectorcraft_text::font_folder_warnings() {
-            let _ = writeln!(std::io::stderr(), "vectorcraft-cli: warning: {warning}");
+            let _ = writeln!(std::io::stderr(), "stibnitevector-cli: warning: {warning}");
         }
     }
     match r {
         Ok(()) => ExitCode::SUCCESS,
         Err(e) => {
-            eprintln!("vectorcraft-cli: {e}");
+            eprintln!("stibnitevector-cli: {e}");
             ExitCode::FAILURE
         }
     }
@@ -307,8 +307,8 @@ fn main() -> ExitCode {
 /// and files next to the preferences that the desktop app uses too, and lists the scripts of the Scripts folder there
 /// (`script.listInstalled`) and finds its Startup Scripts folder (`script.startup.run`, never run on its own), keeps each
 /// script's `Folder.userData` in the Script Data folder there, keeps File Info's
-/// metadata templates there and starts new documents from the New Document profiles there. `VECTORCRAFT_NO_PREFS` and
-/// `VECTORCRAFT_CONFIG_DIR` apply as they do there.
+/// metadata templates there and starts new documents from the New Document profiles there. `STIBNITEVECTOR_NO_PREFS` and
+/// `STIBNITEVECTOR_CONFIG_DIR` apply as they do there.
 fn with_stores(mut h: Headless) -> Headless {
     prefs_dir::attach_scripts_dir(&mut h.session);
     prefs_dir::attach_startup_scripts_dir(&mut h.session);
@@ -350,7 +350,7 @@ fn accepting_grants(mut h: Headless, allow: bool) -> Headless {
 }
 
 /// The stderr line `mcp --connect` prints: the flag works for one more release.
-const CONNECT_DEPRECATED: &str = "vectorcraft-cli: --connect is deprecated and will be removed in a later release; plain `vectorcraft-cli mcp` finds the open VectorCraft window while agents may use it (Preferences › AI Integrations)";
+const CONNECT_DEPRECATED: &str = "stibnitevector-cli: --connect is deprecated and will be removed in a later release; plain `stibnitevector-cli mcp` finds the open StibniteVector window while agents may use it (Preferences › AI Integrations)";
 
 /// `mcp`: the open VectorCraft window while the person lets agents use it (its own “Let AI agents use this window”, or
 /// the ArtCraft Launcher's switch with the `AI-MCP` flag), found through its connection file on every tool call, otherwise a headless session
@@ -395,7 +395,7 @@ fn mcp(args: &[String], safe_mode: bool) -> Result<(), String> {
         return Err("--allow-plugin-grants can't be used with --automation-read-root or --automation-write-root: a server confined to folders has no plug-in store to record a grant in".into());
     }
     if safe_mode && connect.is_some() {
-        return Err("--safe-mode runs a headless session without plug-ins; a running app loads its own: start it with `vectorcraft --safe-mode --control <port>`".into());
+        return Err("--safe-mode runs a headless session without plug-ins; a running app loads its own: start it with `stibnitevector --safe-mode --control <port>`".into());
     }
     let when_closed = match when_closed.as_deref() {
         None => None,
@@ -411,13 +411,13 @@ fn mcp(args: &[String], safe_mode: bool) -> Result<(), String> {
     let write: Vec<&Path> = write_roots.iter().map(Path::new).collect();
     let roots = AutomationRoots::new(&read, &write)?;
     if roots.is_some() && connect.is_some() {
-        return Err("--automation-read-root and --automation-write-root confine the headless server; a running app enforces its own roots: start it with `vectorcraft --control <port> --automation-read-root <dir> --automation-write-root <dir>`"
+        return Err("--automation-read-root and --automation-write-root confine the headless server; a running app enforces its own roots: start it with `stibnitevector --control <port> --automation-read-root <dir> --automation-write-root <dir>`"
             .into());
     }
     let backend: Box<dyn Backend> = if let Some(roots) = roots {
         // Every thread of this process, not only the server's: nothing reaches past the roots.
         file_access::confine_process(roots.clone());
-        eprintln!("vectorcraft-cli: files confined: {}", roots.describe());
+        eprintln!("stibnitevector-cli: files confined: {}", roots.describe());
         Box::new(accepting_grants(Headless::with_document().with_automation_roots(Some(roots)), allow_grants))
     } else if headless || safe_mode || allow_grants {
         Box::new(accepting_grants(with_stores(Headless::with_document()), allow_grants))
@@ -432,12 +432,12 @@ fn mcp(args: &[String], safe_mode: bool) -> Result<(), String> {
             // No settings folder (no home folder): no window can be found either, so `--when-closed error`
             // refuses rather than answering from a session the agent didn't ask for.
             None if when_closed == Some(WhenAppClosed::Error) => {
-                return Err("VectorCraft's settings folder can't be found (no home folder), so its window can't be either: open VectorCraft, or run `mcp` without `--when-closed error`".into());
+                return Err("StibniteVector's settings folder can't be found (no home folder), so its window can't be either: open StibniteVector, or run `mcp` without `--when-closed error`".into());
             }
             None => Box::new(with_stores(Headless::with_document())),
         }
     };
-    eprintln!("vectorcraft-cli: MCP server on stdio ({})", backend.describe());
+    eprintln!("stibnitevector-cli: MCP server on stdio ({})", backend.describe());
     // The binary owns the logger, not the library: installing one here keeps an embedder that
     // uses `vectorcraft_mcp` free to bring its own. Silent until a client sends logging/setLevel.
     vectorcraft_mcp::logging::install();
@@ -513,8 +513,8 @@ fn convert(args: &[String]) -> Result<(), String> {
     }
     let [input, output] = <[String; 2]>::try_from(files).map_err(|_| "convert needs IN and OUT")?;
     let format = vectorcraft_engine::cmd::fileio::format_for_name(&output);
-    if compress && !format.is_some_and(|f| f.id == "vectorcraft") {
-        return Err("--compress requires native VectorCraft output (.vectorcraft or .drawcraft)".into());
+    if compress && !format.is_some_and(|f| f.id == "stibnitevector") {
+        return Err("--compress requires native StibniteVector output (.vectorcraft or .drawcraft)".into());
     }
     let template = is_template(&output);
     if template && (artboard.is_some() || range.is_some()) {
@@ -578,7 +578,7 @@ fn convert(args: &[String]) -> Result<(), String> {
         let skipped = vectorcraft_engine::cmd::fileio::pdf::EDITING_NEEDS_EVERY_ARTBOARD;
         let embedded = !obj.get("warnings").and_then(Value::as_array).is_some_and(|w| w.iter().any(|w| w.as_str() == Some(skipped)));
         if embedded {
-            let note = "The PDF embeds the native VectorCraft document as an attachment (preserveEditing).";
+            let note = "The PDF embeds the native StibniteVector document as an attachment (preserveEditing).";
             if let Some(Value::Array(w)) = obj.get_mut("warnings") {
                 if !w.iter().any(|w| w.as_str() == Some(note)) {
                     w.push(json!(note));
@@ -714,7 +714,7 @@ fn thumbnail(args: &[String]) -> Result<(), String> {
     // The process ends when the time is up, wherever the work is: OUT is written whole or not at all.
     std::thread::spawn(|| {
         std::thread::sleep(THUMBNAIL_TIME);
-        eprintln!("vectorcraft-cli: thumbnail: took longer than {} seconds", THUMBNAIL_TIME.as_secs());
+        eprintln!("stibnitevector-cli: thumbnail: took longer than {} seconds", THUMBNAIL_TIME.as_secs());
         std::process::exit(1);
     });
     let len = std::fs::metadata(input).map_err(|e| format!("{input}: {e}"))?.len();

@@ -28,7 +28,7 @@ const VALID: &[&str] = &[
     "s = 'line\\\ncontinued';\nu = 1;\n",
     "x = a++ / 2;\ny = (b) / 2;\nz = c[0] / 2;\n",
     "r = /[/]/;\nq = /\\//;\n",
-    "#target vectorcraft\n#include \"lib.jsxinc\"\n//@includepath \"~/x\"\nvar a = 1;\n#targetengine session\n",
+    "#target stibnitevector\n#include \"lib.jsxinc\"\n//@includepath \"~/x\"\nvar a = 1;\n#targetengine session\n",
     "a = 1;\r\nb = 2;\r\nc = 3;",
     "a = 1;\u{2028}b = 2;\u{2029}c = 3;\n",
     "typeof /x/ === 'object';\nvoid /y/;\n",

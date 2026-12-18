@@ -162,7 +162,7 @@ struct SheetPaint {
 
 impl egui::Plugin for SheetPaint {
     fn debug_name(&self) -> &'static str {
-        "VectorCraft print preview"
+        "StibniteVector print preview"
     }
 
     fn on_end_pass(&mut self, ui: &mut egui::Ui) {

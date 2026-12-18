@@ -257,7 +257,7 @@ struct ToolDraftInput;
 
 impl egui::Plugin for ToolDraftInput {
     fn debug_name(&self) -> &'static str {
-        "VectorCraft Tool Options text input"
+        "StibniteVector Tool Options text input"
     }
 
     fn input_hook(&mut self, ctx: &Context, input: &mut RawInput) {
@@ -266,7 +266,7 @@ impl egui::Plugin for ToolDraftInput {
 }
 
 fn routed_text_input_id(viewport: ViewportId) -> Id {
-    Id::unique(("vectorcraft.tool_options.routed_text_input", viewport))
+    Id::unique(("stibnitevector.tool_options.routed_text_input", viewport))
 }
 
 /// Records whether the next pass has input that may edit text before Craft routes it.

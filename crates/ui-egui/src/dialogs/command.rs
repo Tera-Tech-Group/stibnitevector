@@ -1249,7 +1249,7 @@ mod tests {
     fn param_dialog_waits_for_a_plug_in_still_loading() {
         use vectorcraft_plugins::wat as tpl;
         let id = "test.ui.paramdialogloading";
-        let dir = std::env::temp_dir().join(format!("vectorcraft-ui-param-dialog-loading-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("stibnitevector-ui-param-dialog-loading-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         let manifest = format!(r#"{{"id":"{id}","name":"Test {id}","version":"1","kind":"filter","commands":[{{"id":"look","label":"Look"}}]}}"#);

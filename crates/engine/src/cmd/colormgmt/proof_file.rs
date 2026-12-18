@@ -18,7 +18,7 @@ use super::{Result, Session, bad, setup_params, store_view, text_param, view_jso
 /// The extension of a proof setup file.
 pub const EXT: &str = "vcproof";
 /// The `format` a proof setup file names.
-pub const FORMAT: &str = "vectorcraft-proof-setup";
+pub const FORMAT: &str = "stibnitevector-proof-setup";
 /// The format version this build writes and reads.
 const VERSION: u64 = 1;
 /// The largest proof setup file `view.proofSetup.load` reads, bytes (VectorCraft's own limit).

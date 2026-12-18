@@ -411,7 +411,7 @@ fn map_after_edit(state: &BoxState, drawn: &BoxState, rect: Rect, map: &SurfaceM
 }
 
 /// The temporary memory key of the flat view's [`HeldBox`], with the surface's number.
-const HELD_BOX: &str = "vectorcraft.mapArt.heldBox";
+const HELD_BOX: &str = "stibnitevector.mapArt.heldBox";
 
 /// The box of a running press in the flat view, the map it left and the art's box it was measured on. While the
 /// stored map is still that map, the view shows this box: one rebuilt from the map's rounded numbers would differ from

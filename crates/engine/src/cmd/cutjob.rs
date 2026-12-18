@@ -152,7 +152,7 @@ fn machines(_: &mut Session, _: &Value) -> Result<Value> {
 /// The data key ([`vectorcraft_doc::ObjectAttributes::data`]) that marks the layer `cut.marks`
 /// made, its value the id of the artboard the marks were put around. A layer the user named
 /// [`MARKS_LAYER`] without it is ordinary art.
-pub(crate) const MARKS_KEY: &str = "vectorcraft-registration-marks";
+pub(crate) const MARKS_KEY: &str = "stibnitevector-registration-marks";
 
 /// The value of [`MARKS_KEY`] on `node`, when it is a layer that carries the key.
 fn marks_value(node: &Node) -> Option<&str> {

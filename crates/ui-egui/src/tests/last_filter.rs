@@ -364,7 +364,7 @@ fn a_retry_that_replaces_the_filter_after_it_ran_in_a_batch_forgets_it() {
     let mut h = window(app());
     let app = h.state_mut();
     let id = "test.ui.last.retried";
-    let store = std::env::temp_dir().join(format!("vectorcraft-ui-last-filter-retry-{}", std::process::id()));
+    let store = std::env::temp_dir().join(format!("stibnitevector-ui-last-filter-retry-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&store);
     std::fs::create_dir_all(&store).unwrap();
     app.session.attach_plugin_store(store.clone());

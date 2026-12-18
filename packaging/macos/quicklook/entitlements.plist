@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- Entitlements of the Quick Look extensions (VectorCraftThumbnail.appex, VectorCraftPreview.appex).
+<!-- Entitlements of the Quick Look extensions (StibniteVectorThumbnail.appex, StibniteVectorPreview.appex).
      App extensions must be sandboxed (unlike the app, ../entitlements.plist). They only read the
      file Quick Look hands them, which the sandbox lets them open; the read-only file access is
      the least that covers it. No network, no writes. -->

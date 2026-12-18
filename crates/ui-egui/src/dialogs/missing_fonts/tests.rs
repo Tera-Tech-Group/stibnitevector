@@ -185,7 +185,7 @@ fn a_pdf_with_editable_text_points_to_the_pdf_text_preference() {
     open(&mut app, &doc);
     pump(&mut app);
     assert_eq!(family(&app).as_deref(), Some("No Such Font Family"));
-    assert_eq!(fields(&app).unwrap()["pdfOutlines"], false, "a VectorCraft document");
+    assert_eq!(fields(&app).unwrap()["pdfOutlines"], false, "a StibniteVector document");
 }
 
 #[test]

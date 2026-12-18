@@ -15,7 +15,7 @@ pub(crate) struct Folder(pub(crate) PathBuf);
 
 impl Folder {
     pub(crate) fn new(name: &str) -> Self {
-        let dir = std::env::temp_dir().join(format!("vectorcraft-links-{name}-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("stibnitevector-links-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         Self(dir)
@@ -2918,7 +2918,7 @@ fn confined_native_output_refuses_a_linked_image_file_outside_the_read_roots() {
     let file = |name: &str| home.file(name);
     let out = file("out");
     refused(&mut s, "document.serialize", json!({}));
-    for format in ["vectorcraft", "template", "pdf", "ai", "eps"] {
+    for format in ["stibnitevector", "template", "pdf", "ai", "eps"] {
         refused(&mut s, "document.serialize", json!({"format": format}));
         refused(&mut s, "document.export", json!({"format": format}));
         refused(&mut s, "document.export", json!({"format": format, "selectedOnly": true}));
@@ -2927,7 +2927,7 @@ fn confined_native_output_refuses_a_linked_image_file_outside_the_read_roots() {
     refused(&mut s, "document.export", json!({"format": "pdf", "path": file("export.pdf")}));
     refused(&mut s, "document.export", json!({"format": "ai", "path": file("export.ai")}));
     refused(&mut s, "document.export", json!({"format": "eps", "path": file("export.eps")}));
-    refused(&mut s, "document.export", json!({"format": "vectorcraft", "path": file("export.vectorcraft")}));
+    refused(&mut s, "document.export", json!({"format": "stibnitevector", "path": file("export.vectorcraft")}));
     refused(&mut s, "document.exportPdf", json!({}));
     refused(&mut s, "document.exportPdf", json!({"path": file("direct.pdf")}));
     refused(&mut s, "document.exportEps", json!({"path": file("direct.eps")}));
@@ -2940,7 +2940,7 @@ fn confined_native_output_refuses_a_linked_image_file_outside_the_read_roots() {
     refused(&mut s, "file.saveCopy", json!({"path": file("copy.vectorcraft")}));
     refused(&mut s, "file.saveAsTemplate", json!({}));
     refused(&mut s, "file.saveAsTemplate", json!({"format": "ait"}));
-    refused(&mut s, "document.exportForScreens", json!({"folder": out, "formats": [{"format": "png"}, {"format": "vectorcraft"}]}));
+    refused(&mut s, "document.exportForScreens", json!({"folder": out, "formats": [{"format": "png"}, {"format": "stibnitevector"}]}));
     refused(&mut s, "document.exportForScreens", json!({"zip": true, "formats": [{"format": "pdf", "preserveEditing": true}]}));
     refused(&mut s, "assets.export", json!({"folder": out, "formats": [{"format": "ai"}]}));
     refused(&mut s, "assets.export", json!({"folder": out, "formats": [{"format": "eps"}]}));
@@ -2981,7 +2981,7 @@ fn confined_native_output_refuses_a_data_set_image_outside_the_read_roots() {
     let written = |s: &mut Session, p: Value| {
         confine(roots.as_ref(), || s.execute("document.serialize", &p)).unwrap_or_else(|e| panic!("{p}: {e}"));
     };
-    for format in ["vectorcraft", "template", "pdf", "ai", "eps"] {
+    for format in ["stibnitevector", "template", "pdf", "ai", "eps"] {
         refused(&mut s, "document.serialize", json!({"format": format}));
     }
     refused(&mut s, "document.serialize", json!({"format": "svg", "preserveEditing": true}));
@@ -3001,14 +3001,14 @@ fn confined_native_output_refuses_a_data_set_image_outside_the_read_roots() {
     // Without roots, the native document keeps the data set's image as stored.
     let r = s.execute("document.serialize", &json!({})).unwrap();
     let bytes = vectorcraft_format::base64_decode(r["dataBase64"].as_str().unwrap()).unwrap();
-    let carried = carried_document("vectorcraft", &bytes);
+    let carried = carried_document("stibnitevector", &bytes);
     assert_eq!(carried.variables.datasets[0].values["Photo"], vectorcraft_doc::DataValue::Image(outside.clone()));
     // An image inside the read roots.
     set_image(&mut s, &home.file("photo.png"));
-    written(&mut s, json!({"format": "vectorcraft"}));
+    written(&mut s, json!({"format": "stibnitevector"}));
     // Stored brushes that cannot be read: their links cannot be checked.
     std::sync::Arc::make_mut(&mut s.doc_mut().unwrap().doc).unknown.insert(vectorcraft_brush::DOC_KEY.into(), json!(["not a brush"]));
-    refused(&mut s, "document.serialize", json!({"format": "vectorcraft"}));
+    refused(&mut s, "document.serialize", json!({"format": "stibnitevector"}));
     written(&mut s, json!({"format": "png"}));
 }
 
@@ -3028,7 +3028,7 @@ fn confined_screens_rows_check_the_artboard_each_file_holds() {
     s.execute("artboard.new", &json!({"x": 2000, "y": 0, "width": 100, "height": 100})).unwrap();
     s.execute("shape.rectangle", &json!({"x": 2010, "y": 10, "width": 50, "height": 20})).unwrap();
     let roots = AutomationRoots::new(&[home.0.as_path()], &[home.0.as_path()]).unwrap();
-    for format in ["vectorcraft", "ai", "eps"] {
+    for format in ["stibnitevector", "ai", "eps"] {
         let p = |range: &str| json!({"range": range, "formats": [{"format": format}]});
         let r = confine(roots.as_ref(), || s.execute("document.exportForScreens", &p("2"))).unwrap_or_else(|e| panic!("{format}: {e}"));
         assert_eq!(r["files"].as_array().map(Vec::len), Some(1), "{format}: {r}");
@@ -3100,7 +3100,7 @@ fn confined_native_output_leaves_out_an_export_folder_outside_the_read_roots() {
             let r = if confined { confine(roots.as_ref(), || s.execute(cmd, &p)) } else { s.execute(cmd, &p) };
             r.unwrap_or_else(|e| panic!("{cmd} {p}: {e}"))
         };
-        for format in ["vectorcraft", "template", "pdf", "ai", "eps"] {
+        for format in ["stibnitevector", "template", "pdf", "ai", "eps"] {
             let r = run(s, "document.serialize", json!({"format": format}));
             let bytes = vectorcraft_format::base64_decode(r["dataBase64"].as_str().unwrap()).unwrap();
             check(&carried_document(format, &bytes), folder, &format!("{format} serialize"));

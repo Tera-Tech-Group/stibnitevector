@@ -25,11 +25,11 @@ use crate::icons::ToolIcons;
 use crate::{UiState, VectorcraftApp};
 
 /// The application's name in the application menu and in the layout's own rows.
-pub(crate) const APP_NAME: &str = "VectorCraft";
+pub(crate) const APP_NAME: &str = "StibniteVector";
 
 /// The English labels of the rows a Mac layout writes itself, which the catalogs translate.
 pub(crate) const MAC_LABELS: &[&str] =
-    &["Settings", "Appearance", "Services", "Hide VectorCraft", "Hide Others", "Show All", "Minimize", "Zoom", "Bring All to Front"];
+    &["Settings", "Appearance", "Services", "Hide StibniteVector", "Hide Others", "Show All", "Minimize", "Zoom", "Bring All to Front"];
 
 /// The tooltip of a row that is not built yet.
 pub(crate) const TODO_TOOLTIP: &str = "Coming soon — tracked in the parity plan";
@@ -245,7 +245,7 @@ pub(crate) struct MenuInputPass;
 
 impl egui::Plugin for MenuInputPass {
     fn debug_name(&self) -> &'static str {
-        "VectorCraft menu input pass"
+        "StibniteVector menu input pass"
     }
 
     fn on_begin_pass(&mut self, ui: &mut egui::Ui) {
@@ -258,7 +258,7 @@ impl egui::Plugin for MenuInputPass {
 }
 
 fn menu_input_pass_id(viewport: egui::ViewportId) -> egui::Id {
-    egui::Id::unique(("vectorcraft-menu-input-pass", viewport))
+    egui::Id::unique(("stibnitevector-menu-input-pass", viewport))
 }
 
 /// The identity of the pass whose input `ctx` holds: the same during the pass and after it ends, until the next pass
@@ -372,7 +372,7 @@ pub(crate) fn gate_lets(app: &VectorcraftApp, command: &CommandRef) -> bool {
 
 pub(crate) fn role(title: &str) -> MenuRole {
     match title {
-        "VectorCraft" => MenuRole::App,
+        "StibniteVector" => MenuRole::App,
         "File" => MenuRole::File,
         "Edit" => MenuRole::Edit,
         "Window" => MenuRole::Window,

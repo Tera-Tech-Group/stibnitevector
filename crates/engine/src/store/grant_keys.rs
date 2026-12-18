@@ -195,7 +195,7 @@ pub(crate) fn set_current_generation(folder: &Path, generation: u64) -> Result<(
 
 /// The start of every MAC input: what it is a MAC of, and the version of the file.
 #[cfg(not(target_arch = "wasm32"))]
-const DOMAIN: &[u8] = b"VectorCraft plug-in grants v1\0";
+const DOMAIN: &[u8] = b"StibniteVector plug-in grants v1\0";
 
 /// The MAC of `grants` (the grants list as compact JSON) at `generation` in the plug-in store whose
 /// folder is `folder` ([`super::plugin_store_key`]), made with `key`. The folder and the generation
@@ -439,7 +439,7 @@ fn creation_lock() -> Result<std::fs::File, KeyStoreError> {
         .truncate(false)
         .read(true)
         .write(true)
-        .open(dir.join("vectorcraft-plugin-grant-key.lock"))
+        .open(dir.join("stibnitevector-plugin-grant-key.lock"))
         .map_err(|e| KeyStoreError(format!("can't open the key's lock ({e})")))?;
     file.lock().map_err(|e| KeyStoreError(format!("can't lock the key's lock ({e})")))?;
     Ok(file)

@@ -9,7 +9,7 @@ use vectorcraft_engine::Session;
 
 #[test]
 fn a_relative_path_finds_relative_links() {
-    let dir = std::env::temp_dir().join(format!("vectorcraft-relative-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("stibnitevector-relative-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let mut png = Vec::new();
     {

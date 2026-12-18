@@ -19,7 +19,7 @@ use crate::VectorcraftApp;
 pub const COMMAND: &str = "type.smartPunctuation";
 
 // PLAN: a SaveKey is `crate_prefix.name`, so the key carries the `vectorcraft` prefix.
-const REMEMBER: SaveKey = SaveKey::new("vectorcraft.smartPunctuation");
+const REMEMBER: SaveKey = SaveKey::new("stibnitevector.smartPunctuation");
 
 /// The replacement options in the dialog's order: (field, the key of their count in the
 /// command's reply, label).

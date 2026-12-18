@@ -66,7 +66,7 @@ mod tests {
     // test-lint: allow never-run macOS only; CI runs tests on Linux and FreeBSD
     #[test]
     fn fonts_registered_from_other_folders_are_listed() {
-        let dir = tempfile::Builder::new().prefix("vectorcraft-mac-fonts-").tempdir().unwrap();
+        let dir = tempfile::Builder::new().prefix("stibnitevector-mac-fonts-").tempdir().unwrap();
         // A space in the name: the URL's escapes are decoded. The bundled serif isn't a font macOS
         // installs.
         let file = dir.path().join("Registered Font.ttf");

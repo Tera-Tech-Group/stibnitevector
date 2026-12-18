@@ -7,7 +7,7 @@
 //! places. A Paste the user gives decodes another app's bitmap on the same thread, and runs once it
 //! is decoded ([`adopt_for_paste`]). Files are read and placed in the order they were started.
 //! `file.place`, `file.place.queue` and `edit.paste*` from MCP and scripts run at once, and so does
-//! every place and paste on wasm (no threads), with `VECTORCRAFT_SYNC_OPEN` set, and in unit tests
+//! every place and paste on wasm (no threads), with `STIBNITEVECTOR_SYNC_OPEN` set, and in unit tests
 //! that do not set `off_the_ui_thread` ([`available`]).
 
 use std::collections::HashMap;
@@ -500,7 +500,7 @@ fn spawn_labeled(
         lane.notify();
     });
     let jobs = app.jobs();
-    app.placing.lane.push(&*jobs, "vectorcraft-place", job);
+    app.placing.lane.push(&*jobs, "stibnitevector-place", job);
     let started = crate::export_progress::now(app);
     let keep = app.placing.keep_next.take();
     let select_on_failure = app.placing.select_on_failure.take();

@@ -1,4 +1,4 @@
-use craft::behavior::{ColumnWidth, IconId};
+use craft::behavior::ColumnWidth;
 use craft::i18n::WordSet as _;
 use craft::ui::buttons::{Link, LinkLook};
 use craft::ui::contract::{Bind, Gap, Pad, Props as _, Show as _, ShowContainer as _, clicked};
@@ -7,7 +7,7 @@ use craft::ui::layout::CellAlign;
 use craft::ui::layout_components::{Grid, Stack};
 use craft::ui::runtime::env::{Env, Overrides, WordRows, WordsOverride, with_env};
 use craft::ui::sections::Section;
-use craft::ui::shell::{RecentFile, ShellWords, StartAction, StartLayout, StartLink, StartPlace, StartScreen, Template};
+use craft::ui::shell::{RecentFile, ShellWords, StartAction, StartLayout, StartPlace, StartScreen, Template};
 use craft::ui::style::{SurfaceKind, TypeRole};
 
 use super::{Ui, VectorcraftApp, json};
@@ -39,11 +39,6 @@ pub(super) fn home(app: &mut VectorcraftApp, ui: &mut Ui, rect: egui::Rect) {
         .collect();
     // The card shows an upright page, as Letter's does; the dialog it opens sets the size.
     templates.push(Template::new(NEW_DIALOG_CARD, tl!("More Settings"), tl!("Custom size and units")).page(612.0, 792.0));
-    let mut links = vec![];
-    let discord = crate::credits::discord_url(app);
-    if !discord.is_empty() {
-        links.push(StartLink::url(tl!("Join our Discord"), Some(IconId::new("message-circle")), discord).primary());
-    }
     let mut pressed = None;
     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(rect).layout(egui::Layout::top_down(egui::Align::Min)));
     let words = recent_words(app.ui_language());
@@ -58,15 +53,13 @@ pub(super) fn home(app: &mut VectorcraftApp, ui: &mut Ui, rect: egui::Rect) {
     // Learn follows the presets, which stand right under New and Open as in production 0.24.1.
     let start = StartScreen::new(Bind::bound(&mut app.ui.home_view), Bind::bound(&mut app.ui.home_sort), &recent)
         .layout(StartLayout::Column)
-        .title(tl!("Welcome to VectorCraft"))
+        .title(tl!("Welcome to StibniteVector"))
         .subtitle(tl!("Vector illustration — fast, open, scriptable."))
         .new_label(tl!("New file"))
         .open_label(tl!("Open"))
         .max_recent(6)
         .templates(&templates)
         .templates_title(tl!("Quickly start a new file"))
-        .links(&links)
-        .links_title(tl!("Community"))
         .section(StartPlace::AfterSections, |ui, _| learn(ui, &mut pressed));
     let out = with_env(&mut child, set_env, |ui| start.show(ui));
     for action in out.actions {

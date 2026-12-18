@@ -3,7 +3,7 @@
 //! when a pen is attached as the app starts: winit 0.30 doesn't bind the Wayland tablet protocol, so
 //! on native Wayland the app reads the pen itself where the compositor offers that protocol
 //! (`tablet::start_wayland`), and otherwise the pen moves only the compositor's cursor; XWayland
-//! hands the pen to X11 windows as a pointer (#2028, #4967). `VECTORCRAFT_NATIVE_WAYLAND=1` keeps a
+//! hands the pen to X11 windows as a pointer (#2028, #4967). `STIBNITEVECTOR_NATIVE_WAYLAND=1` keeps a
 //! pen's window on Wayland unless the X11 preference is selected. Only when XWayland can run the
 //! window: an X display is set and the X11 libraries winit loads at runtime are installed.
 //! Otherwise the window opens on Wayland,
@@ -39,7 +39,7 @@ pub enum Choice {
     /// Wayland: the session has no X display (`DISPLAY` is unset, as in the Flatpak on a Wayland
     /// session), so XWayland can't be used. `x11` is whether X11 (XWayland) was chosen.
     NoXDisplay { x11: bool },
-    /// Wayland: `VECTORCRAFT_NATIVE_WAYLAND` keeps the window there.
+    /// Wayland: `STIBNITEVECTOR_NATIVE_WAYLAND` keeps the window there.
     NativeWayland,
     /// Wayland: no pen is attached.
     NoPen,
@@ -56,7 +56,7 @@ impl Choice {
 
 /// Where the saved `linuxDisplayServer` and the environment open the window: XWayland for `x11`
 /// chosen, or for any other choice (`automatic`, `x11WithPen`, none saved) with `pen` finding a pen
-/// and `VECTORCRAFT_NATIVE_WAYLAND` unset (or `0`), on a Wayland session (winit picks Wayland
+/// and `STIBNITEVECTOR_NATIVE_WAYLAND` unset (or `0`), on a Wayland session (winit picks Wayland
 /// whenever `WAYLAND_DISPLAY` or `WAYLAND_SOCKET` is set) with an X display to open. `pen` runs
 /// only after the other checks.
 pub fn choose(pref: Option<&str>, var: impl Fn(&str) -> Option<OsString>, pen: impl FnOnce() -> PenProbe) -> Choice {
@@ -71,7 +71,7 @@ pub fn choose(pref: Option<&str>, var: impl Fn(&str) -> Option<OsString>, pen: i
     if x11 {
         return Choice::Chosen;
     }
-    if var("VECTORCRAFT_NATIVE_WAYLAND").is_some_and(|v| !v.is_empty() && v != "0") {
+    if var("STIBNITEVECTOR_NATIVE_WAYLAND").is_some_and(|v| !v.is_empty() && v != "0") {
         return Choice::NativeWayland;
     }
     match pen() {
@@ -220,12 +220,12 @@ mod tests {
     /// Automatic and X11 (XWayland) When a Pen Is Attached (#2028, #4967): XWayland on a Wayland
     /// session with an X display when a pen is found, where the pen reaches the window, the
     /// session's own display server otherwise. The pen check runs only on such a session, and
-    /// `VECTORCRAFT_NATIVE_WAYLAND` keeps Wayland.
+    /// `STIBNITEVECTOR_NATIVE_WAYLAND` keeps Wayland.
     #[test]
     fn a_pen_opens_xwayland_unless_native_wayland_is_asked_for() {
         let wayland = env(&[("WAYLAND_DISPLAY", "wayland-0"), ("DISPLAY", ":0")]);
-        let native = env(&[("WAYLAND_DISPLAY", "wayland-0"), ("DISPLAY", ":0"), ("VECTORCRAFT_NATIVE_WAYLAND", "1")]);
-        let not_native = env(&[("WAYLAND_DISPLAY", "wayland-0"), ("DISPLAY", ":0"), ("VECTORCRAFT_NATIVE_WAYLAND", "0")]);
+        let native = env(&[("WAYLAND_DISPLAY", "wayland-0"), ("DISPLAY", ":0"), ("STIBNITEVECTOR_NATIVE_WAYLAND", "1")]);
+        let not_native = env(&[("WAYLAND_DISPLAY", "wayland-0"), ("DISPLAY", ":0"), ("STIBNITEVECTOR_NATIVE_WAYLAND", "0")]);
         for pref in [Some("automatic"), None, Some("x11WithPen")] {
             assert!(wanted(pref, &wayland, || true), "{pref:?}");
             assert!(wanted(pref, env(&[("WAYLAND_SOCKET", "3"), ("DISPLAY", ":0")]), || true), "{pref:?}");
@@ -247,7 +247,7 @@ mod tests {
     fn the_choice_says_why_the_window_stays_on_wayland() {
         let wayland = env(&[("WAYLAND_DISPLAY", "wayland-0"), ("DISPLAY", ":0")]);
         let no_x = env(&[("WAYLAND_DISPLAY", "wayland-0")]);
-        let native = env(&[("WAYLAND_DISPLAY", "wayland-0"), ("DISPLAY", ":0"), ("VECTORCRAFT_NATIVE_WAYLAND", "1")]);
+        let native = env(&[("WAYLAND_DISPLAY", "wayland-0"), ("DISPLAY", ":0"), ("STIBNITEVECTOR_NATIVE_WAYLAND", "1")]);
         let pen = || Ok(Some("ELAN9008:00 04F3:2C82 Stylus".to_string()));
         let never = || -> PenProbe { panic!("the pen check ran") };
         assert_eq!(choose(None, env(&[("DISPLAY", ":0")]), never), Choice::NotWayland);

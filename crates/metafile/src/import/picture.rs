@@ -759,9 +759,9 @@ impl Mapper {
         let n = lost.skipped;
         if n > 0 {
             let skipped = if n == 1 {
-                format!("{n} record of kinds VectorCraft doesn't read was skipped")
+                format!("{n} record of kinds StibniteVector doesn't read was skipped")
             } else {
-                format!("{n} records of kinds VectorCraft doesn't read were skipped")
+                format!("{n} records of kinds StibniteVector doesn't read were skipped")
             };
             self.warnings.push(skipped);
         }
@@ -1131,7 +1131,7 @@ pub(crate) fn convert(pic: craft_metafile::Picture) -> crate::Picture {
     let imported = m.finish(Kind::Wmf, lost);
     let mut p = crate::Picture { document: imported.document, warnings: imported.warnings };
     if p.document.layers.iter().all(|l| l.children().is_none_or(|c| c.is_empty())) {
-        p.warnings.push("the picture draws nothing VectorCraft reads".to_string());
+        p.warnings.push("the picture draws nothing StibniteVector reads".to_string());
     }
     p
 }

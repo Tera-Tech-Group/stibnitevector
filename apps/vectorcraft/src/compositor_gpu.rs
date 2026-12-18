@@ -203,7 +203,7 @@ mod tests {
     #[cfg(target_os = "linux")]
     #[test]
     fn the_gpu_behind_a_device_number_comes_from_sysfs() -> std::io::Result<()> {
-        let dir = tempfile::Builder::new().prefix("vectorcraft-dev-char-").tempdir()?;
+        let dir = tempfile::Builder::new().prefix("stibnitevector-dev-char-").tempdir()?;
         // /sys/dev/char/226:128 links to the render node, whose `device` is the PCI GPU.
         std::fs::create_dir_all(dir.path().join("226:128/device"))?;
         std::fs::write(dir.path().join("226:128/device/vendor"), "0x10de\n")?;

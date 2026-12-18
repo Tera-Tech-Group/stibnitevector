@@ -453,7 +453,7 @@ fn compare_draft(old: Document<'_>, new: Document<'_>, draft: &str) -> Result<So
                     .flat_map(|subpath| &subpath.anchors)
                     .all(|anchor| [anchor.p, anchor.h_in, anchor.h_out].into_iter().all(point_in_range));
                 if !valid {
-                    return Err("Path coordinates are outside VectorCraft's drawing range".into());
+                    return Err("Path coordinates are outside StibniteVector's drawing range".into());
                 }
                 Ok(SourcePathEdit { path, original: a.attribute("d").unwrap_or_default().to_owned() })
             })
@@ -706,7 +706,7 @@ mod tests {
 
     #[test]
     fn source_rejects_reserved_import_ids() {
-        let reserved = SOURCE.replace("id=\"mark\"", "id=\"vectorcraft-id-12\"");
+        let reserved = SOURCE.replace("id=\"mark\"", "id=\"stibnitevector-id-12\"");
         let Err(error) = changes(SOURCE, &reserved) else { panic!("expected a reserved ID error") };
         assert!(error.contains("reserved for SVG import"), "{error}");
 

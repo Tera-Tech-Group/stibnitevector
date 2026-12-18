@@ -1084,7 +1084,7 @@ mod tests {
     #[test]
     fn settings_load_texture_answers_into_the_gallery() {
         use vectorcraft_effects::pixel::{TEXTURE_IMAGE, texture};
-        let dir = std::env::temp_dir().join(format!("vectorcraft-gallery-texture-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("stibnitevector-gallery-texture-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let path = dir.join("texture.png");
         image::RgbaImage::from_fn(6, 4, |x, y| image::Rgba([(x * 40) as u8, (y * 60) as u8, 90, 255])).save(&path).unwrap();

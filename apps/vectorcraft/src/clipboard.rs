@@ -2922,7 +2922,7 @@ mod portable {
                         if self.logged.swap(true, Ordering::Relaxed) {
                             log::debug!("the system clipboard is still unavailable ({why}); next try in {wait:?}");
                         } else {
-                            log::warn!("the system clipboard is unavailable ({why}): Copy and Paste stay inside VectorCraft");
+                            log::warn!("the system clipboard is unavailable ({why}): Copy and Paste stay inside StibniteVector");
                         }
                         self.failed = Some(Failed { at: now, wait });
                     }
@@ -4188,7 +4188,7 @@ mod portable {
         #[cfg(any(target_os = "linux", target_os = "freebsd", target_os = "dragonfly", target_os = "netbsd", target_os = "openbsd"))]
         #[test]
         fn a_paste_after_an_unanswered_text_read_takes_copied_files_before_reading_the_bitmap() {
-            let d = tempfile::Builder::new().prefix("vectorcraft-late-files-").tempdir().unwrap();
+            let d = tempfile::Builder::new().prefix("stibnitevector-late-files-").tempdir().unwrap();
             let art = d.path().join("art.png");
             let mut png = vec![];
             image::RgbaImage::new(2, 2).write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png).unwrap();
@@ -6175,7 +6175,7 @@ mod wayland {
         #[test]
         fn files_copied_in_a_file_manager_paste_as_their_art() {
             use vectorcraft_engine::cmd::clipboard::PASTE_ORDER;
-            let d = tempfile::Builder::new().prefix("vectorcraft-wayland-files-").tempdir().unwrap();
+            let d = tempfile::Builder::new().prefix("stibnitevector-wayland-files-").tempdir().unwrap();
             let (notes, red) = (d.path().join("notes.txt"), d.path().join("red image.png"));
             let mut png = vec![];
             image::RgbaImage::new(2, 2).write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png).unwrap();
@@ -6289,7 +6289,7 @@ mod tests {
     use super::*;
 
     fn dir(name: &str) -> tempfile::TempDir {
-        tempfile::Builder::new().prefix(&format!("vectorcraft-clipboard-{name}-")).tempdir().unwrap()
+        tempfile::Builder::new().prefix(&format!("stibnitevector-clipboard-{name}-")).tempdir().unwrap()
     }
 
     #[test]

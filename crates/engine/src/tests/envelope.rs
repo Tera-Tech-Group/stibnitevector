@@ -493,7 +493,7 @@ fn warped_type_in_a_symbol_reopens_unchanged() {
     s.execute("symbol.new", &json!({"name": "Master"})).unwrap();
     let render = |s: &Session| vectorcraft_render::Renderer::new().render(&s.doc().unwrap().doc, 400, 300, Affine::IDENTITY, &Default::default());
     let before = render(&s);
-    let dir = std::env::temp_dir().join(format!("vectorcraft-1738-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("stibnitevector-1738-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let path = dir.join("warped.vectorcraft");
     s.execute("document.save", &json!({"path": path})).unwrap();
@@ -675,7 +675,7 @@ fn a_saved_envelope_of_type_reopens_mapped_from_its_glyphs() {
     let e = id_of(&s.execute("object.envelope.makeWithWarp", &json!({"style": "flag", "bend": 40})).unwrap());
     let render = |s: &Session| vectorcraft_render::Renderer::new().render(&s.doc().unwrap().doc, 600, 400, Affine::IDENTITY, &Default::default());
     let before = render(&s);
-    let dir = std::env::temp_dir().join(format!("vectorcraft-envelope-ink-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("stibnitevector-envelope-ink-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let path = dir.join("type.vectorcraft");
     s.execute("document.save", &json!({"path": path})).unwrap();

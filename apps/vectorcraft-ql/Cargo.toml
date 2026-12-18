@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 publish = false
-description = "VectorCraft's macOS Quick Look extensions: the executables and their Objective-C side; the read path is vectorcraft-quicklook"
+description = "StibniteVector's macOS Quick Look extensions: the executables and their Objective-C side; the read path is vectorcraft-quicklook"
 
 [lints]
 workspace = true

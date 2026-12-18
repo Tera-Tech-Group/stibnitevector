@@ -343,7 +343,7 @@ pub struct Prefs {
     pub system_title_bar: bool,
     /// Linux and the BSDs: draw the app bar as the title bar in sessions where the desktop draws
     /// the frame (X11, Wayland compositors with server-side decorations, XWayland), as on GNOME.
-    /// Read when the app starts; System Title Bar and `VECTORCRAFT_TITLEBAR` set to `app`, `system` or `desktop` take precedence over it.
+    /// Read when the app starts; System Title Bar and `STIBNITEVECTOR_TITLEBAR` set to `app`, `system` or `desktop` take precedence over it.
     pub app_title_bar: bool,
     // Performance
     pub gpu_performance: bool,
@@ -359,7 +359,7 @@ pub struct Prefs {
     pub gpu_preference: String,
     /// The desktop app's window presents without vsync, with frames capped at 240 a second (#6013).
     /// Read at startup (it takes effect after a restart); `--present-mode` and
-    /// `VECTORCRAFT_PRESENT_MODE` take precedence over it.
+    /// `STIBNITEVECTOR_PRESENT_MODE` take precedence over it.
     pub low_latency_drawing: bool,
     pub history_states: u32,
     pub real_time_drawing: bool,

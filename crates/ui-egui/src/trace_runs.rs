@@ -11,7 +11,7 @@
 //! settings changed meanwhile or File › Revert replaced the document's content: then nothing
 //! changes and the status bar says to trace it again. The
 //! control channel, MCP and scripts run the commands at once, and so does every trace on the web,
-//! in unit tests that don't set `off_the_ui_thread`, and with `VECTORCRAFT_SYNC_OPEN` set
+//! in unit tests that don't set `off_the_ui_thread`, and with `STIBNITEVECTOR_SYNC_OPEN` set
 //! ([`available`]).
 
 use std::sync::Arc;

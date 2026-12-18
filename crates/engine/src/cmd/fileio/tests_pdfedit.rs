@@ -200,7 +200,7 @@ fn pages_changed_elsewhere_open_as_artwork_with_a_warning() {
     assert!(s.doc().unwrap().doc.symbols.is_empty(), "plain import: no symbols");
     assert_eq!(s.doc().unwrap().doc.artboards[0].rect.height(), 201.0, "the edited page's crop");
     // Editing data that isn't a native document can't be read.
-    let damaged = patched(&pdf, b"{\"format\":\"vectorcraft\"", b"{\"format\":\"vectorcrafX\"");
+    let damaged = patched(&pdf, b"{\"format\":\"stibnitevector\"", b"{\"format\":\"vectorcrafX\"");
     let r = open(&mut s, "damaged.pdf", &damaged);
     assert_eq!(r["warnings"][0], load::EDITING_DAMAGED, "{r}");
 }
@@ -208,7 +208,7 @@ fn pages_changed_elsewhere_open_as_artwork_with_a_warning() {
 /// `pdf` with its editing file's description rewritten by another app in UTF-16BE with a byte
 /// order mark: "hash " and the hash it held, padded with spaces to its length.
 fn utf16_described(pdf: &[u8]) -> Vec<u8> {
-    let from = b"(VectorCraft editing data; page hash ";
+    let from = b"(StibniteVector editing data; page hash ";
     let at = pdf.windows(from.len()).position(|w| w == from).unwrap_or_else(|| panic!("no description"));
     let (hash, len) = (&pdf[at + from.len()..at + from.len() + 16], from.len() + 17);
     let mut desc = b"(\xFE\xFF".to_vec();

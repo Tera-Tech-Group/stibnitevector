@@ -184,13 +184,13 @@ fn native_saves_carry_all_artboards_as_pdf_by_default() {
     s.execute("shape.rectangle", &json!({"x": 60, "y": 10, "width": 10, "height": 10})).unwrap();
     s.execute("document.save", &json!({})).unwrap();
     assert!(vectorcraft_format::pdf_content(&std::fs::read(&path).unwrap()).is_none());
-    let options = s.execute("file.formatOptions", &json!({"format":"vectorcraft"})).unwrap();
+    let options = s.execute("file.formatOptions", &json!({"format":"stibnitevector"})).unwrap();
     assert_eq!(options["options"]["pdfCompatible"]["value"], false);
     s.execute("document.save", &json!({"compress": true})).unwrap();
     assert!(vectorcraft_format::pdf_content(&std::fs::read(&path).unwrap()).is_none());
     s.execute("document.open", &json!({"path": path})).unwrap();
     assert_eq!(s.doc().unwrap().save_options["pdfCompatible"], false);
-    let options = s.execute("file.formatOptions", &json!({"format": "vectorcraft"})).unwrap();
+    let options = s.execute("file.formatOptions", &json!({"format": "stibnitevector"})).unwrap();
     assert_eq!(options["options"]["pdfCompatible"]["value"], false);
     s.execute("document.save", &json!({})).unwrap();
     assert!(vectorcraft_format::pdf_content(&std::fs::read(&path).unwrap()).is_none());
@@ -277,7 +277,7 @@ fn reopening_native_files_keeps_each_files_pdf_compatibility() {
     assert!(vectorcraft_format::pdf_content(&bytes_of(&copy["dataBase64"])).is_none(), "new files use the last native preference");
     for (path, expected) in [(&pdf, true), (&compact, false)] {
         s.execute("document.open", &json!({"path": path})).unwrap();
-        let options = s.execute("file.formatOptions", &json!({"format": "vectorcraft"})).unwrap();
+        let options = s.execute("file.formatOptions", &json!({"format": "stibnitevector"})).unwrap();
         assert_eq!(options["options"]["pdfCompatible"]["value"], expected);
         s.execute("document.save", &json!({})).unwrap();
         assert_eq!(vectorcraft_format::pdf_content(&std::fs::read(path).unwrap()).is_some(), expected);
@@ -295,7 +295,7 @@ fn reverting_native_files_updates_their_pdf_compatibility() {
         std::fs::write(&path, bytes_of(&replacement["dataBase64"])).unwrap();
         s.execute("shape.rectangle", &json!({"x": 70, "y": 20, "width": 8, "height": 8})).unwrap();
         s.execute("file.revert", &json!({})).unwrap();
-        let options = s.execute("file.formatOptions", &json!({"format": "vectorcraft"})).unwrap();
+        let options = s.execute("file.formatOptions", &json!({"format": "stibnitevector"})).unwrap();
         assert_eq!(options["options"]["pdfCompatible"]["value"], !saved);
         s.execute("document.save", &json!({})).unwrap();
         assert_eq!(vectorcraft_format::pdf_content(&std::fs::read(&path).unwrap()).is_some(), !saved);
@@ -342,7 +342,7 @@ fn ai_without_pdf_content_and_compression() {
     assert!(says(&warnings, "without PDF content") && says(&warnings, "apps that read its editing data open it"), "{warnings}");
     // Without the editing copy, other apps show empty pages.
     let (_, plain) = ai(&mut s, json!({"pdfCompatible": false, "editingData": false}));
-    assert!(says(&plain, "VectorCraft opens it as before") && !says(&plain, "editing data"), "{plain}");
+    assert!(says(&plain, "StibniteVector opens it as before") && !says(&plain, "editing data"), "{plain}");
     // The pages are empty (an import of a page finds no art), the document comes back whole.
     let page = |s: &mut Session, b: &[u8]| {
         s.execute("document.open", &json!({"name": "x.ai", "dataBase64": vectorcraft_format::base64_encode(b), "pages": "1"})).unwrap();
@@ -581,7 +581,7 @@ fn format_options_list_the_save_options() {
     for (k, value) in [("separateArtboards", false), ("includeLinked", false), ("embedProfiles", true), ("pdfCompatible", true), ("compress", true)] {
         assert_eq!(v["options"][k]["value"], value, "{k}");
     }
-    let v = s.execute("file.formatOptions", &json!({"format": "vectorcraft"})).unwrap();
+    let v = s.execute("file.formatOptions", &json!({"format": "stibnitevector"})).unwrap();
     assert_eq!((v["options"]["pdfCompatible"]["value"].as_bool(), v["options"]["range"]["value"].is_null()), (Some(true), true));
     // Saved with them, a document remembers them for Save.
     let dir = Folder::new("remember");
@@ -649,7 +649,7 @@ fn precision_is_not_remembered_for_new_documents() {
     assert!(!s.prefs.native_save_options.contains_key("precision"));
 
     s.execute("file.new", &json!({"width": 100, "height": 100})).unwrap();
-    let options = s.execute("file.formatOptions", &json!({"format": "vectorcraft"})).unwrap();
+    let options = s.execute("file.formatOptions", &json!({"format": "stibnitevector"})).unwrap();
     assert!(options["options"]["precision"]["value"].is_null(), "{}", options["options"]["precision"]);
 }
 
@@ -670,13 +670,13 @@ fn a_new_document_starts_at_the_current_native_version() {
 
     // A new document gets the other options of that save, at the current version.
     s.execute("file.new", &json!({"width": 100, "height": 100})).unwrap();
-    let options = s.execute("file.formatOptions", &json!({"format": "vectorcraft"})).unwrap();
+    let options = s.execute("file.formatOptions", &json!({"format": "stibnitevector"})).unwrap();
     assert_eq!(options["options"]["version"]["value"], current);
     assert_eq!(options["options"]["preview"]["value"], true);
 
     // Preferences an older release wrote with its version in them.
     s.prefs.native_save_options = serde_json::from_value(json!({"version": 4, "preview": true})).unwrap();
-    let options = s.execute("file.formatOptions", &json!({"format": "vectorcraft"})).unwrap();
+    let options = s.execute("file.formatOptions", &json!({"format": "stibnitevector"})).unwrap();
     assert_eq!(options["options"]["version"]["value"], current);
     assert_eq!(options["options"]["preview"]["value"], true);
 }

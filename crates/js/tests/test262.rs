@@ -2023,7 +2023,7 @@ fn a_for_in_initializer_is_a_syntax_error_in_strict_code_only() {
 
 /// A new, empty folder under the system's temporary folder for one test.
 fn scratch(name: &str) -> PathBuf {
-    let dir = std::env::temp_dir().join(format!("vectorcraft-test262-{name}-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("stibnitevector-test262-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     or_fail(std::fs::create_dir_all(&dir).map_err(|e| format!("cannot create {}: {e}", dir.display())));
     dir

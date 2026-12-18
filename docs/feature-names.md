@@ -1,6 +1,6 @@
 # Feature names
 
-The checks behind VectorCraft's user-visible feature names, as rule 4 of storytold's naming standard
+The checks behind StibniteVector's user-visible feature names, as rule 4 of storytold's naming standard
 ([standards/naming.md](https://github.com/storytold/craft-contrib/blob/main/standards/naming.md)) asks: the
 owner's trademark list, the trademark registers, and descriptive use by unrelated products. This is a naming
 record, not trademark clearance; finding nothing doesn't mean a name is free.

@@ -1073,7 +1073,7 @@ pub(super) fn encode_all_with_base(doc: &Document, format: &str, p: &Value, base
     let format = super::writable(C, Some(format), None)?.id;
     // Formats with editing data prepare their drawn output separately from their original
     // document. Other formats only need the placed files' art.
-    if !matches!(format, "vectorcraft" | "template" | "ai" | "pdf" | "eps" | "svg" | "svgz") {
+    if !matches!(format, "stibnitevector" | "template" | "ai" | "pdf" | "eps" | "svg" | "svgz") {
         let (full, warnings) = crate::cmd::place::document::full_documents(doc);
         let _reads = full.use_prepared_placed_reads();
         if !warnings.is_empty() {
@@ -1251,7 +1251,7 @@ fn encode_files(doc: &Document, f: &Format, p: &Value, base: LinkBase<'_>) -> Re
         return encode_files(&art, f, &q, base);
     }
     let bytes = match f.id {
-        "vectorcraft" => super::native::encode(C, f, doc, p)?,
+        "stibnitevector" => super::native::encode(C, f, doc, p)?,
         // A native file flagged so opening it starts a new untitled document.
         "template" => {
             let mut d = doc.clone();

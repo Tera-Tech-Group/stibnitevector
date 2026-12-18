@@ -215,7 +215,7 @@ fn exports_that_draw_type_in_a_missing_font_say_it_is_the_fallback_font() {
         assert!(warned(&mut s, p.clone()), "{p}");
     }
     // Live SVG type and the native file name the font itself.
-    for p in [json!({"format": "svg", "outlineText": false}), json!({"format": "vectorcraft"}), json!({"format": "txt"})] {
+    for p in [json!({"format": "svg", "outlineText": false}), json!({"format": "stibnitevector"}), json!({"format": "txt"})] {
         assert!(!warned(&mut s, p.clone()), "{p}");
     }
     let pdf_export = s.execute("document.exportPdf", &json!({})).unwrap();
@@ -281,7 +281,7 @@ fn type_in_a_font_the_pdf_carries_keeps_its_look_until_edited() {
     let warned = |s: &mut Session| s.execute("document.serialize", &json!({"format": "png"})).unwrap()["warnings"].to_string().contains(&family);
     assert!(!warned(&mut s), "drawn as the file draws it: not substituted");
     // Saved and opened again: the same.
-    let native = s.execute("document.serialize", &json!({"format": "vectorcraft"})).unwrap()["dataBase64"].as_str().unwrap().to_string();
+    let native = s.execute("document.serialize", &json!({"format": "stibnitevector"})).unwrap()["dataBase64"].as_str().unwrap().to_string();
     s.execute("document.open", &json!({"name": "kept.vectorcraft", "dataBase64": native})).unwrap();
     assert_eq!(glyphs(&s), (at.clone(), carried));
     // Edited: the substitute, which exports name, and the font still missing.
@@ -344,7 +344,7 @@ fn wrapped_carried_font_keeps_pdf_positions_after_native_reopen() {
         }
     };
     compare(&s);
-    let native = s.execute("document.serialize", &json!({"format": "vectorcraft"})).unwrap()["dataBase64"].as_str().unwrap().to_string();
+    let native = s.execute("document.serialize", &json!({"format": "stibnitevector"})).unwrap()["dataBase64"].as_str().unwrap().to_string();
     s.execute("document.open", &json!({"name": "wrapped.vectorcraft", "dataBase64": native})).unwrap();
     compare(&s);
 }
@@ -420,7 +420,7 @@ fn owned_file_fonts_survive_native_open_close_clipboard_undo_and_export() {
         // SVG may warn that the same CSS description cannot distinguish these two x glyphs.
         assert!(!exported["warnings"].to_string().contains(vectorcraft_text::FALLBACK_FAMILY), "{exported}");
     }
-    let saved = s.execute("document.serialize", &json!({"format": "vectorcraft"})).unwrap();
+    let saved = s.execute("document.serialize", &json!({"format": "stibnitevector"})).unwrap();
     s.execute("document.open", &json!({"name": "pasted.vectorcraft", "dataBase64": saved["dataBase64"]})).unwrap();
     assert_eq!(face_of(&s, id).file_data(), b_blob.bytes.as_slice());
     assert_eq!(face_of(&s, a_id).file_data(), a_blob.bytes.as_slice());
@@ -469,7 +469,7 @@ fn placed_fonts_keep_owned_bytes_after_resource_reuse_or_name_collision() {
         assert_eq!(glyphs(&s).1, 0);
         s.execute("edit.redo", &json!({})).unwrap();
         check(&s);
-        let saved = s.execute("document.serialize", &json!({"format": "vectorcraft"})).unwrap();
+        let saved = s.execute("document.serialize", &json!({"format": "stibnitevector"})).unwrap();
         let reopened = s.execute("document.open", &json!({"name": "placed.vectorcraft", "dataBase64": saved["dataBase64"]})).unwrap();
         assert!(reopened["warnings"].as_array().unwrap().is_empty(), "{reopened}");
         check(&s);
@@ -519,7 +519,7 @@ fn placed_carried_fonts_survive_break_link_and_older_version_save() {
             assert_eq!(glyphs(&s).1, 1);
         }
         let version = if break_link { vectorcraft_format::VERSION } else { vectorcraft_format::PLACED_SINCE - 1 };
-        let saved = s.execute("document.serialize", &json!({"format": "vectorcraft", "version": version, "preview": false})).unwrap();
+        let saved = s.execute("document.serialize", &json!({"format": "stibnitevector", "version": version, "preview": false})).unwrap();
         let reopened = s.execute("document.open", &json!({"name": "placed-font.vectorcraft", "dataBase64": saved["dataBase64"]})).unwrap();
         assert!(reopened["warnings"].as_array().unwrap().is_empty(), "{reopened}");
         let db = FontDb::global();
@@ -631,7 +631,7 @@ fn assert_carried_glyph_roundtrip(content: &str, across: bool) {
         }
     };
     close(&s, "opened");
-    let native = s.execute("document.serialize", &json!({"format": "vectorcraft"})).unwrap()["dataBase64"].as_str().unwrap().to_string();
+    let native = s.execute("document.serialize", &json!({"format": "stibnitevector"})).unwrap()["dataBase64"].as_str().unwrap().to_string();
     s.execute("document.open", &json!({"name": "kept.vectorcraft", "dataBase64": native})).unwrap();
     close(&s, "saved and reopened");
 }

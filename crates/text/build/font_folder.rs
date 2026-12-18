@@ -17,7 +17,7 @@ pub const BUILD_DIR: &str = "font-folder";
 pub const NAME: &str = "fonts";
 
 /// The environment variable that names the folder instead.
-pub const DIR_VAR: &str = "VECTORCRAFT_FONTS_DIR";
+pub const DIR_VAR: &str = "STIBNITEVECTOR_FONTS_DIR";
 
 /// The build environment variable that, set to `1`, compiles every face into a desktop build
 /// instead of reading the folder.
@@ -34,10 +34,10 @@ pub const BUILD_SHA_VAR: &str = "VECTORCRAFT_BUILD_SHA";
 pub const ID_FILE: &str = "id.txt";
 
 /// The prefix of the font folder id stored in the program.
-pub const ID_MARKER: &str = "vectorcraft-font-folder-id:";
+pub const ID_MARKER: &str = "stibnitevector-font-folder-id:";
 
 /// The tag after the final colon of a marked font folder id in a packaged program.
-pub const PACKAGED_ID_TAG: &str = "vectorcraft-packaged";
+pub const PACKAGED_ID_TAG: &str = "stibnitevector-packaged";
 
 /// The id of a build that compiles every face in.
 pub const EMBEDDED_ID: &str = "embedded";

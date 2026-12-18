@@ -130,7 +130,7 @@ fn preserve_editing_keeps_units_and_guides_when_the_svg_opens_as_plain_art() {
             let result = s.execute(command, &options).unwrap();
             let text = String::from_utf8(vectorcraft_format::base64_decode(result["dataBase64"].as_str().unwrap()).unwrap()).unwrap();
             assert!(text.contains("width=\"2in\" height=\"1in\"") && text.contains("viewBox=\"0 0 144 72\""), "{command}: {text}");
-            assert_eq!(text.contains("<vectorcraft:settings"), preserve, "{command}, preserve {preserve}: {text}");
+            assert_eq!(text.contains("<stibnitevector:settings"), preserve, "{command}, preserve {preserve}: {text}");
             // Another app adds a shape: the native document no longer matches the markup.
             let edited = text.replacen("</svg>", "<rect width=\"1\" height=\"1\"/></svg>", 1);
             let opened = if preserve { [text.as_str(), edited.as_str()].to_vec() } else { vec![text.as_str()] };

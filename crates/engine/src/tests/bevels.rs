@@ -25,7 +25,7 @@ fn add_symbol(d: &mut Document, name: &str, art: Node) {
 
 /// A folder of its own for test `name`, emptied.
 fn folder(name: &str) -> std::path::PathBuf {
-    let dir = std::env::temp_dir().join(format!("vectorcraft-bevels-{name}-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("stibnitevector-bevels-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     dir
@@ -258,7 +258,7 @@ fn a_document_keeps_its_custom_bevels_without_the_bevels_file() {
         |s: &Session| vectorcraft_render::Renderer::new().render(&s.doc().unwrap().doc, 300, 300, craft_geom::Affine::IDENTITY, &Default::default());
     let with_bevel = ink(&s);
     // Saved and opened in a session that has no bevels file: the bevel is drawn the same.
-    let saved = s.execute("document.export", &json!({"format": "vectorcraft"})).unwrap()["dataBase64"].clone();
+    let saved = s.execute("document.export", &json!({"format": "stibnitevector"})).unwrap()["dataBase64"].clone();
     let mut o = Session::new();
     o.execute("document.open", &json!({"name": "a.vectorcraft", "dataBase64": saved})).unwrap();
     assert_eq!(params(&o, id)[effects::BEVEL_PROFILE], params(&s, id)[effects::BEVEL_PROFILE]);

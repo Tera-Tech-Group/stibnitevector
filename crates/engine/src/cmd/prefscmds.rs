@@ -413,7 +413,7 @@ pub const PREF_SPECS: &[PrefSpec] = &[
     p!("largeTabs", "User Interface", "", "Large Tabs", bool),
     p!("regularWidthTabTitles", "User Interface", "", "Regular-Width Tab Titles", bool),
     p!("systemTitleBar", "User Interface", "", "System Title Bar", bool),
-    p!("appTitleBar", "User Interface", "", "VectorCraft Title Bar on Every Desktop", bool),
+    p!("appTitleBar", "User Interface", "", "StibniteVector Title Bar on Every Desktop", bool),
     p!("uiScaling", "User Interface", "UI Scaling", "Scale", num(0.75, 2.0, "×")),
     p!("scaleCursorWithUi", "User Interface", "UI Scaling", "Scale Cursor Proportional to UI", bool),
     // `auto` or a language code the shell registers (`zh-hant`); the shell shows it as a dropdown.
@@ -923,7 +923,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Export Preferences",
             [],
             None,
-            "{path?} write the preferences as a JSON file {format: \"vectorcraft-preferences\", version: 1, prefs: {key: value, …}}: every preference prefs.list lists and the eyedropper, perspectiveWidget, pathfinder, glyphSnap and pixelSnap groups, without the folder preferences fontsFolder, pluginsFolder, scratchPrimary, scratchSecondary, recoveryFolder and templatesFolder and without saved presets; a file over 1 MB, which prefs.import would refuse, is an error and is not written → {path, count}; without path → {data: the file's text, count}",
+            "{path?} write the preferences as a JSON file {format: \"stibnitevector-preferences\", version: 1, prefs: {key: value, …}}: every preference prefs.list lists and the eyedropper, perspectiveWidget, pathfinder, glyphSnap and pixelSnap groups, without the folder preferences fontsFolder, pluginsFolder, scratchPrimary, scratchSecondary, recoveryFolder and templatesFolder and without saved presets; a file over 1 MB, which prefs.import would refuse, is an error and is not written → {path, count}; without path → {data: the file's text, count}",
             always,
             export
         ),
@@ -940,7 +940,7 @@ pub fn specs() -> Vec<CommandSpec> {
 }
 
 /// The `format` of a preferences file (`prefs.export`, `prefs.import`).
-pub const PREFS_FORMAT: &str = "vectorcraft-preferences";
+pub const PREFS_FORMAT: &str = "stibnitevector-preferences";
 
 /// The `version` `prefs.export` writes; `prefs.import` refuses a newer one.
 pub const PREFS_VERSION: u64 = 1;
@@ -1006,7 +1006,7 @@ fn read_prefs_file(bytes: &[u8]) -> std::result::Result<Map<String, Value>, Stri
     }
     match file.get("version").and_then(Value::as_u64) {
         Some(v) if v > PREFS_VERSION => {
-            return Err(format!("the file was saved by a newer version of VectorCraft (version {v})"));
+            return Err(format!("the file was saved by a newer version of StibniteVector (version {v})"));
         }
         Some(1..) => {}
         _ => return Err("not a preferences file: no `version`".into()),

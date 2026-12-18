@@ -1,11 +1,11 @@
 <#
 .SYNOPSIS
-  Build, sign and package VectorCraft for Windows.
+  Build, sign and package StibniteVector for Windows.
 
 .DESCRIPTION
   Produces, in $env:DIST (default: dist/release):
-    vectorcraft-<version>-windows-<arch>.msi            per-machine installer (WiX v5)
-    vectorcraft-<version>-windows-<arch>-portable.zip   vectorcraft.exe + vectorcraft-cli.exe +
+    stibnitevector-<version>-windows-<arch>.msi            per-machine installer (WiX v5)
+    stibnitevector-<version>-windows-<arch>-portable.zip   stibnitevector.exe + stibnitevector-cli.exe +
                                                         vectorcraft_thumbnail_handler.dll + portable.txt
                                                         + fonts\
 
@@ -13,7 +13,7 @@
   their fonts from it.
 
   vectorcraft_thumbnail_handler.dll is the Explorer thumbnail handler for .vectorcraft, .drawcraft
-  and .vctemplate files. It runs vectorcraft-cli.exe from its own folder, so both packages put the
+  and .vctemplate files. It runs stibnitevector-cli.exe from its own folder, so both packages put the
   two side by side. The MSI registers the handler in the installation's scope; in the portable
   zip, `regsvr32 vectorcraft_thumbnail_handler.dll` registers it for the current user.
 
@@ -72,7 +72,7 @@ if (-not $Nightly) {
   if ($null -eq $env:VECTORCRAFT_PACKAGED) { $env:VECTORCRAFT_PACKAGED = '0' }
 }
 
-Write-Output "VectorCraft $Version for Windows $Arch ($Target)"
+Write-Output "StibniteVector $Version for Windows $Arch ($Target)"
 
 if ($Nightly) {
   & (Join-Path $PSScriptRoot 'nightly.ps1') -Arch $Arch -Version $Version -Target $Target -TargetDir $TargetDir -Dist $Dist -SkipBuild:$SkipBuild -BuildOnly:$BuildOnly
@@ -101,13 +101,13 @@ $Bin = Join-Path $TargetDir "$Target\release"
 
 # A nightly executable can never be packaged as the stable app: its identity, its updates and its
 # data folder are the nightly ones, and the MSI would install it over the stable installation.
-$productName = (Get-Item -LiteralPath (Join-Path $Bin 'vectorcraft.exe')).VersionInfo.ProductName
-if ($productName -eq 'VectorCraft Nightly') {
-  throw 'a VectorCraft Nightly executable cannot be packaged as stable (use package.ps1 -Nightly)'
+$productName = (Get-Item -LiteralPath (Join-Path $Bin 'stibnitevector.exe')).VersionInfo.ProductName
+if ($productName -eq 'StibniteVector Nightly') {
+  throw 'a StibniteVector Nightly executable cannot be packaged as stable (use package.ps1 -Nightly)'
 }
 # No VERSIONINFO at all reads as an empty name, and an executable built without the resource
 # compiler (or taken from another source with -SkipBuild) must not reach the stable MSI that way.
-if ($productName -cne 'VectorCraft') {
+if ($productName -cne 'StibniteVector') {
   throw "the executable has no stable VERSIONINFO (ProductName '$productName'); rebuild with the resource compiler available"
 }
 
@@ -125,7 +125,7 @@ function Get-PeHeader([string] $Path) {
   }
 }
 $Machine = switch ($Arch) { 'x64' { 0x8664 } 'x86' { 0x14C } 'arm64' { 0xAA64 } }
-foreach ($check in @(@('vectorcraft.exe', 2), @('vectorcraft-cli.exe', 3))) {
+foreach ($check in @(@('stibnitevector.exe', 2), @('stibnitevector-cli.exe', 3))) {
   $h = Get-PeHeader (Join-Path $Bin $check[0])
   if ($h.Machine -ne $Machine) { throw "$($check[0]) is for machine 0x$('{0:X}' -f $h.Machine), expected 0x$('{0:X}' -f $Machine) ($Arch)" }
   if ($h.Subsystem -ne $check[1]) { throw "$($check[0]) has PE subsystem $($h.Subsystem), expected $($check[1])" }
@@ -141,13 +141,13 @@ Write-Output "ok ${HandlerDll}: $Arch, DLL"
 $Stage = Join-Path $TargetDir "windows-package\$Arch"
 Remove-Item -Recurse -Force $Stage -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force -Path $Stage | Out-Null
-Copy-Item (Join-Path $Bin 'vectorcraft.exe'), (Join-Path $Bin 'vectorcraft-cli.exe'), (Join-Path $Bin $HandlerDll) $Stage
+Copy-Item (Join-Path $Bin 'stibnitevector.exe'), (Join-Path $Bin 'stibnitevector-cli.exe'), (Join-Path $Bin $HandlerDll) $Stage
 
 # The fonts both programs read from the `fonts` folder beside them, shared by the MSI and portable ZIP.
 # The command checks both programs before they are signed.
 $FontStage = [System.IO.Path]::GetFullPath($Stage, (Get-Location).Path)
 $Fonts = Join-Path $FontStage 'fonts'
-$FontPrograms = (Join-Path $FontStage 'vectorcraft.exe'), (Join-Path $FontStage 'vectorcraft-cli.exe')
+$FontPrograms = (Join-Path $FontStage 'stibnitevector.exe'), (Join-Path $FontStage 'stibnitevector-cli.exe')
 Push-Location $Root
 # xtask runs on the host, so it is built for the host target whatever CARGO_BUILD_TARGET or a Cargo
 # configuration selects.
@@ -157,7 +157,7 @@ try {
   Invoke-Native 'cargo xtask font-folder --packaged' { cargo run -q --locked -p xtask --target $HostTarget -- font-folder --packaged $Fonts @FontPrograms }
 } finally { Pop-Location }
 
-& (Join-Path $PSScriptRoot 'sign.ps1') (Join-Path $Stage 'vectorcraft.exe') (Join-Path $Stage 'vectorcraft-cli.exe') (Join-Path $Stage $HandlerDll)
+& (Join-Path $PSScriptRoot 'sign.ps1') (Join-Path $Stage 'stibnitevector.exe') (Join-Path $Stage 'stibnitevector-cli.exe') (Join-Path $Stage $HandlerDll)
 
 # Documentation and dependency licences shared by the MSI and portable ZIP.
 $Docs = Join-Path $Stage 'docs'
@@ -177,7 +177,7 @@ if (Test-Path (Join-Path $Root 'licenses')) {
 }
 
 # ---- MSI ---------------------------------------------------------------------------------------
-# The setup wizard's art, drawn here from the app icon so the MSI shows VectorCraft rather than
+# The setup wizard's art, drawn here from the app icon so the MSI shows StibniteVector rather than
 # WiX's stock bitmaps: a 493x58 banner across the top of the inner pages (the page title is drawn
 # over its left side, so that stays white) and a 493x312 backdrop for the Welcome and Finish pages
 # (their text sits on the right; the left 164 px are ours). Both must be 24-bit BMPs.
@@ -212,14 +212,14 @@ function New-InstallerArt([string] $IconPng, [string] $BannerOut, [string] $Dial
 }
 $Banner = Join-Path $Stage 'installer-banner.bmp'
 $Dialog = Join-Path $Stage 'installer-dialog.bmp'
-New-InstallerArt (Join-Path $Root 'assets\app-icon\hicolor\256x256\apps\ai.storyteller.vectorcraft.png') $Banner $Dialog
+New-InstallerArt (Join-Path $Root 'assets\app-icon\hicolor\256x256\apps\studio.norite.stibnitevector.png') $Banner $Dialog
 
-$Msi = Join-Path $Dist "vectorcraft-$Version-windows-$Arch.msi"
+$Msi = Join-Path $Dist "stibnitevector-$Version-windows-$Arch.msi"
 Invoke-Native 'wix build' {
-  wix build (Join-Path $PSScriptRoot 'vectorcraft.wxs') -arch $Arch `
+  wix build (Join-Path $PSScriptRoot 'stibnitevector.wxs') -arch $Arch `
     -ext WixToolset.UI.wixext -ext WixToolset.Util.wixext `
-    -culture en-US -loc (Join-Path $PSScriptRoot 'vectorcraft.en-us.wxl') `
-    -d "Version=$MsiVersion" -d "DisplayVersion=$Version" -d "BinDir=$Stage" -d "IconPath=$(Join-Path $Root 'assets\app-icon\vectorcraft.ico')" `
+    -culture en-US -loc (Join-Path $PSScriptRoot 'stibnitevector.en-us.wxl') `
+    -d "Version=$MsiVersion" -d "DisplayVersion=$Version" -d "BinDir=$Stage" -d "IconPath=$(Join-Path $Root 'assets\app-icon\stibnitevector.ico')" `
     -d "DocsDir=$Docs" -d "FontsDir=$Fonts" -d "BannerBmp=$Banner" -d "DialogBmp=$Dialog" `
     -o $Msi
 }
@@ -230,16 +230,16 @@ Remove-Item -Force -ErrorAction SilentlyContinue ([IO.Path]::ChangeExtension($Ms
 & (Join-Path $PSScriptRoot 'sign.ps1') $Msi
 
 # ---- portable zip ------------------------------------------------------------------------------
-$Portable = Join-Path $TargetDir "windows-package\vectorcraft-$Version-windows-$Arch-portable"
+$Portable = Join-Path $TargetDir "windows-package\stibnitevector-$Version-windows-$Arch-portable"
 Remove-Item -Recurse -Force $Portable -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force -Path $Portable | Out-Null
 Copy-Item (Join-Path $Stage '*.exe'), (Join-Path $Stage $HandlerDll) $Portable
 Copy-Item -Recurse (Join-Path $Docs '*') $Portable
 Copy-Item -Recurse $Fonts $Portable
-# portable.txt beside vectorcraft.exe switches on portable mode: settings, libraries, recovery
-# files and logs go to VectorCraftData\ next to the exe instead of %APPDATA% (#1366; see profile.rs).
+# portable.txt beside stibnitevector.exe switches on portable mode: settings, libraries, recovery
+# files and logs go to StibniteVectorData\ next to the exe instead of %APPDATA% (#1366; see profile.rs).
 Copy-Item (Join-Path $PSScriptRoot 'portable.txt') $Portable
-$Zip = Join-Path $Dist "vectorcraft-$Version-windows-$Arch-portable.zip"
+$Zip = Join-Path $Dist "stibnitevector-$Version-windows-$Arch-portable.zip"
 Remove-Item -Force $Zip -ErrorAction SilentlyContinue
 Compress-Archive -Path $Portable -DestinationPath $Zip
 
@@ -247,9 +247,9 @@ Compress-Archive -Path $Portable -DestinationPath $Zip
 # here; .github/workflows/windows-arm64.yml installs and runs it on ARM64 instead.
 $HostArch = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString().ToLowerInvariant()
 if ($Arch -ne 'arm64' -or $HostArch -eq 'arm64') {
-  Invoke-Native 'vectorcraft-cli --version' { & (Join-Path $Stage 'vectorcraft-cli.exe') --version }
+  Invoke-Native 'stibnitevector-cli --version' { & (Join-Path $Stage 'stibnitevector-cli.exe') --version }
 } else {
-  Write-Output "skipping vectorcraft-cli --version: an $Arch build doesn't run on this $HostArch machine"
+  Write-Output "skipping stibnitevector-cli --version: an $Arch build doesn't run on this $HostArch machine"
 }
 # Load the thumbnail handler and find its four COM exports when this process has its architecture
 # (a DLL loads only into a process of the same architecture). This registers nothing.

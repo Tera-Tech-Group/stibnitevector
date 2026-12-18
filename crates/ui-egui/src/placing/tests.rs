@@ -790,7 +790,7 @@ fn a_bitmap_the_user_pastes_is_read_off_the_ui_thread() {
         assert!(app.session.clipboard == at_once.session.clipboard, "{}", bitmap.mime);
         assert!(app.ui.status.is_empty(), "{}", app.ui.status);
         if converts {
-            assert_eq!(thread.lock().unwrap().as_deref(), Some("vectorcraft-place"));
+            assert_eq!(thread.lock().unwrap().as_deref(), Some("stibnitevector-place"));
         }
         // From the menu or the keys too.
         crate::menus::invoke(&mut app, "edit.paste", json!({}));

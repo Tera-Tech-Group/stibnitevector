@@ -67,7 +67,7 @@ fn spawn_build(shapes: Vec<po::Shape>, live: bool, gap: f64) -> Option<Receiver<
     let (tx, done) = std::sync::mpsc::channel();
     #[cfg(test)]
     let tell = super::background_finished().tell();
-    let spawned = std::thread::Builder::new().name("vectorcraft-region-map".into()).spawn(move || {
+    let spawned = std::thread::Builder::new().name("stibnitevector-region-map".into()).spawn(move || {
         // The sender goes first, so the count comes after the result or the build's failure.
         #[cfg(test)]
         let (_tell, tx) = (tell, tx);

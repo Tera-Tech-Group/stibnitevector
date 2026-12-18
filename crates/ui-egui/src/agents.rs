@@ -24,9 +24,9 @@ use vectorcraft_engine::file_access::{self, Access, AutomationRoots};
 use crate::VectorcraftApp;
 
 /// The id the ArtCraft Launcher's app list names VectorCraft by (its catalog id).
-pub const LAUNCHER_APP_ID: &str = "vectorcraft";
+pub const LAUNCHER_APP_ID: &str = "stibnitevector";
 /// The app's name in messages and its default agent folder (`Documents/ArtCraft/Agents/VectorCraft`).
-pub const APP_NAME: &str = "VectorCraft";
+pub const APP_NAME: &str = "StibniteVector";
 /// The Preferences page of the agent settings, and the key they sit under in its draft.
 pub const PAGE: &str = "integrations";
 /// The page's title in Preferences, as PhotoCraft names it.
@@ -225,7 +225,7 @@ const KEYS: [&str; 6] = [CONNECT_AGENTS, "allowAgentControl", "controlPort", "re
 pub(crate) fn command(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
     let automated = app.automation_is_acting() || file_access::current().is_some();
     let Some(agents) = app.agents.as_mut() else {
-        return Err("agents can't use this window: it keeps no preferences (VECTORCRAFT_NO_PREFS), or it is a nightly".into());
+        return Err("agents can't use this window: it keeps no preferences (STIBNITEVECTOR_NO_PREFS), or it is a nightly".into());
     };
     let given = p.as_object().filter(|o| !o.is_empty());
     if let Some(given) = given {

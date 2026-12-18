@@ -28,7 +28,7 @@ pub(super) const KIND: &str = "exportAs";
 
 /// The built-in formats Export As writes (the native format and `.ai` are Save As's).
 static BUILT_IN: LazyLock<Vec<&'static Format>> =
-    LazyLock::new(|| fileio::FORMATS.iter().filter(|f| f.write && !matches!(f.id, "vectorcraft" | "ai")).collect());
+    LazyLock::new(|| fileio::FORMATS.iter().filter(|f| f.write && !matches!(f.id, "stibnitevector" | "ai")).collect());
 
 /// The formats Export As writes: the built-in ones, then those of the installed exporter plug-ins.
 pub(super) fn formats() -> Vec<&'static Format> {

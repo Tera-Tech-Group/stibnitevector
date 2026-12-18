@@ -237,7 +237,7 @@ fn artboard_range_follows_its_artboard_switch() {
         ("png", "useArtboards", "all"),
         ("svg", "useArtboards", "allArtboards"),
         ("eps", "useArtboards", "all"),
-        ("vectorcraft", "separateArtboards", "all"),
+        ("stibnitevector", "separateArtboards", "all"),
     ] {
         let mut h = window();
         match format {

@@ -365,10 +365,10 @@ fn a_panic_on_a_thread_is_written_to_the_log_and_the_crash_log() {
     let path = attach(logger, &dir).expect("attach");
     panic_on_a_thread("render-worker", "boom in a worker");
     let text = read(&path);
-    assert!(text.lines().any(|l| l.contains("VectorCraft internal error: boom before the file (at ")), "{text}");
+    assert!(text.lines().any(|l| l.contains("StibniteVector internal error: boom before the file (at ")), "{text}");
     let line = text.lines().find(|l| l.contains("boom in a worker")).unwrap_or_else(|| panic!("no panic line in the log:\n{text}"));
     assert!(line.contains(" ERROR ["), "{line}");
-    assert!(line.contains("VectorCraft internal error: boom in a worker (at "), "{line}");
+    assert!(line.contains("StibniteVector internal error: boom in a worker (at "), "{line}");
     assert!(line.contains("logging/tests.rs:") || line.contains("logging\\tests.rs:"), "the location is logged: {line}");
     assert!(line.ends_with("thread render-worker)"), "{line}");
     let crash_logs: Vec<String> = std::fs::read_dir(&dir)
@@ -379,7 +379,7 @@ fn a_panic_on_a_thread_is_written_to_the_log_and_the_crash_log() {
         .map(|p| read(&p))
         .collect();
     assert_eq!(crash_logs.len(), 1, "one crash log in {}", dir.display());
-    assert!(crash_logs[0].starts_with("=== VectorCraft ") && crash_logs[0].contains("boom in a worker (at "), "{}", crash_logs[0]);
+    assert!(crash_logs[0].starts_with("=== StibniteVector ") && crash_logs[0].contains("boom in a worker (at "), "{}", crash_logs[0]);
     assert!(!crash_logs[0].contains("boom before the file"), "no crash log folder before the file is attached: {}", crash_logs[0]);
     logger.stderr_only();
     let _ = std::fs::remove_dir_all(&dir);

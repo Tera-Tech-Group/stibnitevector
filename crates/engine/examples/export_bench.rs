@@ -16,11 +16,11 @@ fn main() {
     let mut files: Vec<PathBuf> = args.map(PathBuf::from).collect();
     if files.is_empty() {
         let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../examples");
-        files = std::fs::read_dir(&dir).unwrap().map(|e| e.unwrap().path()).filter(|p| p.extension().is_some_and(|e| e == "vectorcraft")).collect();
+        files = std::fs::read_dir(&dir).unwrap().map(|e| e.unwrap().path()).filter(|p| p.extension().is_some_and(|e| e == "stibnitevector")).collect();
         files.sort();
     }
     let iters: usize = std::env::var("ITERS").ok().and_then(|v| v.parse().ok()).unwrap_or(7).max(1);
-    let out_dir = std::env::temp_dir().join(format!("vectorcraft-export-bench-{}", std::process::id()));
+    let out_dir = std::env::temp_dir().join(format!("stibnitevector-export-bench-{}", std::process::id()));
     std::fs::create_dir_all(&out_dir).unwrap();
     let mut total = 0.0;
     for file in &files {

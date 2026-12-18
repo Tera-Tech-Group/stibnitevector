@@ -2,7 +2,7 @@
 # (empty context = a plain UI string; `@id` = a command id; `@plural` and `@msgplural` = 3 CLDR
 # forms: one, two, other; `@msg` = a status or error message).
 #
-# The rows come from storytold/craft-i18n's locales/he/common.tsv and locales/he/vectorcraft.tsv
+# The rows come from storytold/craft-i18n's locales/he/common.tsv and locales/he/stibnitevector.tsv
 # (an app row wins over a shared row). This file also holds rows that format cannot hold (the
 # `@msgplural` rows, and the RTF message, whose unclosed `{` its checker rejects) and rows for
 # interface text that catalog does not list yet. Correct a row that craft-i18n also holds in both
@@ -126,7 +126,7 @@
 	1 Layer	שכבה 1
 @msg	1 layer clipped to a fill layer that wasn't drawn was left out	שכבה 1 החתוכה לשכבת מילוי שלא צוירה הושמטה
 @msg	1 layer clipped to the layer below came in unclipped: the merge needs more memory than allowed	שכבה 1 החתוכה לשכבה שמתחתיה נטענה ללא חיתוך: המיזוג דורש יותר זיכרון מהמותר
-@msg	1 layer in blend modes VectorCraft doesn't have came in as Normal: the merge needs more memory than allowed	שכבה 1 במצב מיזוג שאינו קיים ב-VectorCraft נטענה כ-Normal: המיזוג דורש יותר זיכרון מהמותר
+@msg	1 layer in blend modes StibniteVector doesn't have came in as Normal: the merge needs more memory than allowed	שכבה 1 במצב מיזוג שאינו קיים ב-StibniteVector נטענה כ-Normal: המיזוג דורש יותר זיכרון מהמותר
 @msg	1 layer was left out (hidden layers and the layers clipped to them)	שכבה 1 הושמטה (שכבות מוסתרות והשכבות החתוכות אליהן)
 @msg	1 locked object	1 אובייקט נעול
 @msg	1 slice lies outside the canvas or has no size and was left out	פרוסה 1 נמצאת מחוץ לבד הציור או ללא גודל והושמטה
@@ -210,7 +210,7 @@ swatch	[None]	[ללא]
 swatch	[Registration]	[רישום (Registration)]
 	[Smallest File Size]	[גודל הקובץ הקטן ביותר]
 	[Unnamed]	[ללא שם]
-	[VectorCraft Default]	[ברירת מחדל של VectorCraft]
+	[StibniteVector Default]	[ברירת מחדל של StibniteVector]
 @msg	[x, y] (two numbers)	[x, y] (שני מספרים)
 @msg	[{j}] `{_1}`: {why}	[{j}] `{_1}`: {why}
 @msg	\\ at end of pattern	\\ בסוף התבנית
@@ -866,7 +866,7 @@ swatch	[Registration]	[רישום (Registration)]
 @msg	`{file}` has no art to place	ל-`{file}` אין גרפיקה למיקום
 @msg	`{file}` has no swatches of its own	ל-`{file}` אין דוגמיות צבע משלו
 @msg	`{file}` is over {_1} MB	`{file}` גדול מ-{_1} MB
-@msg	`{file}` isn't a VectorCraft document, a PDF or a PDF-compatible .ai file	`{file}` אינו מסמך VectorCraft, קובץ PDF או קובץ .ai תואם-PDF
+@msg	`{file}` isn't a StibniteVector document, a PDF or a PDF-compatible .ai file	`{file}` אינו מסמך StibniteVector, קובץ PDF או קובץ .ai תואם-PDF
 @msg	`{font}`: `{name}`: a character set keeps at most {CUSTOM_CHARS_MAX} characters	`{font}`: `{name}`: ערכת תווים מכילה לכל היותר {CUSTOM_CHARS_MAX} תווים
 @msg	`{font}`: `{name}`: characters must be a string	`{font}`: `{name}`: characters חייב להיות מחרוזת
 @msg	`{font}`: `{name}`: {e}	`{font}`: `{name}`: {e}
@@ -874,7 +874,7 @@ swatch	[Registration]	[רישום (Registration)]
 @msg	`{font}`: each character set needs a name	`{font}`: כל ערכת תווים דורשת שם
 @msg	`{font}`: unknown key `{k}` in a character set	`{font}`: מפתח לא ידוע `{k}` בערכת תווים
 @msg	`{format}` has no color table: use gif or png8	ל-`{format}` אין טבלת צבעים: יש להשתמש ב-gif או png8
-@msg	`{f}` belongs to a VectorCraft that is running	`{f}` שייך ל-VectorCraft שפועלת כעת
+@msg	`{f}` belongs to a StibniteVector that is running	`{f}` שייך ל-StibniteVector שפועלת כעת
 @msg	`{f}` is the copy of a document open now	`{f}` הוא העותק של מסמך שפתוח כעת
 @msg	`{given}` isn't a library panel (see window.swatchLibrary)	`{given}` אינה חלונית ספרייה (ראו window.swatchLibrary)
 @msg	`{GRAPHICS}` entries take symbol, face, x, y, scale and rotation, not `{k}`	רשומות `{GRAPHICS}` מקבלות symbol, face, x, y, scale ו-rotation, לא `{k}`
@@ -1208,7 +1208,7 @@ swatch	[Registration]	[רישום (Registration)]
 @msg	a feConvolveMatrix filter's order is {x}×{y}, which overflows the kernel-size multiply usvg makes	הסדר (order) של מסנן feConvolveMatrix הוא {x}×{y}, מה שגורם לגלישה בהכפלת גודל הגרעין ב-usvg
 	A file dialog is open: choose there first	תיבת דו-שיח של קובץ פתוחה: יש לבחור שם תחילה
 	A File per Object	קובץ לכל אובייקט
-	A file saved by an older VectorCraft version opens with [Converted] after its name, and Save asks where to save it; off, Save replaces the file.	קובץ שנשמר בגרסת VectorCraft ישנה יותר נפתח עם [Converted] אחרי שמו, ושמירה שואלת היכן לשמור אותו; כשכבוי, שמירה מחליפה את הקובץ.
+	A file saved by an older StibniteVector version opens with [Converted] after its name, and Save asks where to save it; off, Save replaces the file.	קובץ שנשמר בגרסת StibniteVector ישנה יותר נפתח עם [Converted] אחרי שמו, ושמירה שואלת היכן לשמור אותו; כשכבוי, שמירה מחליפה את הקובץ.
 	A File…	קובץ…
 @msg	A fold line is on a non-printing layer.	קו קיפול נמצא בשכבה שאינה להדפסה.
 @msg	a font's data is too large	נתוני הגופן גדולים מדי
@@ -1503,7 +1503,7 @@ swatch	[Registration]	[רישום (Registration)]
 	A5	A5
 	A6	A6
 	About	אודות
-	About VectorCraft	אודות VectorCraft
+	About StibniteVector	אודות StibniteVector
 	above	מעל
 	Above Text	מעל הטקסט
 	Absolute	מוחלט
@@ -1632,7 +1632,7 @@ file-filter	Action sets	ערכות פעולות
 	After First:	אחרי הראשונות:
 @msg	agents can't change the agent settings: the person sets them in Preferences › AI Integrations	סוכנים אינם יכולים לשנות את הגדרות הסוכנים: המשתמש מגדיר אותן בהעדפות › שילובי בינה מלאכותית
 	Agents can't change the agent settings: the person sets them in Preferences › AI Integrations.	סוכנים אינם יכולים לשנות את הגדרות הסוכנים: המשתמש מגדיר אותן בהעדפות › שילובי בינה מלאכותית.
-@msg	agents can't use this window: it keeps no preferences (VECTORCRAFT_NO_PREFS), or it is a nightly	סוכנים אינם יכולים להשתמש בחלון זה: הוא אינו שומר העדפות (VECTORCRAFT_NO_PREFS), או שזו גרסה לילית
+@msg	agents can't use this window: it keeps no preferences (STIBNITEVECTOR_NO_PREFS), or it is a nightly	סוכנים אינם יכולים להשתמש בחלון זה: הוא אינו שומר העדפות (STIBNITEVECTOR_NO_PREFS), או שזו גרסה לילית
 @msg	agents in the open window need the desktop app	סוכנים בחלון הפתוח דורשים את יישום שולחן העבודה
 @plural	agrees with {n} default shortcut|agrees with {n} default shortcuts	תואם ל-{n} קיצור דרך ברירת מחדל|תואם ל-{n} קיצורי דרך ברירת מחדל|תואם ל-{n} קיצורי דרך ברירת מחדל
 	AI Integrations	שילובי בינה מלאכותית
@@ -1765,7 +1765,7 @@ swatch	Amber	ענבר
 @msg	an image of {w} × {h} pixels is too large to convert (at most {_1} pixels)	תמונה בגודל {w} × {h} פיקסלים גדולה מכדי להמיר אותה (לכל היותר {_1} פיקסלים)
 @msg	an image of {w} × {h} pixels is too large to draw	תמונה בגודל {w} × {h} פיקסלים גדולה מכדי להצטייר
 @msg	an image that couldn't be read was left out	תמונה שלא ניתן היה לקרוא הושמטה
-@msg	an image VectorCraft can't read was left out	תמונה ש-VectorCraft אינה יכולה לקרוא הושמטה
+@msg	an image StibniteVector can't read was left out	תמונה ש-StibniteVector אינה יכולה לקרוא הושמטה
 @msg	an image whose data is cut short was left out	תמונה שהנתונים שלה קטועים הושמטה
 @msg	an imported path must include its geometry in `path`	נתיב מיובא חייב לכלול את הגאומטריה שלו ב-`path`
 @msg	an importer always gets an import's budget: leave `budget` out	מייבא מקבל תמיד תקציב של ייבוא: יש להשמיט את `budget`
@@ -1880,7 +1880,7 @@ theme	Appearance	מראה
 @msg	Application.printerList needs an open document	Application.printerList דורש מסמך פתוח
 file-filter	Applications	יישומים
 	Applied Filters	מסננים שהוחלו
-	Applies the next time VectorCraft starts.	יחול בפעם הבאה ש-VectorCraft תופעל.
+	Applies the next time StibniteVector starts.	יחול בפעם הבאה ש-StibniteVector תופעל.
 	Applies when the linked file is relinked or updated.	חל כאשר הקובץ המקושר מקושר מחדש או מתעדכן.
 	Apply	החלה
 	Apply a saved preset first	יש להחיל תחילה ערכה קבועה מראש שמורה
@@ -2017,8 +2017,8 @@ swatch	Aqua	אקווה (טורקיז בהיר)
 	Artboards:	משטחי יצירה:
 	Artboards: {n}	משטחי יצירה: {n}
 @msg	artboardSpacing must be from 0 to 100000 points	artboardSpacing חייב להיות בין 0 ל-100000 נקודות
-	ArtCraft Website	אתר ArtCraft
-	ArtCraft website	אתר ArtCraft
+	Norite Website	אתר Norite
+	Norite website	אתר Norite
 	Artistic	אמנותי
 	Artistic Brushes	מברשות אמנותיות
 	Artwork	גרפיקה
@@ -2424,7 +2424,7 @@ swatch	Brown	חום
 	Brushed Metal	מתכת מוברשת
 	Brushes	מברשות
 @msg	brushes move only within their type	מברשות זזות רק בתוך הסוג שלהן
-@msg	brushes VectorCraft can't read yet were left out of the Brushes panel ({_1})	מברשות ש-VectorCraft עדיין אינה יכולה לקרוא הושמטו מחלונית המברשות ({_1})
+@msg	brushes StibniteVector can't read yet were left out of the Brushes panel ({_1})	מברשות ש-StibniteVector עדיין אינה יכולה לקרוא הושמטו מחלונית המברשות ({_1})
 @msg	Brushes.removeAll is not available	Brushes.removeAll אינו זמין
 	Buff	חיזוק (Buff)
 	built in	מובנה
@@ -2487,18 +2487,18 @@ swatch	Brown	חום
 @msg	can't open `{_1}`: not a PDF	לא ניתן לפתוח את `{_1}`: אינו קובץ PDF
 @msg	can't open `{_1}`: {_2}	לא ניתן לפתוח את `{_1}`: {_2}
 @msg	can't open `{_1}`: {e}	לא ניתן לפתוח את `{_1}`: {e}
-@msg	can't open `{name}`: not a format VectorCraft reads (see document.formats)	לא ניתן לפתוח את `{name}`: אינו בפורמט ש-VectorCraft קוראת (ראו document.formats)
+@msg	can't open `{name}`: not a format StibniteVector reads (see document.formats)	לא ניתן לפתוח את `{name}`: אינו בפורמט ש-StibniteVector קוראת (ראו document.formats)
 	Can't open “{name}”.	לא ניתן לפתוח את “{name}”.
 @msg	can't open “{name}”: {e}	לא ניתן לפתוח את “{name}”: {e}
 @msg	can't parse shortcut `{c}`	לא ניתן לפענח את קיצור הדרך `{c}`
 @msg	can't parse shortcut `{s}` for `{k}`	לא ניתן לפענח את קיצור הדרך `{s}` עבור `{k}`
 @msg	can't parse shortcut `{text}`	לא ניתן לפענח את קיצור הדרך `{text}`
 @msg	can't place `{_1}`: {e}	לא ניתן למקם את `{_1}`: {e}
-@msg	can't place `{name}`: not a format VectorCraft reads (see document.formats)	לא ניתן למקם את `{name}`: אינו בפורמט ש-VectorCraft קוראת (ראו document.formats)
+@msg	can't place `{name}`: not a format StibniteVector reads (see document.formats)	לא ניתן למקם את `{name}`: אינו בפורמט ש-StibniteVector קוראת (ראו document.formats)
 	Can't print these settings: see the Summary	לא ניתן להדפיס הגדרות אלו: ראו סיכום
 @msg	can't read back the written PDF: {e}	לא ניתן לקרוא בחזרה את ה-PDF שנכתב: {e}
 @msg	can't read this Word document: {why}	לא ניתן לקרוא מסמך Word זה: {why}
-@msg	can't save version {0}: VectorCraft writes versions {MIN_VERSION} to {VERSION}	לא ניתן לשמור גרסה {0}: VectorCraft כותבת גרסאות {MIN_VERSION} עד {VERSION}
+@msg	can't save version {0}: StibniteVector writes versions {MIN_VERSION} to {VERSION}	לא ניתן לשמור גרסה {0}: StibniteVector כותבת גרסאות {MIN_VERSION} עד {VERSION}
 	Can't save “{name}”.	לא ניתן לשמור את “{name}”.
 @msg	can't write .{ext} images	לא ניתן לכתוב תמונות מסוג .{ext}
 @msg	can't write .{e} images: use .png, .jpg, .gif, .webp, .tif or .bmp	לא ניתן לכתוב תמונות מסוג .{e}: יש להשתמש ב-.png, .jpg, .gif, .webp, .tif או .bmp
@@ -2610,8 +2610,8 @@ swatch	Brown	חום
 @msg	CDR library colors that the drawing stores only by number were opened as black spot colors	צבעי ספריית CDR שהציור שומר לפי מספר בלבד נפתחו כצבעי ספוט שחורים
 @msg	CDR outline arrowheads were left out	ראשי חץ בקווי מתאר של CDR הושמטו
 @msg	CDR pages longer than 163,830 pt were opened at that length, and art near their edges lies outside the artboard	עמודי CDR ארוכים מ-163,830 נקודות נפתחו באורך זה, וגרפיקה סמוך לקצותיהם נמצאת מחוץ למשטח היצירה
-@msg	CDR text, bitmaps, blends, contours, brush strokes and other objects VectorCraft doesn't read yet were left out	טקסט, מפות סיביות, מיזוגים, קווי מתאר, משיכות מכחול ואובייקטים נוספים של CDR ש-VectorCraft עדיין אינו קורא הושמטו
-@msg	CDR {version} drawings can't be opened: VectorCraft reads versions 1 to 27	לא ניתן לפתוח ציורי CDR {version}: VectorCraft קורא גרסאות 1 עד 27
+@msg	CDR text, bitmaps, blends, contours, brush strokes and other objects StibniteVector doesn't read yet were left out	טקסט, מפות סיביות, מיזוגים, קווי מתאר, משיכות מכחול ואובייקטים נוספים של CDR ש-StibniteVector עדיין אינו קורא הושמטו
+@msg	CDR {version} drawings can't be opened: StibniteVector reads versions 1 to 27	לא ניתן לפתוח ציורי CDR {version}: StibniteVector קורא גרסאות 1 עד 27
 	Cell Size	גודל תא
 	Cell Value	ערך תא
 	Center	מרכז
@@ -2859,7 +2859,7 @@ swatch	Chocolate	שוקולד
 @msg	CMX library colors that the file stores only by number were opened as black spot colors	צבעי ספריית CMX שהקובץ שומר לפי מספר בלבד נפתחו כצבעי ספוט שחורים
 @msg	CMX outline arrowheads were left out	ראשי חץ בקווי מתאר של CMX הושמטו
 @msg	CMX pages longer than 163,830 pt were opened at that length, and art near their edges lies outside the artboard	עמודי CMX ארוכים מ-163,830 נקודות נפתחו באורך זה, וגרפיקה סמוך לקצותיהם נמצאת מחוץ למשטח היצירה
-@msg	CMX text, images, rectangles, ellipses, clipping paths and other objects VectorCraft doesn't read yet were left out	טקסט, תמונות, מלבנים, אליפסות, נתיבי חיתוך ואובייקטים נוספים של CMX ש-VectorCraft עדיין אינו קורא הושמטו
+@msg	CMX text, images, rectangles, ellipses, clipping paths and other objects StibniteVector doesn't read yet were left out	טקסט, תמונות, מלבנים, אליפסות, נתיבי חיתוך ואובייקטים נוספים של CMX ש-StibniteVector עדיין אינו קורא הושמטו
 	CMYK	CMYK
 	CMYK Color	צבעי CMYK
 	CMYK colours print with their own values; off, they go through the colour settings too.	צבעי CMYK מודפסים עם הערכים שלהם; כשכבוי, גם הם עוברים דרך הגדרות הצבע.
@@ -2968,8 +2968,8 @@ swatch	Coffee	קפה
 @msg	colorMode must be rgb or cmyk, not `{m}`	colorMode חייב להיות rgb או cmyk, לא `{m}`
 @msg	colorModel must be {own} (the document's mode), grayscale or bitmap	colorModel חייב להיות {own} (מצב המסמך), grayscale או bitmap
 	Colors	צבעים
-@msg	colors in CDR color models VectorCraft doesn't read were opened as black	צבעים במודלי צבע של CDR ש-VectorCraft אינו קורא נפתחו כשחור
-@msg	colors in CMX color models VectorCraft doesn't read were opened as black	צבעים במודלי צבע של CMX ש-VectorCraft אינו קורא נפתחו כשחור
+@msg	colors in CDR color models StibniteVector doesn't read were opened as black	צבעים במודלי צבע של CDR ש-StibniteVector אינו קורא נפתחו כשחור
+@msg	colors in CMX color models StibniteVector doesn't read were opened as black	צבעים במודלי צבע של CMX ש-StibniteVector אינו קורא נפתחו כשחור
 	Colors:	צבעים:
 @msg	colorSpace must be a DocumentColorSpace value	colorSpace חייב להיות ערך DocumentColorSpace
 @msg	colorTable.deleted: at least one color has to stay in the color table	colorTable.deleted: לפחות צבע אחד חייב להישאר בטבלת הצבעים
@@ -3693,7 +3693,7 @@ digits	Devanagari	דוונאגרי
 @msg	did not finish loading within {secs} s	הטעינה לא הסתיימה תוך {secs} שניות
 	Difference	הבדל (Difference)
 	Differences from [Default]:	הבדלים מ-[ברירת מחדל]:
-	Differences from VectorCraft Default:	הבדלים מברירת המחדל של VectorCraft:
+	Differences from StibniteVector Default:	הבדלים מברירת המחדל של StibniteVector:
 	Differences from {preset}:	הבדלים מ-{preset}:
 @msg	different horizontalScale and verticalScale are not available yet	ערכים שונים ל-horizontalScale ול-verticalScale אינם זמינים עדיין
 	Diffuse	מפוזר
@@ -4015,7 +4015,7 @@ digits	Devanagari	דוונאגרי
 	Each data set saves over the same file, which keeps only the last data set.	כל ערכת נתונים נשמרת על גבי אותו קובץ, כך שנותרת רק ערכת הנתונים האחרונה.
 	Each Design Represents	כל עיצוב מייצג
 	Each Design Represents:	כל עיצוב מייצג:
-	Each entry of the file is matched to a VectorCraft tool, command or panel. Check the matches and answer what is left.	כל רשומה בקובץ מותאמת לכלי, פקודה או חלונית של VectorCraft. יש לבדוק את ההתאמות ולהשלים את מה שנותר.
+	Each entry of the file is matched to a StibniteVector tool, command or panel. Check the matches and answer what is left.	כל רשומה בקובץ מותאמת לכלי, פקודה או חלונית של StibniteVector. יש לבדוק את ההתאמות ולהשלים את מה שנותר.
 @msg	each font must be {{name, parts}}	כל גופן חייב להיות {{name, parts}}
 @msg	each font needs a name	כל גופן דורש שם
 @msg	each format is an object {format, scale?, suffix?}	כל פורמט הוא אובייקט {format, scale?, suffix?}
@@ -4380,7 +4380,7 @@ swatch	Espresso	אספרסו
 	Export Export Presets	ייצוא הגדרות ייצוא קבועות מראש
 	Export for Screens	ייצוא למסכים
 	Export for Screens Settings	הגדרות ייצוא למסכים
-@msg	Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or vectorcraft	ייצוא למסכים כותב png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai או vectorcraft
+@msg	Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or stibnitevector	ייצוא למסכים כותב png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai או stibnitevector
 	Export for Screens…	ייצוא למסכים…
 	Export Image Trace Presets	ייצוא ערכות עקיבת תמונה
 	Export Keyboard Shortcuts as Text…	ייצוא קיצורי מקשים כטקסט…
@@ -4527,7 +4527,7 @@ arrowhead	Feather	נוצה
 	File Name:	שם קובץ:
 	File or URL:	קובץ או כתובת URL:
 	File SHA-256: {hash}	SHA-256 של הקובץ: {hash}
-@msg	file version {0} is newer than this VectorCraft supports ({VERSION})	גרסת הקובץ {0} חדשה יותר מזו שגרסת VectorCraft זו תומכת בה ({VERSION})
+@msg	file version {0} is newer than this StibniteVector supports ({VERSION})	גרסת הקובץ {0} חדשה יותר מזו שגרסת StibniteVector זו תומכת בה ({VERSION})
 	File {n} of {total}	קובץ {n} מתוך {total}
 	File › Place… brings in an image, linked or embedded.	קובץ › מיקום… מייבא תמונה, מקושרת או מוטמעת.
 @id	file.close	סגירה
@@ -4824,12 +4824,12 @@ file-filter	Flattener presets	הגדרות קבועות מראש למשטח שק
 	From the next start, the desktop version draws with this kind of graphics processor; Automatic prefers the one that drives the display. The web version does not use it.	מההפעלה הבאה, גרסת שולחן העבודה תצייר באמצעות סוג מעבד גרפי זה; אוטומטי מעדיף את זה שמניע את הצג. גרסת האינטרנט אינה משתמשת בו.
 	From the next start, the desktop version shows frames without waiting for the display's refresh, at most 240 a second; off, the display paces them.	מההפעלה הבאה, גרסת שולחן העבודה תציג פריימים ללא המתנה לרענון הצג, עד 240 בשנייה; כשכבוי, הצג מתזמן אותם.
 	From the next start, the desktop version shows the canvas through this kind of graphics processor; the artwork is drawn on the CPU either way. Automatic prefers the integrated one on Windows and macOS. The web version does not use it.	מההפעלה הבאה, גרסת שולחן העבודה תציג את משטח העבודה דרך סוג מעבד גרפי זה; הגרפיקה מצוירת במעבד הראשי בכל מקרה. 'אוטומטי' מעדיף את המשולב ב-Windows וב-macOS. גרסת האינטרנט אינה משתמשת בכך.
-	From the next start, the system draws the window's title bar where VectorCraft would otherwise draw its own.	מההפעלה הבאה, המערכת תצייר את שורת הכותרת של החלון במקום שבו VectorCraft היה מצייר שורה משלו.
-	From the next start, the system draws the window's title bar where VectorCraft would otherwise draw its own; on Linux and the BSDs, the VECTORCRAFT_TITLEBAR variable takes precedence.	מההפעלה הבאה, המערכת מציירת את שורת הכותרת של החלון במקום ש-VectorCraft תצייר שורה משלה; בלינוקס ובמערכות BSD, למשתנה VECTORCRAFT_TITLEBAR יש קדימות.
+	From the next start, the system draws the window's title bar where StibniteVector would otherwise draw its own.	מההפעלה הבאה, המערכת תצייר את שורת הכותרת של החלון במקום שבו StibniteVector היה מצייר שורה משלו.
+	From the next start, the system draws the window's title bar where StibniteVector would otherwise draw its own; on Linux and the BSDs, the STIBNITEVECTOR_TITLEBAR variable takes precedence.	מההפעלה הבאה, המערכת מציירת את שורת הכותרת של החלון במקום ש-StibniteVector תצייר שורה משלה; בלינוקס ובמערכות BSD, למשתנה STIBNITEVECTOR_TITLEBAR יש קדימות.
 	From the next start, the window shows each frame without waiting for the display's refresh where the graphics driver allows, at most 240 frames a second.	מההפעלה הבאה, החלון מציג כל פריים ללא המתנה לרענון הצג היכן שמנהל ההתקן הגרפי מאפשר זאת, עד 240 פריימים בשנייה.
 	From the next start, the window shows frames without waiting for the display to refresh, at most 240 a second; off, the display paces them. A present mode set at launch overrides it.	מההפעלה הבאה, החלון מציג פריימים ללא המתנה לרענון התצוגה, עד 240 בשנייה; כשכבוי, הצג מתזמן אותם. מצב הצגה שהוגדר בהפעלה גובר על הגדרה זו.
-	From the next start, VectorCraft draws the window's title bar even where the desktop would draw it, unless System Title Bar is on or the VECTORCRAFT_TITLEBAR variable chooses it.	מההפעלה הבאה, VectorCraft מציירת את שורת הכותרת של החלון גם היכן ששולחן העבודה היה מצייר אותה, אלא אם 'שורת כותרת של המערכת' מופעלת או שהמשתנה VECTORCRAFT_TITLEBAR בוחר בה.
-	From the next start, VectorCraft draws the window's title bar even where the desktop would draw it, unless System Title Bar is on.	מההפעלה הבאה, VectorCraft יצייר את שורת הכותרת של החלון גם היכן ששולחן העבודה היה מצייר אותה, אלא אם שורת הכותרת של המערכת מופעלת.
+	From the next start, StibniteVector draws the window's title bar even where the desktop would draw it, unless System Title Bar is on or the STIBNITEVECTOR_TITLEBAR variable chooses it.	מההפעלה הבאה, StibniteVector מציירת את שורת הכותרת של החלון גם היכן ששולחן העבודה היה מצייר אותה, אלא אם 'שורת כותרת של המערכת' מופעלת או שהמשתנה STIBNITEVECTOR_TITLEBAR בוחר בה.
+	From the next start, StibniteVector draws the window's title bar even where the desktop would draw it, unless System Title Bar is on.	מההפעלה הבאה, StibniteVector יצייר את שורת הכותרת של החלון גם היכן ששולחן העבודה היה מצייר אותה, אלא אם שורת הכותרת של המערכת מופעלת.
 	from your earlier imports	מייבואים קודמים
 	From:	מ:
 	Front	חזית
@@ -5304,7 +5304,7 @@ digits	Gurmukhi	גורמוקהי
 	Hide Thumbnails	הסתרת תמונות ממוזערות
 	Hide Toolbar	הסתרת סרגל כלים
 	Hide Transparency Grid	הסתרת רשת שקיפות
-	Hide VectorCraft	הסתרת VectorCraft
+	Hide StibniteVector	הסתרת StibniteVector
 	Hide Video Rulers	הסתרת סרגלי וידאו
 	High	גבוה
 	High (300 ppi)	גבוהה (300 ppi)
@@ -5387,7 +5387,7 @@ effect	Horizontal	אופקי
 	How many minutes pass between recovery copies while Automatically Save Recovery Data is on.	מספר הדקות העוברות בין עותקי שחזור כאשר שמירה אוטומטית של נתוני שחזור פועלת.
 	How many of the fonts used last, from 1 to 15, Type › Recent Fonts and the font lists show, newest first.	כמה מהגופנים האחרונים שבשימוש, מ-1 עד 15, יוצגו בתפריט טקסט › גופנים אחרונים וברשימות הגופנים, מהחדש ביותר לישן.
 	How many parts each major grid square is divided into; Snap to Grid snaps to these parts, even when the zoom hides their lines.	לכמה חלקים מחולק כל ריבוע רשת ראשי; 'הצמד לרשת' מצמיד לחלקים אלה, גם כאשר התקריב מסתיר את הקווים שלהם.
-	How many worker threads draw the artwork; -1 uses one fewer than the cores VectorCraft may use, at most 8, and 0 uses none. The web version always uses none.	מספר תהליכוני העבודה שמציירים את הגרפיקה; -1 משתמש באחד פחות ממספר הליבות ש-VectorCraft רשאי לנצל, עד 8 לכל היותר, ו-0 אינו משתמש בהם. גרסת האינטרנט תמיד משתמשת ב-0.
+	How many worker threads draw the artwork; -1 uses one fewer than the cores StibniteVector may use, at most 8, and 0 uses none. The web version always uses none.	מספר תהליכוני העבודה שמציירים את הגרפיקה; -1 משתמש באחד פחות ממספר הליבות ש-StibniteVector רשאי לנצל, עד 8 לכל היותר, ו-0 אינו משתמש בהם. גרסת האינטרנט תמיד משתמשת ב-0.
 	How near on screen the pointer or a dragged point must come to art for Smart Guides to snap to it; the distance is the same at every zoom.	עד כמה קרוב על המסך על המצביע או הנקודה הנגררת להתקרב לגרפיקה כדי שקווי העזר החכמים יצמדו אליה; המרחק זהה בכל תקריב.
 	How near, in pixels, a point must come to an anchor or ruler guide for Snap to Point to snap it; with Smart Guides on, Smart Guides' Snapping Tolerance applies instead.	עד כמה קרוב, בפיקסלים, על נקודה להתקרב לנקודת עוגן או לקו עזר של סרגל כדי ש'הצמדה לנקודה' תצמיד אותה; כאשר קווי עזר חכמים פעילים, חלה במקום זאת סבולת ההצמדה שלהם.
 	How near, in pixels, the pointer must be to an object, anchor or handle for a click to select it.	עד כמה קרוב, בפיקסלים, על המצביע להיות לאובייקט, לנקודת עוגן או לידית כדי שלחיצה תבחר בהם.
@@ -5540,7 +5540,7 @@ liquify-kind	images	תמונות
 	in the middle of a word	באמצע מילה
 	In the selected objects	באובייקטים הנבחרים
 	In the {group} group: press and hold to open it	בקבוצה {group}: לחיצה ממושכת לפתיחתה
-	In VectorCraft	ב-VectorCraft
+	In StibniteVector	ב-StibniteVector
 	In:	כניסה:
 	Inches	אינצ'ים
 	Include Action Steps	הכללת שלבי פעולה
@@ -5739,7 +5739,7 @@ swatch	Indigo	אינדיגו
 @msg	is an alert's answer, whose `value` must be "ok"	הוא תשובה להתראה (alert), שה-`value` שלה חייב להיות "ok"
 @msg	is listed twice	מופיע פעמיים ברשימה
 @msg	is longer than 16 KiB	ארוך מ-16 KiB
-@msg	is not an image VectorCraft reads	אינה תמונה ש-VectorCraft קוראת
+@msg	is not an image StibniteVector reads	אינה תמונה ש-StibniteVector קוראת
 	Isolate	בידוד
 	Isolate Blending	בידוד מיזוג
 	Isolate Group	בידוד קבוצה
@@ -5769,14 +5769,14 @@ swatch	Indigo	אינדיגו
 @msg	it has too many text objects	יש בו יותר מדי אובייקטי טקסט
 @msg	it has too many values in a row	יש בו יותר מדי ערכים בשורה
 @msg	it has too much text	יש בו יותר מדי טקסט
-@msg	it has {_1}, which VectorCraft doesn't read from it yet	יש בו {_1}, ש-VectorCraft עדיין אינה קוראת ממנו
+@msg	it has {_1}, which StibniteVector doesn't read from it yet	יש בו {_1}, ש-StibniteVector עדיין אינה קוראת ממנו
 @msg	it is larger than {MAX_DICTIONARY_FILE_BYTES} bytes	הוא גדול מ-{MAX_DICTIONARY_FILE_BYTES} בתים
 @msg	it is read-only	הוא לקריאה בלבד
 @msg	it isn't a file	זה אינו קובץ
 	It may take minutes, so it runs in the background, where you can cancel it.	פעולה זו עשויה להימשך דקות אחדות, ולכן היא פועלת ברקע, שם ניתן לבטל אותה.
 @msg	it names {_1} plates, and at most {MAX_PLATES} are read	הוא מציין {_1} לוחות הדפסה, ונקראים לכל היותר {MAX_PLATES}
-@msg	it uses `{at}`, which VectorCraft's PostScript reader doesn't know	הוא משתמש ב-`{at}`, שקורא ה-PostScript של VectorCraft אינו מכיר
-@msg	it uses `{at}`, which VectorCraft's PostScript reader doesn't know, in {procs}	הוא משתמש ב-`{at}`, שקורא ה-PostScript של VectorCraft אינו מכיר, בתוך {procs}
+@msg	it uses `{at}`, which StibniteVector's PostScript reader doesn't know	הוא משתמש ב-`{at}`, שקורא ה-PostScript של StibniteVector אינו מכיר
+@msg	it uses `{at}`, which StibniteVector's PostScript reader doesn't know, in {procs}	הוא משתמש ב-`{at}`, שקורא ה-PostScript של StibniteVector אינו מכיר, בתוך {procs}
 	Italian	איטלקית
 	Italic	נטוי
 	Items that open a dialog, and File, Window and Help menu items, are not listed.	פריטים שפותחים תיבת דו-שיח, ופריטים מתפריטי קובץ, חלון ועזרה, אינם מוצגים ברשימה.
@@ -5832,7 +5832,7 @@ mark-style	Japanese	יפנית
 	Join Our Discord	הצטרפו ל-Discord שלנו
 	Join our Discord	הצטרפות ל־Discord שלנו
 	Join Point Text	חיבור טקסט נקודתי
-	Join the ArtCraft community on Discord (discord.gg/artcraft)	הצטרפו לקהילת ArtCraft ב-Discord (discord.gg/artcraft)
+	Join the Norite community on Discord (discord.gg/artcraft)	הצטרפו לקהילת Norite ב-Discord (discord.gg/artcraft)
 	Join the lines of each paragraph	חיבור השורות של כל פסקה
 	Join to Open Path Ends	חיבור לקצוות נתיב פתוחים
 	Join Tool	כלי חיבור
@@ -5870,7 +5870,7 @@ digits	Kannada	קנאדה
 	Keep existing fields, but append those the template has	שמירה על שדות קיימים, עם הוספת השדות שבתבנית בסוף
 	Keep existing fields, but replace those the template has	שמירה על שדות קיימים, עם החלפת השדות שבתבנית
 	Keep Formatting	שמירה על עיצוב
-	Keep Formatting keeps the styles of text copied from VectorCraft type when it is pasted into type; Keep Plain Text gives it the style where it lands.	'שמירת עיצוב' שומר על סגנונות טקסט שהועתק מאובייקט טקסט של VectorCraft בהדבקה לתוך טקסט; 'שמירת טקסט רגיל' נותן לו את סגנון היעד.
+	Keep Formatting keeps the styles of text copied from StibniteVector type when it is pasted into type; Keep Plain Text gives it the style where it lands.	'שמירת עיצוב' שומר על סגנונות טקסט שהועתק מאובייקט טקסט של StibniteVector בהדבקה לתוך טקסט; 'שמירת טקסט רגיל' נותן לו את סגנון היעד.
 	Keep graphics, colors and text styles here to use them in any document. Libraries are stored on this machine — no account required.	שמירת גרפיקה, צבעים וסגנונות טקסט לשימוש בכל מסמך. הספריות נשמרות במחשב זה — ללא צורך בחשבון.
 	Keep Handles	שמירת ידיות
 	Keep Original	שמירה על המקור
@@ -5886,7 +5886,7 @@ digits	Kannada	קנאדה
 	Keep {name} as spot	שמירה על {name} כצבע ספוט
 	Keep:	שמירה:
 @msg	keepColors: none of the colors the trace found matches {c}, so nothing of it is traced.	keepColors: אף אחד מהצבעים שנמצאו בעקיבה אינו תואם ל-{c}, ולכן דבר ממנו לא נעקב.
-	Keeps the document editable: VectorCraft reopens the PDF with nothing lost. For files you'll edit again.	שומר על המסמך ניתן לעריכה: VectorCraft פותחת מחדש את ה-PDF ללא אובדן מידע. מיועד לקבצים שייערכו שוב.
+	Keeps the document editable: StibniteVector reopens the PDF with nothing lost. For files you'll edit again.	שומר על המסמך ניתן לעריכה: StibniteVector פותחת מחדש את ה-PDF ללא אובדן מידע. מיועד לקבצים שייערכו שוב.
 	Kerning	צימוד אותיות
 	Kerning (0 = Auto)	צימוד אותיות (0 = אוטומטי)
 @msg	kerning must be a number, "auto", or "optical"	kerning חייב להיות מספר, "auto", או "optical"
@@ -5987,7 +5987,7 @@ digits	Kannada	קנאדה
 @msg	layers can't be intertwined: select the objects in them	לא ניתן לשזור שכבות: יש לבחור את האובייקטים שבהן
 @msg	layers can't be wrap objects	שכבות אינן יכולות להיות אובייקטי גלישת טקסט
 @msg	layers go only at the top level or in layers, objects in layers and groups	שכבות שייכות רק לרמה העליונה או לתוך שכבות, ואובייקטים לשכבות ולקבוצות
-@msg	layers in blend modes VectorCraft doesn't have ({modes}) were merged with the layers below them	שכבות במצבי מיזוג שאינם קיימים ב-VectorCraft ({modes}) מוזגו עם השכבות שמתחתן
+@msg	layers in blend modes StibniteVector doesn't have ({modes}) were merged with the layers below them	שכבות במצבי מיזוג שאינם קיימים ב-StibniteVector ({modes}) מוזגו עם השכבות שמתחתן
 @msg	layers must be true or false	layers חייב להיות true או false
 	Layers Panel Options	אפשרויות חלונית שכבות
 @msg	layers: a linked PSD file is placed as its flat image; leave link out or give link: false	layers: קובץ PSD מקושר מוצב כתמונה השטוחה שלו; השמיטו את link או ציינו link: false
@@ -6167,7 +6167,7 @@ variable-kind	Linked File	קובץ מקושר
 	Linked pages show the file's own text.	עמודים מקושרים מציגים את הטקסט של הקובץ עצמו.
 @msg	linked pictures show the low-resolution preview saved in the file until their files are found: relink them in the Links panel	תמונות מקושרות מציגות את התצוגה המקדימה ברזולוציה נמוכה שנשמרה בקובץ עד שיימצאו הקבצים שלהן: יש לקשר אותן מחדש בחלונית הקישורים
 @msg	linked pictures with no preview in the file show a placeholder until their files are found: relink them in the Links panel	תמונות מקושרות ללא תצוגה מקדימה בקובץ מציגות מציין מיקום עד שיימצאו הקבצים שלהן: קשר אותן מחדש בחלונית הקישורים
-@msg	linked type areas past VectorCraft's limits were left out	אזורי טקסט מקושרים החורגים ממגבלות VectorCraft הושמטו
+@msg	linked type areas past StibniteVector's limits were left out	אזורי טקסט מקושרים החורגים ממגבלות StibniteVector הושמטו
 @msg	linkPages can't be used with textAs: outlines: linked pages show the file's own type	לא ניתן להשתמש ב-linkPages עם textAs: outlines: עמודים מקושרים מציגים את הטקסט של הקובץ עצמו
 @msg	linkPages can't open a file with a password: linked pages are read again without it	linkPages אינו יכול לפתוח קובץ עם סיסמה: עמודים מקושרים נקראים מחדש בלעדיה
 @msg	linkPages must be true or false	linkPages חייב להיות true או false
@@ -6241,7 +6241,7 @@ variable-kind	Linked File	קובץ מקושר
 	Loading color profiles requires a desktop file picker.	טעינת פרופילי צבע דורשת בורר קבצים של שולחן העבודה.
 @msg	loading profiles from disk isn't available in the browser	טעינת פרופילים מהדיסק אינה זמינה בדפדפן
 	Loading scripts…	טעינת סקריפטים…
-@msg	Loading VectorCraft…	טעינת VectorCraft…
+@msg	Loading StibniteVector…	טעינת StibniteVector…
 	Loads native code	טוען קוד מכונה מקורי
 	Load…	טעינה…
 	Local Libraries	ספריות מקומיות
@@ -6266,7 +6266,7 @@ variable-kind	Linked File	קובץ מקושר
 	Lock Slices	נעילת פרוסות
 	Lock Station Point	נעילת נקודת עמידה
 	Lock Variables	נעילת משתנים
-@msg	Lock Workspace is not available in VectorCraft	נעילת סביבת עבודה אינה זמינה ב-VectorCraft
+@msg	Lock Workspace is not available in StibniteVector	נעילת סביבת עבודה אינה זמינה ב-StibniteVector
 	Locked	נעול
 	Locked and hidden artwork inside an artboard moves, scales and is copied with the artboard, as the other artwork does.	גרפיקה נעולה ומוסתרת בתוך משטח יצירה זזה, משנה קנה מידה ומועתקת יחד עם משטח היצירה, כמו שאר הגרפיקה.
 	Logo 1000×1000	לוגו 1000×1000
@@ -7403,9 +7403,9 @@ liquify-kind	meshes	רשתות
 @msg	not a tracing presets file: {why}	אינו קובץ הגדרות מעקב קבועות מראש: {why}
 @msg	not a valid plug-in module: {0}	אינו מודול תוסף תקין: {0}
 @msg	not a valid SVGZ file: {e}	אינו קובץ SVGZ תקין: {e}
-@msg	not a VectorCraft file: {0}	אינו קובץ VectorCraft: {0}
-@msg	not a VectorCraft proof setup file	אינו קובץ הגדרת הגהה של VectorCraft
-@msg	not a VectorCraft shortcut set (missing `overrides`)	אינה ערכת קיצורי דרך של VectorCraft (חסר `overrides`)
+@msg	not a StibniteVector file: {0}	אינו קובץ StibniteVector: {0}
+@msg	not a StibniteVector proof setup file	אינו קובץ הגדרת הגהה של StibniteVector
+@msg	not a StibniteVector shortcut set (missing `overrides`)	אינה ערכת קיצורי דרך של StibniteVector (חסר `overrides`)
 @msg	not a WebAssembly binary (missing \\0asm header)	אינו קובץ בינארי של WebAssembly (חסרה כותרת \\0asm)
 @msg	not a Word document: its compound file has no WordDocument stream	אינו מסמך Word: לקובץ המורכב שלו אין זרם WordDocument
 @msg	not a Word document: its main part is not a WordprocessingML document	אינו מסמך Word: החלק הראשי שלו אינו מסמך WordprocessingML
@@ -7420,7 +7420,7 @@ liquify-kind	meshes	רשתות
 @msg	not an export presets file (format `{_1}`)	אינו קובץ הגדרות קבועות מראש לייצוא (תבנית `{_1}`)
 @msg	not an export presets file: {e}	אינו קובץ הגדרות קבועות מראש לייצוא: {e}
 @msg	not an HP-GL file	אינו קובץ HP-GL
-@msg	not an image VectorCraft reads (see document.formats)	אינה תמונה ש-VectorCraft קוראת (ראו document.formats)
+@msg	not an image StibniteVector reads (see document.formats)	אינה תמונה ש-StibniteVector קוראת (ראו document.formats)
 @msg	not an RTF file: it doesn't start with {\\rtf	אינו קובץ RTF: הוא אינו מתחיל ב-{\\rtf
 @msg	not area type (text in a frame) outside perspective	אינו טקסט באזור (טקסט במסגרת) מחוץ לפרספקטיבה
 	Not checked	לא נבדק
@@ -7642,8 +7642,8 @@ digits	Odia	אודיה
 	On the desktop, a save to a file is written in the background while you keep editing; off, you wait until it is written.	בשולחן העבודה, שמירה לקובץ נכתבת ברקע בזמן שממשיכים לערוך; כשכבוי, ממתינים לסיום הכתיבה.
 	On the desktop, exports to files and packages are written in the background while you keep editing, except 3D exports; off, you wait for them.	בשולחן העבודה, ייצוא לקבצים ולחבילות נכתב ברקע בזמן שממשיכים לערוך, למעט ייצוא תלת-ממד; כשכבוי, ממתינים להשלמתו.
 	On the desktop, the .wasm plug-ins in this folder load at startup and when you click OK with a new folder here, except in Safe Mode; the web version does not load them.	בשולחן העבודה, תוספי .wasm בתיקייה זו נטענים בהפעלה ובאישור תיקייה חדשה כאן, למעט במצב בטוח; גרסת האינטרנט אינה טוענת אותם.
-	On the desktop, the folder New from Template… and Save as Template… start in; leave it blank for VectorCraft Templates in your documents folder.	בשולחן העבודה, התיקייה שבה מתחילות פקודות חדש מתבנית… ושמור כתבנית…; השאירו ריק עבור תיקיית התבניות של VectorCraft במסמכים.
-	On the desktop, the folder recovery copies are kept in; leave it blank for VectorCraft's own folder. The web version keeps them in the browser.	בשולחן העבודה, התיקייה שבה נשמרים עותקי השחזור; השאירו ריק לתיקייה של VectorCraft. גרסת האינטרנט שומרת אותם בדפדפן.
+	On the desktop, the folder New from Template… and Save as Template… start in; leave it blank for StibniteVector Templates in your documents folder.	בשולחן העבודה, התיקייה שבה מתחילות פקודות חדש מתבנית… ושמור כתבנית…; השאירו ריק עבור תיקיית התבניות של StibniteVector במסמכים.
+	On the desktop, the folder recovery copies are kept in; leave it blank for StibniteVector's own folder. The web version keeps them in the browser.	בשולחן העבודה, התיקייה שבה נשמרים עותקי השחזור; השאירו ריק לתיקייה של StibniteVector. גרסת האינטרנט שומרת אותם בדפדפן.
 	On the desktop, this folder's .wasm plug-ins load at startup and when OK sets a new folder, except in Safe Mode; one that asks for permissions loads only after you grant them. The web version loads none.	בשולחן העבודה, תוספי ה-.wasm של תיקייה זו נטענים בהפעלה ובעת אישור תיקייה חדשה, למעט במצב בטוח; תוסף המבקש הרשאות נטען רק לאחר אישורן. גרסת האינטרנט אינה טוענת תוספים.
 	On Windows, Copy and Cut also give other apps a PDF of the art; the other platforms do not copy a PDF yet.	ב-Windows, העתקה וגזירה מעבירות ליישומים אחרים גם PDF של הגרפיקה; הפלטפורמות האחרות אינן מעתיקות עדיין PDF.
 	On: one locked object showing the document, updated when it changes.	פעיל: אובייקט נעול אחד המציג את המסמך, מתעדכן כאשר הוא משתנה.
@@ -7776,7 +7776,7 @@ digits	Odia	אודיה
 	Open Recent File 8	פתיחת קובץ אחרון 8
 	Open Recent File 9	פתיחת קובץ אחרון 9
 	Open Recent Files	פתיחת קבצים אחרונים
-	Open Recent Files and the Home screen list at most this many recent files; 0 lists none, and VectorCraft still remembers up to 30.	פתיחת קבצים אחרונים ומסך הבית מציגים לכל היותר מספר זה של קבצים אחרונים; 0 אינו מציג אף קובץ, ו-VectorCraft עדיין זוכר עד 30.
+	Open Recent Files and the Home screen list at most this many recent files; 0 lists none, and StibniteVector still remembers up to 30.	פתיחת קבצים אחרונים ומסך הבית מציגים לכל היותר מספר זה של קבצים אחרונים; 0 אינו מציג אף קובץ, ו-StibniteVector עדיין זוכר עד 30.
 	Open Swatch Library	פתיחת ספריית דוגמיות צבע
 	Open Symbol Library	פתיחת ספריית סמלים
 	Open the original drawing to continue with Recolor with Preset.	יש לפתוח את הציור המקורי כדי להמשיך ב'צביעה מחדש עם ערכה מוגדרת מראש'.
@@ -7793,7 +7793,7 @@ digits	Odia	אודיה
 @msgplural	Opened with {n} plug-in effect deferred. Effect › Refresh Deferred Effects runs it.|Opened with {n} plug-in effects deferred. Effect › Refresh Deferred Effects runs them.	נפתח עם {n} אפקט תוסף דחוי. אפקט › רענון אפקטים דחויים מפעיל אותו.|נפתח עם {n} אפקטי תוסף דחויים. אפקט › רענון אפקטים דחויים מפעיל אותם.|נפתח עם {n} אפקטי תוסף דחויים. אפקט › רענון אפקטים דחויים מפעיל אותם.
 	Opened with {} note(s): {}	נפתח עם {} הערות: {}
 @msg	Opened {url}	נפתח {url}
-	Opening it left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	פתיחתו השמיטה את מה ש-VectorCraft עדיין אינה יכולה לקרוא ({what}), כך שהחלפתו תאבד זאת לצמיתות. יש לשמור בשם אחר כדי לשמור עליו.
+	Opening it left out what StibniteVector can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	פתיחתו השמיטה את מה ש-StibniteVector עדיין אינה יכולה לקרוא ({what}), כך שהחלפתו תאבד זאת לצמיתות. יש לשמור בשם אחר כדי לשמור עליו.
 	Opens files in other apps	פותח קבצים ביישומים אחרים
 	Opens network connections	פותח חיבורי רשת
 	OpenType	OpenType
@@ -8029,8 +8029,8 @@ imageTrace	Outline	קו מתאר
 @msg	params must be an object or null	params חייב להיות אובייקט או null
 @msg	parent must be a layer or group id	parent חייב להיות מזהה של שכבה או קבוצה
 	Parse Color	פענוח צבע
-	Part of ArtCraft. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono (OFL). Icons: Lucide (ISC) + VectorCraft.	חלק מ-ArtCraft. רישיון MIT OR Apache-2.0. גופנים: Source Sans 3, Inter, JetBrains Mono (OFL). סמלים: Lucide (ISC) + VectorCraft.
-	Part of ArtCraft. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono, Noto Sans SC (OFL). Icons: Lucide (ISC) + VectorCraft.	חלק מ-ArtCraft. רישיון MIT OR Apache-2.0. גופנים: Source Sans 3, Inter, JetBrains Mono, Noto Sans SC (OFL). סמלים: Lucide (ISC) + VectorCraft.
+	Part of Norite. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono (OFL). Icons: Lucide (ISC) + StibniteVector.	חלק מ-Norite. רישיון MIT OR Apache-2.0. גופנים: Source Sans 3, Inter, JetBrains Mono (OFL). סמלים: Lucide (ISC) + StibniteVector.
+	Part of Norite. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono, Noto Sans SC (OFL). Icons: Lucide (ISC) + StibniteVector.	חלק מ-Norite. רישיון MIT OR Apache-2.0. גופנים: Source Sans 3, Inter, JetBrains Mono, Noto Sans SC (OFL). סמלים: Lucide (ISC) + StibniteVector.
 @msg	part of the program isn't valid PostScript text	חלק מהתוכנית אינו טקסט PostScript תקין
 	Partial Cut Line	קו חיתוך חלקי
 @msg	parts of the drawing nested too deeply, or past the import limits, were left out	חלקים בציור המקוננים עמוק מדי, או החורגים ממגבלות הייבוא, הושמטו
@@ -8413,7 +8413,7 @@ file-filter	Preferences	העדפות
 	Preserve Numbers	שמירת ערכים
 	Preserve Overprints and Spot Colors	שמירה על הדפסות-על וצבעי ספוט
 	Preserve Paths	שמירה על נתיבים
-	Preserve Paths or Preserve Appearance and Overprints for the legacy vector clipboard; VectorCraft stores the choice but does not use it yet.	'שמירת נתיבים' או 'שמירת מראה והדפסות חופפות' עבור לוח ההעתקה הווקטורי מדור קודם; VectorCraft שומר את הבחירה אך אינו משתמש בה עדיין.
+	Preserve Paths or Preserve Appearance and Overprints for the legacy vector clipboard; StibniteVector stores the choice but does not use it yet.	'שמירת נתיבים' או 'שמירת מראה והדפסות חופפות' עבור לוח ההעתקה הווקטורי מדור קודם; StibniteVector שומר את הבחירה אך אינו משתמש בה עדיין.
 	Preserve RGB Numbers	שמירה על ערכי RGB
 	Preserve Shape Using:	שמירה על צורה באמצעות:
 	Preserve Spot Colors	שמירה על צבעי ספוט
@@ -8591,7 +8591,7 @@ swatch	Purple	סגול
 	Quick skill guide	מדריך מיומנויות מהיר
 	Quickly start a new file	התחלת קובץ חדש במהירות
 	Quilted Squares	ריבועי טלאים
-	Quit VectorCraft	יציאה מ-VectorCraft
+	Quit StibniteVector	יציאה מ-StibniteVector
 @msg	quotes must be {double?, single?}	quotes חייב להיות {double?, single?}
 @msg	quotes must be {{double?, single?}}	quotes חייב להיות {{double?, single?}}
 @msg	quotes.{k} must be an opening and a closing quote, e.g. "“”"	quotes.{k} חייב להיות מירכאות פותחות וסוגרות, למשל "“”"
@@ -9288,7 +9288,7 @@ swatch	Rose	ורד
 	Russian	רוסית
 swatch	Rust	חלודה
 	Safe Mode	מצב בטוח
-@msg	Safe Mode is on: plug-ins don't load or run until VectorCraft starts normally	מצב בטוח פעיל: תוספים אינם נטענים ואינם רצים עד ש-VectorCraft תופעל כרגיל
+@msg	Safe Mode is on: plug-ins don't load or run until StibniteVector starts normally	מצב בטוח פעיל: תוספים אינם נטענים ואינם רצים עד ש-StibniteVector תופעל כרגיל
 	Safe Mode…	מצב בטוח…
 	Same	זהה
 	Same As Source	זהה למקור
@@ -10526,7 +10526,7 @@ effect	Soft	רך
 @msg	start	התחלה
 	Start arrowhead	ראש חץ התחלתי
 	Start at:	התחלה ב:
-	Start from VectorCraft Defaults	התחלה מברירות המחדל של VectorCraft
+	Start from StibniteVector Defaults	התחלה מברירות המחדל של StibniteVector
 	Start Global Edit	התחלת עריכה גלובלית
 	Start in Safe Mode	הפעלה במצב בטוח
 	Start Length	אורך התחלה
@@ -10934,7 +10934,7 @@ file-filter	Templates	תבניות
 @msg	the action set file can't be read in full	לא ניתן לקרוא את קובץ ערכת הפעולות במלואו
 @msg	the action set file holds more than 1,000 actions	קובץ ערכת הפעולות מכיל יותר מ-1,000 פעולות
 @msg	the action set file is larger than 8 MiB	קובץ ערכת הפעולות גדול מ-8 MiB
-@msg	the action set file needs a later version of VectorCraft	קובץ ערכת הפעולות דורש גרסה מאוחרת יותר של VectorCraft
+@msg	the action set file needs a later version of StibniteVector	קובץ ערכת הפעולות דורש גרסה מאוחרת יותר של StibniteVector
 @msg	the action set ids are not a list	מזהי ערכות הפעולות אינם רשימה
 @msg	the action set names are not a list	שמות ערכות הפעולות אינם רשימה
 @msg	the action set would be larger than 8 MiB	ערכת הפעולות תהיה גדולה מ-8 MiB
@@ -11024,7 +11024,7 @@ file-filter	Templates	תבניות
 @msg	the composite fonts make a file larger than 4 MB, which Import can't read; export fewer of them	הגופנים המורכבים יוצרים קובץ גדול מ-4 MB, ש'ייבוא' אינו יכול לקרוא; יש לייצא פחות מהם
 @msg	the compound path is hidden or locked	הנתיב המורכב מוסתר או נעול
 @msg	the compound shape is too complex to expand	הצורה המורכבת סבוכה מדי להרחבה
-@msg	the compressed file unpacks to more than VectorCraft reads ({_1} MB of document, {_2} MB per image)	הקובץ הדחוס נפרס ליותר ממה ש-VectorCraft קוראת ({_1} מ"ב של מסמך, {_2} מ"ב לכל תמונה)
+@msg	the compressed file unpacks to more than StibniteVector reads ({_1} MB of document, {_2} MB per image)	הקובץ הדחוס נפרס ליותר ממה ש-StibniteVector קוראת ({_1} מ"ב של מסמך, {_2} מ"ב לכל תמונה)
 @msg	the compressed file unpacks to more than {_1} MB	הקובץ הדחוס נפרס ליותר מ-{_1} מ"ב
 @msg	the constructor did not return a typed array	הבנאי לא החזיר typed array
 @msg	the constructor {name} did not give an object	הבנאי {name} לא החזיר אובייקט
@@ -11070,7 +11070,7 @@ file-filter	Templates	תבניות
 @msg	the dialog refuses OK while a dialog open over it waits for its answer	תיבת הדו-שיח אינה מקבלת 'אישור' בזמן שתיבת דו-שיח שנפתחה מעליה ממתינה לתשובה
 	The dialog was closed before its file dialog answered	תיבת הדו-שיח נסגרה לפני שתיבת הדו-שיח של הקובץ שלה נענתה
 @msg	the dictionary stack overflowed	מחסנית המילונים גלשה
-	The distance between major gridlines, in every open document and in new ones; a VectorCraft document opens with the grid it was saved with.	המרחק בין קווי הרשת הראשיים, בכל מסמך פתוח ובמסמכים חדשים; מסמך VectorCraft נפתח עם הרשת שבה נשמר.
+	The distance between major gridlines, in every open document and in new ones; a StibniteVector document opens with the grid it was saved with.	המרחק בין קווי הרשת הראשיים, בכל מסמך פתוח ובמסמכים חדשים; מסמך StibniteVector נפתח עם הרשת שבה נשמר.
 @msg	the document already has an SVG filter named {name}	למסמך כבר יש מסנן SVG בשם {name}
 @msg	the document has another SVG filter named {name}: use svgFilter.apply, or svgFilter.define with `replace` to edit it	במסמך יש מסנן SVG אחר בשם {name}: יש להשתמש ב-svgFilter.apply, או ב-svgFilter.define עם `replace` כדי לערוך אותו
 @msg	the document has never been saved	המסמך מעולם לא נשמר
@@ -11140,7 +11140,7 @@ file-filter	Templates	תבניות
 @msg	the export returned unreadable data	הייצוא החזיר נתונים בלתי קריאים
 @msg	the export wrote no file	הייצוא לא כתב קובץ
 @msg	The file chooser can only save “{_1}”: confirm “{name}” to save it	בורר הקבצים יכול לשמור רק את “{_1}”: יש לאשר את “{name}” כדי לשמור אותו
-@msg	the file has no version VectorCraft reads	לקובץ אין גרסה ש-VectorCraft קורא
+@msg	the file has no version StibniteVector reads	לקובץ אין גרסה ש-StibniteVector קורא
 @msg	the file has {count} slices, more than the {MAX_SLICES} read	לקובץ יש {count} פרוסות, יותר מ-{MAX_SLICES} הנקראות
 @msg	the file holds more than {COMPOSITE_FONTS_MAX} composite fonts	הקובץ מכיל יותר מ-{COMPOSITE_FONTS_MAX} גופנים מורכבים
 @msg	the file holds no `variableSets` element	הקובץ אינו מכיל רכיב `variableSets`
@@ -11163,14 +11163,14 @@ file-filter	Templates	תבניות
 @msg	the file is not an XMP metadata template	הקובץ אינו תבנית מטא-נתונים מסוג XMP
 @msg	the file is too large	הקובץ גדול מדי
 	The file is too large to read in full, so only its first part is listed.	הקובץ גדול מדי לקריאה במלואו, ולכן רק חלקו הראשון מוצג ברשימה.
-@msg	the file is version {n}, made by a newer VectorCraft	הקובץ הוא בגרסה {n}, שנוצרה בגרסה חדשה יותר של VectorCraft
+@msg	the file is version {n}, made by a newer StibniteVector	הקובץ הוא בגרסה {n}, שנוצרה בגרסה חדשה יותר של StibniteVector
 @msg	the file isn't valid SVG: {e}	הקובץ אינו SVG תקין: {e}
 @msg	the file names no device to simulate	הקובץ אינו מציין התקן לסימולציה
 @msg	the file names no plate	הקובץ אינו מציין לוח הדפסה
 @msg	the file names no rendering intent	הקובץ אינו מציין כוונת עיבוד (rendering intent)
 @msg	the file stopped being read (please report this bug)	קריאת הקובץ הופסקה (אנא דווח על באג זה)
 @msg	the file was read up to an error ({why}): what follows it was left out	הקובץ נקרא עד לשגיאה ({why}): מה שאחריה הושמט
-@msg	the file was saved by a newer version of VectorCraft (version {v})	הקובץ נשמר על ידי גרסה חדשה יותר של VectorCraft (גרסה {v})
+@msg	the file was saved by a newer version of StibniteVector (version {v})	הקובץ נשמר על ידי גרסה חדשה יותר של StibniteVector (גרסה {v})
 @msg	the file was updated or encrypted already	הקובץ כבר עודכן או הוצפן
 @msg	the file would be larger than {_1} MiB: export fewer with `names`	הקובץ יהיה גדול מ-{_1} MiB: יש לייצא פחות פריטים עם `names`
 	The file writes keys and modifiers as codes. Check the proposed meanings and answer the codes that are not known yet.	הקובץ כותב מקשים ומקשי שינוי כקודים. יש לבדוק את המשמעויות המוצעות ולהשלים את הקודים שטרם ידועים.
@@ -11181,13 +11181,13 @@ file-filter	Templates	תבניות
 @msg	the file's variable library couldn't be read: the Variables panel doesn't list it	לא ניתן היה לקרוא את ספריית המשתנים של הקובץ: חלונית המשתנים אינה מציגה אותה
 @msg	the file's variable library was partly read (entries skipped: {_1}): the Variables panel lists the rest	ספריית המשתנים של הקובץ נקראה חלקית (רשומות שדולגו: {_1}): חלונית המשתנים מציגה את השאר
 @msg	the file's variables and data sets weren't read (variables: {variables}, data sets: {data_sets}): the Variables panel doesn't list them	המשתנים וערכות הנתונים של הקובץ לא נקראו (משתנים: {variables}, ערכות נתונים: {data_sets}): חלונית המשתנים אינה מציגה אותם
-@msg	the file's version {v} is newer than this version of VectorCraft reads ({TRACE_PRESET_VERSION})	גרסת הקובץ {v} חדשה יותר ממה שגרסה זו של VectorCraft קוראת ({TRACE_PRESET_VERSION})
+@msg	the file's version {v} is newer than this version of StibniteVector reads ({TRACE_PRESET_VERSION})	גרסת הקובץ {v} חדשה יותר ממה שגרסה זו של StibniteVector קוראת ({TRACE_PRESET_VERSION})
 @msg	the file's {added} new presets would make more than {TRACE_PRESET_MAX_COUNT} saved tracing presets: delete some first	{added} ההגדרות הקבועות מראש החדשות בקובץ ייצרו יותר מ-{TRACE_PRESET_MAX_COUNT} הגדרות מעקב קבועות מראש שמורות: יש למחוק תחילה חלק מהן
 @msg	the files come to more than 1 GB: add fewer at a time	הקבצים מסתכמים ביותר מ-1 ג"ב: יש להוסיף פחות קבצים בכל פעם
 @msg	the Find text is empty	טקסט החיפוש ריק
 @msg	the first argument of DataView must be an ArrayBuffer	הארגומנט הראשון של DataView חייב להיות ArrayBuffer
 @msg	the first character of a line has no character before it to kern: it moves only up and down (dy)	לתו הראשון בשורה אין תו לפניו לצימוד אותיות: הוא זז רק למעלה ולמטה (dy)
-	The first scratch disk choice: Startup, None or a folder path; VectorCraft stores it but does not use scratch disks yet.	הבחירה הראשונה לדיסק עבודה: Startup, None או נתיב תיקייה; VectorCraft שומר אותה אך אינו משתמש עדיין בדיסקי עבודה.
+	The first scratch disk choice: Startup, None or a folder path; StibniteVector stores it but does not use scratch disks yet.	הבחירה הראשונה לדיסק עבודה: Startup, None או נתיב תיקייה; StibniteVector שומר אותה אך אינו משתמש עדיין בדיסקי עבודה.
 @msg	the Flare Tool Options dialog is gone	תיבת הדו-שיח 'אפשרויות כלי הבהק' כבר אינה קיימת
 @msg	the Flatten Transparency dialog is closed	תיבת הדו-שיח 'שיטוח שקיפות' סגורה
 @msg	The fold lines are too complex to check.	קווי הקיפול מורכבים מדי לבדיקה.
@@ -11206,8 +11206,8 @@ file-filter	Templates	תבניות
 @msg	The graphics are too complex: simplify the symbols' art	הגרפיקה מורכבת מדי: יש לפשט את הגרפיקה של הסמלים
 @msg	the graphics could not be drawn	לא ניתן היה לצייר את הגרפיקה
 @msg	the graphics need more than {MAX_TEXTURE_PIXELS} pixels of textures: lower textureSize (now {size})	הגרפיקה דורשת יותר מ-{MAX_TEXTURE_PIXELS} פיקסלים של מרקמים: יש להקטין את textureSize (כעת {size})
-@msg	The graphics processor tried first couldn't show the window, so VectorCraft started again on {summary}	המעבד הגרפי שנוסה ראשון לא הצליח להציג את החלון, ולכן VectorCraft הופעלה מחדש על {summary}
-@msg	The graphics processor tried first couldn't show the window, so VectorCraft started again on {summary} (Settings › Performance › Graphics Processor › Automatic uses the one that drives your display)	המעבד הגרפי שנוסה תחילה לא הצליח להציג את החלון, ולכן VectorCraft הופעלה מחדש על {summary} (הגדרות › ביצועים › מעבד גרפי › אוטומטי משתמש בזה שמפעיל את הצג)
+@msg	The graphics processor tried first couldn't show the window, so StibniteVector started again on {summary}	המעבד הגרפי שנוסה ראשון לא הצליח להציג את החלון, ולכן StibniteVector הופעלה מחדש על {summary}
+@msg	The graphics processor tried first couldn't show the window, so StibniteVector started again on {summary} (Settings › Performance › Graphics Processor › Automatic uses the one that drives your display)	המעבד הגרפי שנוסה תחילה לא הצליח להציג את החלון, ולכן StibniteVector הופעלה מחדש על {summary} (הגדרות › ביצועים › מעבד גרפי › אוטומטי משתמש בזה שמפעיל את הצג)
 @msg	The graphics were lost and couldn't be restarted.	הגרפיקה אבדה ולא ניתן היה להפעילה מחדש.
 @msg	The graphics were lost and have been restarted	הגרפיקה אבדה והופעלה מחדש
 @msg	the grommet inset is too large for the banner	מרחק טבעות החיזוק מהשוליים גדול מדי עבור הכרזה
@@ -11292,11 +11292,11 @@ file-filter	Templates	תבניות
 	The language of the interface; Auto uses the system's language. The dialog switches language as soon as you choose one.	שפת הממשק; אוטומטי משתמש בשפת המערכת. תיבת הדו-שיח מחליפה שפה מיד בעת בחירת שפה.
 	The larger budget raises each object filter run's base instructions fivefold and keeps the same allowance per input byte; heavy filters, live effects, exporters and importers keep their own limits.	התקציב הגדול יותר מכפיל פי חמישה את מספר ההוראות הבסיסי של כל הרצת מסנן אובייקט ושומר על אותה הקצאה לכל בייט קלט; מסננים כבדים, אפקטים חיים, מייצאים ומייבאים שומרים על המגבלות שלהם.
 	The largest chroma sRGB holds at this lightness and hue	הכרומה המרבית ש-sRGB מכיל בבהירות ובגוון אלה
-	The last launch of VectorCraft stopped while the plug-in {name} was loading. It may not be what stopped it.	ההפעלה האחרונה של VectorCraft נעצרה בזמן שהתוסף {name} נטען. ייתכן שלא הוא שגרם לעצירה.
-	The last launch of VectorCraft stopped while these plug-ins were loading. Any one of them, or none, may be what stopped it.	ההפעלה האחרונה של VectorCraft נעצרה בזמן שהתוספים האלה נטענו. ייתכן שאחד מהם גרם לעצירה, וייתכן שאף אחד מהם.
-@msg	The last session of VectorCraft stopped responding before it closed. Help › Copy Troubleshooting Info copies the details for a bug report	ההפעלה האחרונה של VectorCraft הפסיקה להגיב לפני שנסגרה. עזרה › העתק פרטי פתרון בעיות מעתיק את הפרטים לצורך דיווח באג
-@msg	The last start of VectorCraft ended on {name} before its window appeared, so it started on {summary}. To try that graphics processor again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	ההפעלה האחרונה של VectorCraft הסתיימה ב-{name} לפני שהחלון שלה הופיע, ולכן היא הופעלה על {summary}. כדי לנסות שוב את המעבד הגרפי ההוא, יש לשנות את העדפות › ביצועים › מעבד גרפי או להפעיל עם WGPU_BACKEND מוגדר
-@msg	The last start of VectorCraft ended while it listed the graphics processors, so it started on {summary} with OpenGL alone. To try the other graphics backends again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	ההפעלה האחרונה של VectorCraft הסתיימה בזמן שהיא הציגה את רשימת המעבדים הגרפיים, ולכן היא הופעלה על {summary} עם OpenGL בלבד. כדי לנסות שוב את מנועי הגרפיקה האחרים, יש לשנות את העדפות › ביצועים › מעבד גרפי או להפעיל עם WGPU_BACKEND מוגדר
+	The last launch of StibniteVector stopped while the plug-in {name} was loading. It may not be what stopped it.	ההפעלה האחרונה של StibniteVector נעצרה בזמן שהתוסף {name} נטען. ייתכן שלא הוא שגרם לעצירה.
+	The last launch of StibniteVector stopped while these plug-ins were loading. Any one of them, or none, may be what stopped it.	ההפעלה האחרונה של StibniteVector נעצרה בזמן שהתוספים האלה נטענו. ייתכן שאחד מהם גרם לעצירה, וייתכן שאף אחד מהם.
+@msg	The last session of StibniteVector stopped responding before it closed. Help › Copy Troubleshooting Info copies the details for a bug report	ההפעלה האחרונה של StibniteVector הפסיקה להגיב לפני שנסגרה. עזרה › העתק פרטי פתרון בעיות מעתיק את הפרטים לצורך דיווח באג
+@msg	The last start of StibniteVector ended on {name} before its window appeared, so it started on {summary}. To try that graphics processor again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	ההפעלה האחרונה של StibniteVector הסתיימה ב-{name} לפני שהחלון שלה הופיע, ולכן היא הופעלה על {summary}. כדי לנסות שוב את המעבד הגרפי ההוא, יש לשנות את העדפות › ביצועים › מעבד גרפי או להפעיל עם WGPU_BACKEND מוגדר
+@msg	The last start of StibniteVector ended while it listed the graphics processors, so it started on {summary} with OpenGL alone. To try the other graphics backends again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	ההפעלה האחרונה של StibniteVector הסתיימה בזמן שהיא הציגה את רשימת המעבדים הגרפיים, ולכן היא הופעלה על {summary} עם OpenGL בלבד. כדי לנסות שוב את מנועי הגרפיקה האחרים, יש לשנות את העדפות › ביצועים › מעבד גרפי או להפעיל עם WGPU_BACKEND מוגדר
 @msg	the layer effects of 1 layer weren't drawn	אפקטי השכבה של שכבה 1 לא צוירו
 @msg	the layer effects of {n} layers weren't drawn	אפקטי השכבה של {n} שכבות לא צוירו
 @msg	the layer has no objects to clip by	לשכבה אין אובייקטים לחתוך לפיהם
@@ -11363,7 +11363,7 @@ file-filter	Templates	תבניות
 	The mouse wheel zooms the canvas instead of scrolling it.	גלגלת העכבר משנה את מרחק התצוגה של משטח העבודה במקום לגלול אותו.
 @msg	the name `{name}` isn't UTF-8 and was read as {label}: if it looks wrong, open the file with another legacyNameEncoding	השם `{name}` אינו UTF-8 ונקרא כ-{label}: אם הוא נראה שגוי, יש לפתוח את הקובץ עם legacyNameEncoding אחר
 @msg	the name `{name}` isn't UTF-8, and parts of it aren't valid {label} either: open the file with another legacyNameEncoding	השם `{name}` אינו UTF-8, וחלקים ממנו גם אינם {label} תקין: יש לפתוח את הקובץ עם legacyNameEncoding אחר
-	The name in the save panel was “{typed}”; VectorCraft added the file type's extension. Replacing the file overwrites its contents.	השם בחלונית השמירה היה “{typed}”; VectorCraft הוסיפה את סיומת סוג הקובץ. החלפת הקובץ דורסת את תוכנו.
+	The name in the save panel was “{typed}”; StibniteVector added the file type's extension. Replacing the file overwrites its contents.	השם בחלונית השמירה היה “{typed}”; StibniteVector הוסיפה את סיומת סוג הקובץ. החלפת הקובץ דורסת את תוכנו.
 @msg	the name is empty	השם ריק
 @msg	the name is too long	השם ארוך מדי
 @msg	the New Document profile {profile} could not be read: {reason}	לא ניתן היה לקרוא את פרופיל המסמך החדש {profile}: {reason}
@@ -11590,7 +11590,7 @@ file-filter	Templates	תבניות
 @msg	The scripts waiting to run were not run	הסקריפטים שהמתינו להרצה לא הורצו
 @msg	the search couldn't start: try again in a moment	לא ניתן היה להתחיל בחיפוש: יש לנסות שוב בעוד רגע
 	The search stopped at its limit: search a smaller folder.	החיפוש נעצר במגבלה שלו: יש לחפש בתיקייה קטנה יותר.
-	The second scratch disk choice: Startup, None or a folder path; VectorCraft stores it but does not use scratch disks yet.	הבחירה השנייה לדיסק עבודה: Startup, None או נתיב תיקייה; VectorCraft שומר אותה אך אינו משתמש עדיין בדיסקי עבודה.
+	The second scratch disk choice: Startup, None or a folder path; StibniteVector stores it but does not use scratch disks yet.	הבחירה השנייה לדיסק עבודה: Startup, None או נתיב תיקייה; StibniteVector שומר אותה אך אינו משתמש עדיין בדיסקי עבודה.
 @msg	the segment can't be bent that far	לא ניתן לכופף את המקטע עד כדי כך
 @msg	The selected art has no islands to bridge	בגרפיקה שנבחרה אין איים לגישור
 @msg	the selected art has no width	לגרפיקה שנבחרה אין רוחב
@@ -11720,7 +11720,7 @@ file-filter	Templates	תבניות
 @msg	the thumbnail image is malformed	תמונת התצוגה הממוזערת פגומה
 @msg	the title is too long	הכותרת ארוכה מדי
 @msg	the tool name is too long	שם הכלי ארוך מדי
-	The tool pointers VectorCraft draws grow and shrink with UI Scaling; off, they keep their size.	מצביעי הכלים ש-VectorCraft מצייר גדלים וקטנים עם קנה המידה של הממשק; כשכבוי, הם שומרים על גודלם.
+	The tool pointers StibniteVector draws grow and shrink with UI Scaling; off, they keep their size.	מצביעי הכלים ש-StibniteVector מצייר גדלים וקטנים עם קנה המידה של הממשק; כשכבוי, הם שומרים על גודלם.
 @msg	the toolbar `{_1}` has no button for `{id}`	בסרגל הכלים `{_1}` אין לחצן עבור `{id}`
 @msg	the toolbar `{toolbar}` is in another workspace	סרגל הכלים `{toolbar}` נמצא בסביבת עבודה אחרת
 @msg	the top object must be a path	האובייקט העליון חייב להיות נתיב
@@ -11766,7 +11766,7 @@ file-filter	Templates	תבניות
 @msg	the variable library's entities expand to more than {MAX_LIBRARY_BYTES} bytes	הישויות של ספריית המשתנים מתרחבות ליותר מ-{MAX_LIBRARY_BYTES} בתים
 @msg	the vector masks of 1 layer weren't applied	המסכות הווקטוריות של שכבה 1 לא הוחלו
 @msg	the vector masks of {n} layers weren't applied	המסכות הווקטוריות של {n} שכבות לא הוחלו
-	The VECTORCRAFT_TITLEBAR environment variable chooses the title bar while it is set.	משתנה הסביבה VECTORCRAFT_TITLEBAR קובע את שורת הכותרת כל עוד הוא מוגדר.
+	The STIBNITEVECTOR_TITLEBAR environment variable chooses the title bar while it is set.	משתנה הסביבה STIBNITEVECTOR_TITLEBAR קובע את שורת הכותרת כל עוד הוא מוגדר.
 @msg	the view does not fit in the buffer	ה-view אינו נכנס במאגר
 @msg	the weeding lines cross the art's outlines too many times to measure; use fewer lines	קווי קילוף העודפים חוצים את קווי המתאר של הגרפיקה פעמים רבות מדי למדידה; השתמש בפחות קווים
 @msg	the weeding lines pass too close to too many outline segments to measure; use fewer lines or a smaller gap	קווי קילוף העודפים עוברים קרוב מדי ליותר מדי מקטעי קו מתאר למדידה; השתמש בפחות קווים או במרווח קטן יותר
@@ -11785,8 +11785,8 @@ file-filter	Templates	תבניות
 @msg	the Word document has too much text to place as type (at most {_1} MB)	למסמך ה-Word יש יותר מדי טקסט מכדי למקם כטקסט (לכל היותר {_1} MB)
 @msg	the Word document is encrypted or protected with a password; save it without one to place it	מסמך ה-Word מוצפן או מוגן בסיסמה; יש לשמור אותו ללא סיסמה כדי למקם אותו
 @msg	the Word document is too large to place (its {name} stream holds more than {_1} MB)	מסמך ה-Word גדול מדי למיקום (הזרם {name} שלו מכיל יותר מ-{_1} MB)
-@msg	the Word document was last saved with fast save, which VectorCraft doesn't read; save it again with fast save turned off	מסמך ה-Word נשמר לאחרונה בשמירה מהירה, ש-VectorCraft אינה קוראת; יש לשמור אותו שוב כשהשמירה המהירה כבויה
-@msg	the Word document was saved by Word 6.0 or Word 95, which VectorCraft doesn't read; save it as a Word 97-2003 document	מסמך ה-Word נשמר על ידי Word 6.0 או Word 95, ש-VectorCraft אינה קוראת; יש לשמור אותו כמסמך Word 97-2003
+@msg	the Word document was last saved with fast save, which StibniteVector doesn't read; save it again with fast save turned off	מסמך ה-Word נשמר לאחרונה בשמירה מהירה, ש-StibniteVector אינה קוראת; יש לשמור אותו שוב כשהשמירה המהירה כבויה
+@msg	the Word document was saved by Word 6.0 or Word 95, which StibniteVector doesn't read; save it as a Word 97-2003 document	מסמך ה-Word נשמר על ידי Word 6.0 או Word 95, ש-StibniteVector אינה קוראת; יש לשמור אותו כמסמך Word 97-2003
 @msg	the Word document's text is made of more than {MAX_PIECES} pieces, too many to place	הטקסט של מסמך ה-Word מורכב מיותר מ-{MAX_PIECES} חלקים, יותר מדי מכדי למקם
 @msg	the written PDF has no catalog	ל-PDF שנכתב אין קטלוג
 @msg	the written PDF has no cross-reference table	ל-PDF שנכתב אין טבלת הפניות צולבות
@@ -11873,7 +11873,7 @@ file-filter	Templates	תבניות
 @msg	this built-in cannot be subclassed	לא ניתן ליצור תת-מחלקה של רכיב מובנה זה
 @msg	this CDR drawing can't be read ({why})	לא ניתן לקרוא ציור CDR זה ({why})
 @msg	this CMX file can't be read ({why})	לא ניתן לקרוא קובץ CMX זה ({why})
-	This desktop draws the window's title bar with this option on or off while VectorCraft Title Bar on Every Desktop is off.	שולחן עבודה זה מצייר את שורת הכותרת של החלון כשהאפשרות מופעלת או כבויה, כל עוד 'שורת כותרת של VectorCraft בכל שולחן עבודה' כבויה.
+	This desktop draws the window's title bar with this option on or off while StibniteVector Title Bar on Every Desktop is off.	שולחן עבודה זה מצייר את שורת הכותרת של החלון כשהאפשרות מופעלת או כבויה, כל עוד 'שורת כותרת של StibniteVector בכל שולחן עבודה' כבויה.
 	This dialog was opened in a different document.	תיבת דו-שיח זו נפתחה במסמך אחר.
 	This document already has a swatch named “{name}” with another color.	למסמך זה כבר יש דוגמית צבע בשם “{name}” עם צבע אחר.
 	This document has no bookmarks.	אין סימניות במסמך זה.
@@ -11932,7 +11932,7 @@ file-filter	Templates	תבניות
 @msg	this question has no such choice	אין לשאלה זו אפשרות כזו
 	This script has added a great many objects. Continue, or stop it and undo what it did?	סקריפט זה הוסיף אובייקטים רבים מאוד. להמשיך, או לעצור אותו ולבטל את מה שעשה?
 @msg	this script's file access can be allowed only once	ניתן להתיר את הגישה לקבצים של סקריפט זה פעם אחת בלבד
-@msg	This shortcut file is in a form VectorCraft can't read.	קובץ קיצורי דרך זה נמצא במבנה ש-VectorCraft אינה יכולה לקרוא.
+@msg	This shortcut file is in a form StibniteVector can't read.	קובץ קיצורי דרך זה נמצא במבנה ש-StibniteVector אינה יכולה לקרוא.
 	This symbol belongs to the document that opened the dialog.	סמל זה שייך למסמך שפתח את תיבת הדו-שיח.
 	This system has no screen color sampler	למערכת זו אין דוגם צבעי מסך
 @msg	this system has no screen color sampler	למערכת זו אין דוגם צבעי מסך
@@ -12313,7 +12313,7 @@ diagnostics	ui	ממשק משתמש
 	UI Scaling	קנה מידה של ממשק משתמש
 @msg	ui.character.set needs value	ui.character.set דורש value
 @msg	ui.character.{action} needs {name}	ui.character.{action} דורש {name}
-@msg	ui.dock `{operation}` is not available in VectorCraft	ui.dock `{operation}` אינו זמין ב-VectorCraft
+@msg	ui.dock `{operation}` is not available in StibniteVector	ui.dock `{operation}` אינו זמין ב-StibniteVector
 @msg	ui.glyphs.glyphForm needs a form	ui.glyphs.glyphForm דורש צורה
 @msg	ui.glyphs.show needs a category	ui.glyphs.show דורש קטגוריה
 	Ult	אולט (Ult)
@@ -12700,33 +12700,33 @@ font-technology	Variable	משתנה
 	Vector Halftone…	רשת חצי-טון וקטורית…
 	Vector illustration — fast, open, scriptable.	איור וקטורי — מהיר, פתוח, ניתן לכתיבת סקריפטים.
 	Vector Packs	חבילות וקטור
-	VectorCraft	VectorCraft
-	VectorCraft Coated CMYK (FOGRA51)	VectorCraft CMYK מצופה (FOGRA51)
-	VectorCraft copies the fonts to {folder}.	VectorCraft מעתיקה את הגופנים אל {folder}.
-	VectorCraft Default	ברירת מחדל של VectorCraft
-	VectorCraft Defaults	ברירות מחדל של VectorCraft
-	VectorCraft didn't quit normally last time. These documents had unsaved changes:	VectorCraft לא נסגרה כראוי בפעם האחרונה. במסמכים אלה היו שינויים שלא נשמרו:
-	VectorCraft documents: one locked object, updated when the file changes.	מסמכי VectorCraft: אובייקט נעול אחד, מתעדכן כאשר הקובץ משתנה.
-@msg	VectorCraft doesn't search other apps' or the system's folders: {path}	VectorCraft אינה מחפשת בתיקיות של יישומים אחרים או של המערכת: {path}
-@msg	VectorCraft doesn't search the Shared or Public folder in Users: {path}	VectorCraft אינה מחפשת בתיקייה Shared או Public בתוך Users: {path}
-@msg	VectorCraft failed to start: {e}	הפעלת VectorCraft נכשלה: {e}
-	VectorCraft files and templates are saved compressed, so they are smaller, unless a save says otherwise; saves for versions that cannot open compressed files stay uncompressed.	קובצי VectorCraft ותבניות נשמרים דחוסים כדי שיהיו קטנים יותר, אלא אם שמירה מציינת אחרת; שמירות לגרסאות שאינן פותחות קבצים דחוסים נשארות לא דחוסות.
-	VectorCraft Generic CMYK (SWOP-like)	CMYK גנרי של VectorCraft (דמוי SWOP)
-	VectorCraft Help…	עזרה של VectorCraft…
-	VectorCraft is in Safe Mode: no plug-ins load or run until it starts normally.	VectorCraft פועלת במצב בטוח: תוספים אינם נטענים או רצים עד להפעלה רגילה.
-	VectorCraft Nightly's updates come from ArtCraft Launcher.	עדכוני הגרסה הלילית של VectorCraft מתקבלים דרך ArtCraft Launcher.
-	VectorCraft on getartcraft.com	VectorCraft באתר getartcraft.com
-	VectorCraft on GitHub	VectorCraft ב-GitHub
-	VectorCraft read this script without running it.	VectorCraft קראה סקריפט זה מבלי להריץ אותו.
-@msg	VectorCraft reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}	VectorCraft קוראת לכל היותר {ASE_MAX_ENTRIES} צבעים וקבוצות מקובץ חילופי דוגמיות, ובספרייה זו יש {entries}
-	VectorCraft stores this choice, but Copy and Cut do not use a legacy vector clipboard format yet.	VectorCraft שומר בחירה זו, אך העתקה וגזירה אינן משתמשות עדיין בתסדיר לוח וקטורי מדור קודם.
-	VectorCraft Swatches (.vcswatches)	דוגמיות צבע של VectorCraft (.vcswatches)
-file-filter	VectorCraft Template	תבנית VectorCraft
-	VectorCraft Title Bar on Every Desktop	שורת כותרת של VectorCraft בכל שולחן עבודה
-	VectorCraft Uncoated CMYK (FOGRA52)	VectorCraft CMYK לא מצופה (FOGRA52)
-	VectorCraft Updates	עדכוני VectorCraft
-	VectorCraft {release} and later (version {n})	VectorCraft {release} ומעלה (גרסה {n})
-@msg	VectorCraft's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	תיקיית הגופנים של VectorCraft אינה מוגדרת כאן: יישום שולחן העבודה ו-vectorcraft-cli מגדירים אותה
+	StibniteVector	StibniteVector
+	StibniteVector Coated CMYK (FOGRA51)	StibniteVector CMYK מצופה (FOGRA51)
+	StibniteVector copies the fonts to {folder}.	StibniteVector מעתיקה את הגופנים אל {folder}.
+	StibniteVector Default	ברירת מחדל של StibniteVector
+	StibniteVector Defaults	ברירות מחדל של StibniteVector
+	StibniteVector didn't quit normally last time. These documents had unsaved changes:	StibniteVector לא נסגרה כראוי בפעם האחרונה. במסמכים אלה היו שינויים שלא נשמרו:
+	StibniteVector documents: one locked object, updated when the file changes.	מסמכי StibniteVector: אובייקט נעול אחד, מתעדכן כאשר הקובץ משתנה.
+@msg	StibniteVector doesn't search other apps' or the system's folders: {path}	StibniteVector אינה מחפשת בתיקיות של יישומים אחרים או של המערכת: {path}
+@msg	StibniteVector doesn't search the Shared or Public folder in Users: {path}	StibniteVector אינה מחפשת בתיקייה Shared או Public בתוך Users: {path}
+@msg	StibniteVector failed to start: {e}	הפעלת StibniteVector נכשלה: {e}
+	StibniteVector files and templates are saved compressed, so they are smaller, unless a save says otherwise; saves for versions that cannot open compressed files stay uncompressed.	קובצי StibniteVector ותבניות נשמרים דחוסים כדי שיהיו קטנים יותר, אלא אם שמירה מציינת אחרת; שמירות לגרסאות שאינן פותחות קבצים דחוסים נשארות לא דחוסות.
+	StibniteVector Generic CMYK (SWOP-like)	CMYK גנרי של StibniteVector (דמוי SWOP)
+	StibniteVector Help…	עזרה של StibniteVector…
+	StibniteVector is in Safe Mode: no plug-ins load or run until it starts normally.	StibniteVector פועלת במצב בטוח: תוספים אינם נטענים או רצים עד להפעלה רגילה.
+	StibniteVector Nightly's updates come from Norite Launcher.	עדכוני הגרסה הלילית של StibniteVector מתקבלים דרך Norite Launcher.
+	StibniteVector on norite.studio	StibniteVector באתר norite.studio
+	StibniteVector on GitHub	StibniteVector ב-GitHub
+	StibniteVector read this script without running it.	StibniteVector קראה סקריפט זה מבלי להריץ אותו.
+@msg	StibniteVector reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}	StibniteVector קוראת לכל היותר {ASE_MAX_ENTRIES} צבעים וקבוצות מקובץ חילופי דוגמיות, ובספרייה זו יש {entries}
+	StibniteVector stores this choice, but Copy and Cut do not use a legacy vector clipboard format yet.	StibniteVector שומר בחירה זו, אך העתקה וגזירה אינן משתמשות עדיין בתסדיר לוח וקטורי מדור קודם.
+	StibniteVector Swatches (.vcswatches)	דוגמיות צבע של StibniteVector (.vcswatches)
+file-filter	StibniteVector Template	תבנית StibniteVector
+	StibniteVector Title Bar on Every Desktop	שורת כותרת של StibniteVector בכל שולחן עבודה
+	StibniteVector Uncoated CMYK (FOGRA52)	StibniteVector CMYK לא מצופה (FOGRA52)
+	StibniteVector Updates	עדכוני StibniteVector
+	StibniteVector {release} and later (version {n})	StibniteVector {release} ומעלה (גרסה {n})
+@msg	StibniteVector's Fonts folder isn't set here: the desktop app and stibnitevector-cli set it	תיקיית הגופנים של StibniteVector אינה מוגדרת כאן: יישום שולחן העבודה ו-stibnitevector-cli מגדירים אותה
 	Vectors	וקטורים
 	Version	גרסה
 @msg	version {0} files can't be compressed: only version {COMPRESSED_SINCE} and later open compressed files	לא ניתן לדחוס קבצים מגרסה {0}: רק גרסה {COMPRESSED_SINCE} וחדשות יותר פותחות קבצים דחוסים
@@ -12862,7 +12862,7 @@ liquify-tool	Warp	עיוות
 	Weed Box and Lines…	מסגרת וקווי קילוף (Weed)…
 	Weight	משקל
 	Weight:	משקל:
-	Welcome to VectorCraft	ברוכים הבאים אל VectorCraft
+	Welcome to StibniteVector	ברוכים הבאים אל StibniteVector
 	Wet Ink	דיו רטובה
 	What edits in the Transform panel transform: the object, its pattern tiles or both; Default follows Transform Pattern Tiles.	מה משנה צורה בעת עריכה בחלונית שינוי הצורה: האובייקט, אריחי דוגמת המילוי שלו או שניהם; ברירת מחדל פועלת לפי 'שנה צורת אריחי דוגמת מילוי'.
 	Wheel View	תצוגת גלגל
@@ -12917,7 +12917,7 @@ swatch	White, Black	לבן, שחור
 	With the Direct Selection tool, the anchor under the pointer is highlighted.	עם כלי הבחירה הישירה, נקודת העוגן שתחת הסמן מודגשת.
 	With the Selection tool, Cmd/Ctrl-click selects the object under the selected one at the pointer; each further click goes one object deeper.	עם כלי הבחירה, לחיצה עם Cmd/Ctrl בוחרת את האובייקט שמתחת לאובייקט הנבחר במיקום הסמן; כל לחיצה נוספת יורדת אובייקט אחד עמוק יותר.
 	With the Type tool, selecting one character shows a row of its alternate glyphs beside it on the canvas to choose from.	עם כלי הטקסט, בחירת תו אחד מציגה שורה של הגליפים החלופיים שלו לצדו על משטח העבודה לבחירה.
-	With this on, guides are locked when VectorCraft starts; changing this option locks or unlocks them at once, and View › Guides › Lock Guides still changes the lock.	כשהאפשרות מופעלת, קווי העזר נעולים בעת הפעלת VectorCraft; שינוי אפשרות זו נועל או משחרר אותם מיד, ותצוגה › קווי עזר › נעל קווי עזר ממשיך לשנות את הנעילה.
+	With this on, guides are locked when StibniteVector starts; changing this option locks or unlocks them at once, and View › Guides › Lock Guides still changes the lock.	כשהאפשרות מופעלת, קווי העזר נעולים בעת הפעלת StibniteVector; שינוי אפשרות זו נועל או משחרר אותם מיד, ותצוגה › קווי עזר › נעל קווי עזר ממשיך לשנות את הנעילה.
 	With this on, holding Cmd/Ctrl as you start dragging from a ruler makes a guide on the active artboard only, or a canvas guide with the Artboard tool.	כשהאפשרות מופעלת, החזקת Cmd/Ctrl בתחילת גרירה מסרגל יוצרת קו עזר במשטח היצירה הפעיל בלבד, או קו עזר של משטח העבודה עם כלי משטח היצירה.
 	With XML ID, object names show as XML IDs in the Layers panel, the Variables panel and Layer Options.	עם מזהה XML, שמות אובייקטים מוצגים כמזהי XML בחלונית השכבות, בחלונית המשתנים ובאפשרויות שכבה.
 	Wobble	נדנוד
@@ -13387,7 +13387,7 @@ variable-list-two	{0}, {1}	{0} ו{1}
 @plural	{n} item|{n} items	{n} פריט|{n} פריטים|{n} פריטים
 @msg	{n} layers clipped to fill layers that weren't drawn were left out	{n} שכבות החתוכות לשכבות מילוי שלא צוירו הושמטו
 @msg	{n} layers clipped to the layer below came in unclipped: the merge needs more memory than allowed	{n} שכבות החתוכות לשכבה שמתחתיהן נטענו ללא חיתוך: המיזוג דורש יותר זיכרון מהמותר
-@msg	{n} layers in blend modes VectorCraft doesn't have came in as Normal: the merge needs more memory than allowed	{n} שכבות במצבי מיזוג שאינם קיימים ב-VectorCraft נטענו כ-Normal: המיזוג דורש יותר זיכרון מהמותר
+@msg	{n} layers in blend modes StibniteVector doesn't have came in as Normal: the merge needs more memory than allowed	{n} שכבות במצבי מיזוג שאינם קיימים ב-StibniteVector נטענו כ-Normal: המיזוג דורש יותר זיכרון מהמותר
 @msg	{n} layers were left out (hidden layers and the layers clipped to them)	{n} שכבות הושמטו (שכבות מוסתרות והשכבות החתוכות אליהן)
 @plural	{n} Layer|{n} Layers	{n} שכבה|{n} שכבות|{n} שכבות
 @plural	{n} line cut|{n} lines cut	קוצרה {n} שורה|קוצרו {n} שורות|קוצרו {n} שורות

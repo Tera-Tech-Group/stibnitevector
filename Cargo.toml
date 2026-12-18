@@ -8,6 +8,7 @@ version = "0.25.3"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 rust-version = "1.100"
+repository = "https://github.com/Tera-Tech-Group/stibnitevector"
 
 [workspace.dependencies]
 craft-cms = { git = "https://github.com/storytold/craft-libs", rev = "f99d3a761343cbd1d137d3d175d352b1fa28c1c8" }

@@ -1,29 +1,29 @@
-//! VectorCraft desktop app.
+//! StibniteVector desktop app.
 //!
-//! Usage: `vectorcraft [--control <port> [--automation-read-root <dir>]... [--automation-write-root <dir>]...]
+//! Usage: `stibnitevector [--control <port> [--automation-read-root <dir>]... [--automation-write-root <dir>]...]
 //! [--in-window-menus] [--new-instance] [--safe-mode] [--present-mode <mode>] [--frame-latency <frames>] [--] [files…]`,
-//! `vectorcraft --version`, `vectorcraft --help` (or `-h`)
+//! `stibnitevector --version`, `stibnitevector --help` (or `-h`)
 //!
 //! Any other argument starting with '-' (not `-` alone) is an error; after `--`, every argument is
 //! a file.
 //!
-//! Files given while VectorCraft already runs open in that window, unless `--new-instance` is given
+//! Files given while StibniteVector already runs open in that window, unless `--new-instance` is given
 //! (Windows and Linux; `single_instance`).
 //!
-//! `--in-window-menus` (or `VECTORCRAFT_IN_WINDOW_MENUS=1`) keeps the menus inside the window on
+//! `--in-window-menus` (or `STIBNITEVECTOR_IN_WINDOW_MENUS=1`) keeps the menus inside the window on
 //! macOS instead of the macOS menu bar.
 //!
-//! `--control <port>` (or `VECTORCRAFT_CONTROL_PORT`; a port from 0 to 65535, 0 picking a free
+//! `--control <port>` (or `STIBNITEVECTOR_CONTROL_PORT`; a port from 0 to 65535, 0 picking a free
 //! one, or the app doesn't start) starts a localhost JSON-lines control server:
 //! `{"id":1,"method":"ui.inspect","params":{}}` → `{"id":1,"ok":true,"result":…}`.
-//! `--control-token <token>` (or `VECTORCRAFT_CONTROL_TOKEN`) or `--control-token-file <file>`
-//! (or `VECTORCRAFT_CONTROL_TOKEN_FILE`) sets the token each connection sends first.
+//! `--control-token <token>` (or `STIBNITEVECTOR_CONTROL_TOKEN`) or `--control-token-file <file>`
+//! (or `STIBNITEVECTOR_CONTROL_TOKEN_FILE`) sets the token each connection sends first.
 //! See `vectorcraft_ui_egui::control` for the methods. `--automation-read-root` and
-//! `--automation-write-root` (or `VECTORCRAFT_AUTOMATION_READ_ROOT` / `_WRITE_ROOT`) confine the
+//! `--automation-write-root` (or `STIBNITEVECTOR_AUTOMATION_READ_ROOT` / `_WRITE_ROOT`) confine the
 //! files its requests read and write (`vectorcraft_engine::file_access`); the person at the
 //! keyboard isn't confined.
 //!
-//! `--present-mode` and `--frame-latency` (or `VECTORCRAFT_PRESENT_MODE` / `_FRAME_LATENCY`) change
+//! `--present-mode` and `--frame-latency` (or `STIBNITEVECTOR_PRESENT_MODE` / `_FRAME_LATENCY`) change
 //! how the window's frames reach the display (`presentation`).
 #![cfg_attr(all(target_os = "windows", not(debug_assertions)), windows_subsystem = "windows")]
 
@@ -204,12 +204,12 @@ fn home_monitor(window: &winit::window::Window, monitors: &[craft::behavior::Mon
 
 /// The window, Dock, taskbar and app-switcher icon (`assets/app-icon/`, see its README). macOS gets
 /// the version with Apple's transparent margin; elsewhere the full-bleed tile. The app ID matches
-/// `packaging/linux/ai.storyteller.vectorcraft.desktop` so Wayland docks find the launcher icon.
+/// `packaging/linux/studio.norite.stibnitevector.desktop` so Wayland docks find the launcher icon.
 fn app_icon() -> egui::IconData {
     #[cfg(target_os = "macos")]
-    let png: &[u8] = include_bytes!("../../../assets/app-icon/vectorcraft-macos-512.png");
+    let png: &[u8] = include_bytes!("../../../assets/app-icon/stibnitevector-macos-512.png");
     #[cfg(not(target_os = "macos"))]
-    let png: &[u8] = include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/ai.storyteller.vectorcraft.png");
+    let png: &[u8] = include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/studio.norite.stibnitevector.png");
     eframe::icon_data::from_png_bytes(png).unwrap_or_default()
 }
 
@@ -328,34 +328,34 @@ struct App {
 
 /// `vectorcraft --help`. Headless work (convert, run, MCP) is `vectorcraft-cli`'s.
 const USAGE: &str = "\
-Usage: vectorcraft [options] [files…]
+Usage: stibnitevector [options] [files…]
 
-Opens the VectorCraft desktop app with the given files.
+Opens the StibniteVector desktop app with the given files.
 
 Options:
   --control <port>               Start the localhost JSON-lines control server on <port>
-                                 (or VECTORCRAFT_CONTROL_PORT)
+                                 (or STIBNITEVECTOR_CONTROL_PORT)
   --control-token <token>        The token control connections send first
-                                 (or VECTORCRAFT_CONTROL_TOKEN)
+                                 (or STIBNITEVECTOR_CONTROL_TOKEN)
   --control-token-file <file>    Read that token from <file>
-                                 (or VECTORCRAFT_CONTROL_TOKEN_FILE)
+                                 (or STIBNITEVECTOR_CONTROL_TOKEN_FILE)
   --automation-read-root <dir>   Confine the files control requests read to <dir>
                                  (may be given more than once)
   --automation-write-root <dir>  Confine the files control requests write to <dir>
                                  (may be given more than once)
   --in-window-menus              Keep the menus inside the window on macOS
-                                 (or VECTORCRAFT_IN_WINDOW_MENUS=1)
-  --new-instance                 Open the files in a new window even when VectorCraft
+                                 (or STIBNITEVECTOR_IN_WINDOW_MENUS=1)
+  --new-instance                 Open the files in a new window even when StibniteVector
                                  already runs (Windows and Linux)
   --safe-mode                    Start without plug-ins: none loads or runs until
-                                 VectorCraft starts normally (Help › Safe Mode); the
+                                 StibniteVector starts normally (Help › Safe Mode); the
                                  files open in a new window, as with --new-instance
   --present-mode <mode>          How frames reach the display: fifo (vsync),
                                  autovsync (the default; relaxed vsync where the
                                  driver offers it) or novsync
-                                 (or VECTORCRAFT_PRESENT_MODE)
+                                 (or STIBNITEVECTOR_PRESENT_MODE)
   --frame-latency <frames>       Frames the display may queue, 1 to 3 (the default
-                                 is 1) (or VECTORCRAFT_FRAME_LATENCY); with either
+                                 is 1) (or STIBNITEVECTOR_FRAME_LATENCY); with either
                                  one set, the files open in a new window, as with
                                  --new-instance
   --version                     Print the version and exit
@@ -364,8 +364,8 @@ Options:
 
 Any other argument starting with '-' is an error.
 
-Without a window (converting, scripting, the MCP server), use vectorcraft-cli:
-  vectorcraft-cli --help
+Without a window (converting, scripting, the MCP server), use stibnitevector-cli:
+  stibnitevector-cli --help
 ";
 
 /// The command line's options other than the automation roots and the control port.
@@ -402,7 +402,7 @@ impl<I: Iterator<Item = std::ffi::OsString>> Iterator for TextArgs<I> {
 }
 
 /// Reads the arguments after the program name. The automation roots, the control port and the
-/// presentation overrides (with `VECTORCRAFT_PRESENT_MODE` and `VECTORCRAFT_FRAME_LATENCY` filling
+/// presentation overrides (with `STIBNITEVECTOR_PRESENT_MODE` and `STIBNITEVECTOR_FRAME_LATENCY` filling
 /// what the flags leave unset) go into `roots_args`, `control` and `presentation`. `Err` is the exit code
 /// when the process ends here: `--version` and `--help` print and succeed; a bad automation or
 /// presentation option, an unknown option, or an option or option value that is not valid Unicode
@@ -418,7 +418,7 @@ fn read_command_line(
     let mut args = TextArgs { args, not_unicode: None };
     let mut files = Vec::new();
     let mut not_unicode = Vec::new();
-    let mut in_window_menus = std::env::var_os("VECTORCRAFT_IN_WINDOW_MENUS").is_some_and(|v| !v.is_empty() && v != "0");
+    let mut in_window_menus = std::env::var_os("STIBNITEVECTOR_IN_WINDOW_MENUS").is_some_and(|v| !v.is_empty() && v != "0");
     let mut new_instance = false;
     let mut safe_mode = false;
     let mut unknown = None;
@@ -430,9 +430,9 @@ fn read_command_line(
                 if let Some((option, _)) = a.split_once('=') {
                     // Either part may contain invalid Unicode. Show only the option name because
                     // the value may be a token.
-                    let _ = writeln!(std::io::stderr(), "vectorcraft: {option} or its value is not valid Unicode");
+                    let _ = writeln!(std::io::stderr(), "stibnitevector: {option} or its value is not valid Unicode");
                 } else {
-                    let _ = writeln!(std::io::stderr(), "vectorcraft: {a} is not valid Unicode; put -- before a file whose name starts with '-'");
+                    let _ = writeln!(std::io::stderr(), "stibnitevector: {a} is not valid Unicode; put -- before a file whose name starts with '-'");
                 }
                 return Err(std::process::ExitCode::FAILURE);
             }
@@ -452,14 +452,14 @@ fn read_command_line(
             .and_then(|taken| if taken { Ok(true) } else { presentation.consume(&a, &mut args) });
         if args.not_unicode.take().is_some() {
             // Report only the option name because the value may be a token.
-            let _ = writeln!(std::io::stderr(), "vectorcraft: the value of {a} is not valid Unicode");
+            let _ = writeln!(std::io::stderr(), "stibnitevector: the value of {a} is not valid Unicode");
             return Err(std::process::ExitCode::FAILURE);
         }
         match consumed {
             Ok(true) => continue,
             Ok(false) => {}
             Err(e) => {
-                eprintln!("vectorcraft: {e}");
+                eprintln!("stibnitevector: {e}");
                 return Err(std::process::ExitCode::FAILURE);
             }
         }
@@ -470,9 +470,9 @@ fn read_command_line(
             "--version" => {
                 // A nightly says what it is, like the early answer; a stable build's line is unchanged.
                 let line = match build_flavor::COMPILED {
-                    build_flavor::BuildFlavor::Stable => format!("vectorcraft {}\n", vectorcraft_ui_egui::os_window::version()),
+                    build_flavor::BuildFlavor::Stable => format!("stibnitevector {}\n", vectorcraft_ui_egui::os_window::version()),
                     build_flavor::BuildFlavor::NightlyV1 => {
-                        format!("VectorCraft {}\n", build_flavor::version(build_flavor::COMPILED, vectorcraft_ui_egui::os_window::version()))
+                        format!("StibniteVector {}\n", build_flavor::version(build_flavor::COMPILED, vectorcraft_ui_egui::os_window::version()))
                     }
                 };
                 let _ = std::io::Write::write_all(&mut std::io::stdout(), line.as_bytes());
@@ -498,19 +498,19 @@ fn read_command_line(
         }
     }
     if let Some(a) = unknown {
-        eprintln!("vectorcraft: unknown option {a}; see vectorcraft --help, or put -- before a file whose name starts with '-'");
+        eprintln!("stibnitevector: unknown option {a}; see stibnitevector --help, or put -- before a file whose name starts with '-'");
         return Err(std::process::ExitCode::FAILURE);
     }
     // After the arguments: the flags, `--version` and `--help` win over a bad environment value.
-    match presentation.with_env(std::env::var_os("VECTORCRAFT_PRESENT_MODE"), std::env::var_os("VECTORCRAFT_FRAME_LATENCY")) {
+    match presentation.with_env(std::env::var_os("STIBNITEVECTOR_PRESENT_MODE"), std::env::var_os("STIBNITEVECTOR_FRAME_LATENCY")) {
         Ok(overrides) => *presentation = overrides,
         Err(e) => {
-            eprintln!("vectorcraft: {e}");
+            eprintln!("stibnitevector: {e}");
             return Err(std::process::ExitCode::FAILURE);
         }
     }
     for name in &not_unicode {
-        let _ = writeln!(std::io::stderr(), "vectorcraft: {name}: {NOT_UNICODE}");
+        let _ = writeln!(std::io::stderr(), "stibnitevector: {name}: {NOT_UNICODE}");
     }
     Ok(CommandLine { files, in_window_menus, new_instance, safe_mode, not_unicode })
 }
@@ -532,7 +532,7 @@ fn opens_through_xwayland(pref: Option<&str>) -> bool {
             "opening the window on Wayland, where an attached pen is read through the compositor's tablet protocol if the compositor offers it: there is no X display (DISPLAY is unset) to open it through XWayland"
         ),
         Choice::NativeWayland => log::info!(
-            "VECTORCRAFT_NATIVE_WAYLAND is set: opening the window on Wayland, where an attached pen is read through the compositor's tablet protocol if the compositor offers it"
+            "STIBNITEVECTOR_NATIVE_WAYLAND is set: opening the window on Wayland, where an attached pen is read through the compositor's tablet protocol if the compositor offers it"
         ),
         Choice::NoPen => log::info!("no pen in /proc/bus/input/devices: opening the window on Wayland"),
         Choice::NoDeviceList(e) => log::warn!("can't look for a pen ({e}): opening the window on Wayland, where a pen does not reach it"),
@@ -551,7 +551,7 @@ fn opens_through_xwayland(pref: Option<&str>) -> bool {
         return false;
     }
     if let Choice::Pen(name) = &choice {
-        log::info!("pen found ({name}): opening the window through XWayland, where the pen works (VECTORCRAFT_NATIVE_WAYLAND=1 keeps Wayland)");
+        log::info!("pen found ({name}): opening the window through XWayland, where the pen works (STIBNITEVECTOR_NATIVE_WAYLAND=1 keeps Wayland)");
     } else {
         log::info!("opening the window through XWayland (Preferences › User Interface › Linux Display Server)");
     }
@@ -587,12 +587,12 @@ fn channel_name() -> &'static str {
 /// app has no message box of its own before eframe starts (its dialogs are egui windows), so the
 /// text goes to standard error, which a Launcher launch records.
 fn report_launch_profile_error(error: &str) {
-    eprintln!("VectorCraft launch profile: {error}");
+    eprintln!("StibniteVector launch profile: {error}");
 }
 
 fn write_nightly_version() {
     use std::io::Write as _;
-    let line = format!("VectorCraft {}\n", build_flavor::version(build_flavor::COMPILED, env!("VECTORCRAFT_BUILT_VERSION")));
+    let line = format!("StibniteVector {}\n", build_flavor::version(build_flavor::COMPILED, env!("VECTORCRAFT_BUILT_VERSION")));
     let _ = std::io::stdout().write_all(line.as_bytes());
 }
 
@@ -665,7 +665,7 @@ fn agents_link(ctx: &egui::Context, control_port: Option<u16>, launched: Option<
         agent_settings::write_settings(&save_dir, settings, connect_agents)
             .map_err(|e| format!("couldn't save the agent settings in {}: {e}", save_dir.display()))
     });
-    let version = format!("VectorCraft {}", env!("VECTORCRAFT_BUILT_VERSION"));
+    let version = format!("StibniteVector {}", env!("VECTORCRAFT_BUILT_VERSION"));
     // Settings and consent from one read of the file, read again whenever another window saves, so
     // a revoke there stops this window's link too.
     let ((settings, connect_agents), reload) = agent_settings::read_and_follow(&dir);
@@ -683,8 +683,8 @@ type ControlChannel = (Option<u16>, Option<(String, String)>);
 /// file is read and nothing listens.
 fn control_channel(control: &automation_args::ControlArg, nightly: bool) -> Result<ControlChannel, String> {
     if nightly {
-        if control.options().port.is_some() || std::env::var_os("VECTORCRAFT_CONTROL_PORT").is_some() {
-            eprintln!("vectorcraft: the control channel is off in a nightly build");
+        if control.options().port.is_some() || std::env::var_os("STIBNITEVECTOR_CONTROL_PORT").is_some() {
+            eprintln!("stibnitevector: the control channel is off in a nightly build");
         }
         return Ok((None, None));
     }
@@ -714,7 +714,7 @@ fn previous_nightly_session_was_unclean(nightly: bool) -> bool {
 
 /// The first log lines: the version and channel, then a nightly's profile root.
 fn log_startup(nightly: bool) {
-    log::info!("VectorCraft {} ({})", vectorcraft_ui_egui::os_window::version(), channel_name());
+    log::info!("StibniteVector {} ({})", vectorcraft_ui_egui::os_window::version(), channel_name());
     if nightly {
         log::info!("nightly profile: {}", nightly_root().map(|root| root.display().to_string()).unwrap_or_default());
     }
@@ -770,7 +770,7 @@ fn main() -> std::process::ExitCode {
     let mut control = automation_args::ControlArg::default();
     let root_env = |name: &str| std::env::var_os(name).filter(|v| !v.is_empty()).map(std::path::PathBuf::from);
     let mut roots_args =
-        automation_args::AutomationArgs::new(root_env("VECTORCRAFT_AUTOMATION_READ_ROOT"), root_env("VECTORCRAFT_AUTOMATION_WRITE_ROOT"));
+        automation_args::AutomationArgs::new(root_env("STIBNITEVECTOR_AUTOMATION_READ_ROOT"), root_env("STIBNITEVECTOR_AUTOMATION_WRITE_ROOT"));
     let mut presentation = presentation::Overrides::default();
     // A nightly's profile tokens were consumed by `prepare_launch`; a stable launch's arguments
     // come back unchanged. Read as `OsString`: `std::env::args` panics on a name that is not
@@ -783,7 +783,7 @@ fn main() -> std::process::ExitCode {
     let automation_args::AutomationArgs { read_roots, write_roots, .. } = roots_args;
     // After the arguments: the flags and `--version` win over a bad environment value.
     let (control_port, control_token) = control_channel(&control, nightly).unwrap_or_else(|message| {
-        eprintln!("vectorcraft: {message}");
+        eprintln!("stibnitevector: {message}");
         std::process::exit(1)
     });
     // Before desktop services, so every start-up warning is recorded (`logging`).
@@ -822,7 +822,7 @@ fn main() -> std::process::ExitCode {
     if let Some(logger) = logger {
         match log_dir().filter(|_| prefs_enabled()) {
             Some(dir) => match logging::attach(logger, &dir) {
-                Ok(path) => log::info!("VectorCraft {}, log file {}", vectorcraft_ui_egui::os_window::version(), path.display()),
+                Ok(path) => log::info!("StibniteVector {}, log file {}", vectorcraft_ui_egui::os_window::version(), path.display()),
                 // Standard error only by now (`attach_dir` gave up on the file); unlike `eprintln!`, never panics.
                 Err(e) => log::warn!("no log file: {e}"),
             },
@@ -851,7 +851,7 @@ fn main() -> std::process::ExitCode {
             Ok(roots) => roots,
             Err(e) => {
                 log::error!("{e}");
-                eprintln!("vectorcraft: {e}");
+                eprintln!("stibnitevector: {e}");
                 return std::process::ExitCode::FAILURE;
             }
         }
@@ -911,7 +911,7 @@ fn main() -> std::process::ExitCode {
     #[cfg(not(target_os = "linux"))]
     let forced_to_x11 = false;
     // A window forced onto XWayland runs on X11. Resolve the frame for that backend, the saved
-    // title bar options and `VECTORCRAFT_TITLEBAR` before creating the window.
+    // title bar options and `STIBNITEVECTOR_TITLEBAR` before creating the window.
     let shell_info = desktop_shell_info(Backend::from_env(), forced_to_x11);
     // On Wayland with no cursor theme and no cursor-shape protocol, the system pointer stays and no
     // tool cursor is painted beside it (#2450, #5311, #11557).
@@ -1129,7 +1129,8 @@ fn main() -> std::process::ExitCode {
                 app.adopt_context(&cc.egui_ctx);
                 // A nightly is updated by the Launcher: it never checks for a stable release, which
                 // would install this program's own updater over the nightly build.
-                app.set_startup_update_check(!nightly);
+                // Startup update checks stay off until the user turns them on. Nightly builds have no updater.
+                app.set_startup_update_check(false);
                 safe_mode::after_start(&mut app, stopped);
                 // Loads started later (a preference change, the end of Safe Mode) are waited for,
                 // after the launch's own.
@@ -1162,7 +1163,7 @@ fn main() -> std::process::ExitCode {
                 }
                 // Data Recovery copies live next to the preferences too (none for runs without
                 // preferences, such as agents' test runs, unless the recoveryFolder preference is set).
-                if std::env::var_os("VECTORCRAFT_NO_PREFS").is_none() {
+                if std::env::var_os("STIBNITEVECTOR_NO_PREFS").is_none() {
                     app.session.recovery.set_default_folder(folder("Data Recovery"));
                 }
                 let graphics_loss = GraphicsLoss::default();
@@ -1176,27 +1177,27 @@ fn main() -> std::process::ExitCode {
                     if gpu::software_start() && !cfg!(target_os = "macos") {
                         // No graphics processor could show the window, so Mesa draws it on the CPU (#2654).
                         app.status(format!(
-                            "No graphics processor could show the window, so VectorCraft started again on {summary}, which draws on the CPU and is slower. Showing it on the graphics processor needs a driver with {}",
+                            "No graphics processor could show the window, so StibniteVector started again on {summary}, which draws on the CPU and is slower. Showing it on the graphics processor needs a driver with {}",
                             gpu::NEEDS
                         ));
                     } else if !gpu::skipped().is_empty() {
                         // A processor chosen in Settings can be the one that can't show the window.
                         if chosen_gpu {
                             app.status(format!(
-                                "The graphics processor tried first couldn't show the window, so VectorCraft started again on {summary} (Settings › Performance › Graphics Processor › Automatic uses the one that drives your display)"
+                                "The graphics processor tried first couldn't show the window, so StibniteVector started again on {summary} (Settings › Performance › Graphics Processor › Automatic uses the one that drives your display)"
                             ));
                         } else {
                             app.status(format!(
-                                "The graphics processor tried first couldn't show the window, so VectorCraft started again on {summary}"
+                                "The graphics processor tried first couldn't show the window, so StibniteVector started again on {summary}"
                             ));
                         }
                     } else if let Some(crash) = &crash {
                         app.status(match crash {
                             gpu::Crash::Adapter { name, .. } => format!(
-                                "The last start of VectorCraft ended on {name} before its window appeared, so it started on {summary}. To try that graphics processor again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set"
+                                "The last start of StibniteVector ended on {name} before its window appeared, so it started on {summary}. To try that graphics processor again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set"
                             ),
                             gpu::Crash::Listing => format!(
-                                "The last start of VectorCraft ended while it listed the graphics processors, so it started on {summary} with OpenGL alone. To try the other graphics backends again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set"
+                                "The last start of StibniteVector ended while it listed the graphics processors, so it started on {summary} with OpenGL alone. To try the other graphics backends again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set"
                             ),
                         });
                     }
@@ -1213,7 +1214,7 @@ fn main() -> std::process::ExitCode {
                     log::info!("rendering with {summary}");
                     created.created(&cc.egui_ctx);
                     app.status(format!(
-                        "Metal found no graphics processor that could show the window, so VectorCraft started again with {summary}. Showing it through Metal needs a graphics processor that supports Metal"
+                        "Metal found no graphics processor that could show the window, so StibniteVector started again with {summary}. Showing it through Metal needs a graphics processor that supports Metal"
                     ));
                     app.graphics_adapter = Some(summary);
                 }
@@ -1279,7 +1280,7 @@ fn main() -> std::process::ExitCode {
                     // A graphics, plug-in or hang message may be up already: keep it, as above.
                     if app.ui.status.is_empty() {
                         app.status(
-                            "The previous VectorCraft Nightly session did not finish normally. Nothing has been sent anywhere; Help › About has this build's version for a bug report",
+                            "The previous StibniteVector Nightly session did not finish normally. Nothing has been sent anywhere; Help › About has this build's version for a bug report",
                         );
                     }
                     nightly_session::mark_notice_shown();
@@ -1301,7 +1302,7 @@ fn main() -> std::process::ExitCode {
                         }
                         Err(e) => {
                             log::error!("no control channel on port {port}: {e}");
-                            eprintln!("vectorcraft: can't listen on port {port}: {e}");
+                            eprintln!("stibnitevector: can't listen on port {port}: {e}");
                         }
                     }
                 }
@@ -1331,7 +1332,7 @@ fn main() -> std::process::ExitCode {
                 // status messages do not replace it.
                 #[cfg(all(target_os = "macos", feature = "wgpu"))]
                 if let Some(e) = &handoff_error {
-                    app.status(format!("VectorCraft started again, and the files it was asked to open could not be read ({e}). Open them again"));
+                    app.status(format!("StibniteVector started again, and the files it was asked to open could not be read ({e}). Open them again"));
                 }
                 // With General › Run Startup Scripts on and Safe Mode off, the startup scripts run
                 // now, as the person's own; in Safe Mode they wait for the choice that ends it.
@@ -1387,7 +1388,7 @@ fn main() -> std::process::ExitCode {
     match outcome {
         Ok(()) => std::process::ExitCode::SUCCESS,
         Err(e) => {
-            log::error!("VectorCraft stopped: {e}");
+            log::error!("StibniteVector stopped: {e}");
             std::process::ExitCode::FAILURE
         }
     }

@@ -888,7 +888,7 @@ fn units_without_an_insunits_code_say_so_and_name_the_unit_they_open_in() {
                 unit
             } else {
                 assert_eq!(notes.len(), 1, "{version:?} {unit:?}: {:?}", out.warnings);
-                if notes[0].contains("VectorCraft assumes inches") { Unit::Inches } else { Unit::Millimeters }
+                if notes[0].contains("StibniteVector assumes inches") { Unit::Inches } else { Unit::Millimeters }
             };
             let want = original * opened.points() / unit.points();
             let mut files = vec![("DXF", out.bytes.clone())];

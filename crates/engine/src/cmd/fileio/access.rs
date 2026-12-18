@@ -157,7 +157,7 @@ pub(crate) fn names_linked_scripts(cmd: &str, format: &str, p: &Value, artboards
     };
     let art_page = || super::encode::use_artboards(cmd, p).is_ok_and(|u| u == Some(false));
     match format {
-        "svg" | "svgz" | "vectorcraft" | "template" | "eps" => true,
+        "svg" | "svgz" | "stibnitevector" | "template" | "eps" => true,
         _ if vectorcraft_plugins::export::plugin_id(format).is_some() => true,
         "ai" | "ait" => {
             let legacy = super::format(format).is_some_and(|f| super::legacy_ai::wanted(cmd, f, p).unwrap_or(false));

@@ -5,13 +5,13 @@
 //! <https://learn.microsoft.com/windows/win32/api/thumbcache/nn-thumbcache-ithumbnailprovider>).
 //!
 //! Explorer gives the handler the file's bytes as a stream. The handler writes them to a new file
-//! in `%USERPROFILE%\AppData\LocalLow\VectorCraft\Thumbnails` (falling back to the temp folder),
-//! runs `vectorcraft-cli thumbnail --size N IN OUT` from the DLL's folder on
+//! in `%USERPROFILE%\AppData\LocalLow\StibniteVector\Thumbnails` (falling back to the temp folder),
+//! runs `stibnitevector-cli thumbnail --size N IN OUT` from the DLL's folder on
 //! it, and returns the PNG that command writes (the first artboard, else the art, drawn by
 //! `vectorcraft_render::encode::first_artboard`) as a 32-bit DIB section with alpha. A file larger
-//! than 256 MiB, a document that can't be opened or shows nothing, and a `vectorcraft-cli` run
+//! than 256 MiB, a document that can't be opened or shows nothing, and a `stibnitevector-cli` run
 //! longer than [`DEADLINE`] give Explorer an error, and Explorer shows the file's icon. Rendering
-//! runs in the `vectorcraft-cli` process, so a file that makes it fail or hang ends that process.
+//! runs in the `stibnitevector-cli` process, so a file that makes it fail or hang ends that process.
 //! The handler is not given the file's path (`IInitializeWithStream` is the only initialization
 //! an isolated handler gets), so a linked image found only relative to the document's folder
 //! shows the preview saved with it.
@@ -41,10 +41,10 @@ pub const CLSID_VALUE: u128 = 0x1971_f5da_d761_4655_ab25_6b38_25bd_1748;
 /// `IThumbnailProvider` (<https://learn.microsoft.com/windows/win32/shell/thumbnail-providers>).
 pub const THUMBNAIL_SHELL_EX: &str = "{e357fccd-a995-4576-b01f-234630154e96}";
 /// The extensions the handler is registered for: documents, documents under their former
-/// extension, and templates (the globs of `packaging/linux/ai.storyteller.vectorcraft.mime.xml`).
+/// extension, and templates (the globs of `packaging/linux/studio.norite.stibnitevector.mime.xml`).
 pub const EXTENSIONS: &[&str] = &[".vectorcraft", ".drawcraft", ".vctemplate"];
 /// The description in the class key.
-pub const DESCRIPTION: &str = "VectorCraft document thumbnail handler";
+pub const DESCRIPTION: &str = "StibniteVector document thumbnail handler";
 /// The largest file the handler reads, in bytes, the limit `vectorcraft-cli thumbnail` applies.
 pub const MAX_FILE: u64 = 256 << 20;
 /// The largest `--size` `vectorcraft-cli thumbnail` takes. Explorer asks for sizes up to 1024.
@@ -58,7 +58,7 @@ pub const DEADLINE: Duration = Duration::from_secs(25);
 /// How often the handler checks whether `vectorcraft-cli` has exited.
 const POLL: Duration = Duration::from_millis(10);
 /// The program the handler runs, in the DLL's folder.
-pub const CLI: &str = "vectorcraft-cli.exe";
+pub const CLI: &str = "stibnitevector-cli.exe";
 
 /// A picture in the layout Explorer takes: rows from top to bottom, 4 bytes per pixel in blue,
 /// green, red and alpha order, with the colors premultiplied by alpha.
@@ -171,7 +171,7 @@ fn write_input(dir: &Path, bytes: &[u8]) -> io::Result<TempFile> {
     static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
     loop {
         let n = NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-        let path = dir.join(format!("vectorcraft-thumbnail-{}-{n}.vectorcraft", std::process::id()));
+        let path = dir.join(format!("stibnitevector-thumbnail-{}-{n}.vectorcraft", std::process::id()));
         match File::options().write(true).create_new(true).open(&path) {
             Ok(mut file) => {
                 let temp = TempFile(path);

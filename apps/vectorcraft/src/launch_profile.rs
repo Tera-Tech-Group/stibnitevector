@@ -54,7 +54,7 @@ mod tests {
     }
 
     fn absolute() -> &'static str {
-        if cfg!(windows) { r"C:\NightlyData\profiles\vectorcraft" } else { "/nightly-data/profiles/vectorcraft" }
+        if cfg!(windows) { r"C:\NightlyData\profiles\stibnitevector" } else { "/nightly-data/profiles/stibnitevector" }
     }
 
     #[test]
@@ -74,7 +74,7 @@ mod tests {
     #[test]
     fn nightly_direct_launch_self_isolates_into_canonical_profile_root() {
         let spec = app_profile_spec();
-        let expected_root = canonical_profile_root("vectorcraft").unwrap();
+        let expected_root = canonical_profile_root("stibnitevector").unwrap();
 
         let empty = parse_startup(BuildFlavor::NightlyV1, &spec, Vec::new(), &StartupOptions::default()).unwrap();
         assert_eq!(empty.profile, Profile::NightlyV1(expected_root.clone()));

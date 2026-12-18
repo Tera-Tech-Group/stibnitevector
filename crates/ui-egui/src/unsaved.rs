@@ -828,7 +828,7 @@ mod tests {
         app.run("file.recovery.save", json!({})).unwrap();
         let copies = |store: &MemoryStore| store.list().unwrap().iter().filter(|n| n.ends_with(".vectorcraft")).count();
         assert_eq!(copies(&store), 1);
-        let written = json!({ "path": "/docs/a.vectorcraft", "format": "vectorcraft" });
+        let written = json!({ "path": "/docs/a.vectorcraft", "format": "stibnitevector" });
         let e = close_if_saved(&mut app, 0, None, &written).unwrap_err();
         assert_eq!(e, "Untitled-1: not saved, so not closed");
         assert_eq!((docs(&app), copies(&store)), (1, 1));

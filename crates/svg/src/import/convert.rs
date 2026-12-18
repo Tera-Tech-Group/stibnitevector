@@ -80,7 +80,7 @@ pub(super) fn mask_flags(xml: &roxmltree::Document) -> HashMap<String, (bool, bo
 }
 
 /// Prefix of the ids [`prepass`] gives the elements it has to find again that have none.
-pub(crate) const MADE_UP_ID: &str = "vectorcraft-id-";
+pub(crate) const MADE_UP_ID: &str = "stibnitevector-id-";
 
 /// Is `id` one [`prepass`] made up (not a name)?
 pub(super) fn made_up(id: &str) -> bool {

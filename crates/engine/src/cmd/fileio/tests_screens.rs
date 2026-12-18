@@ -1488,7 +1488,7 @@ fn a_row_option_only_another_format_reads_gets_a_note() {
     let p = json!({"formats": [
         {"format": "png", "scale": "2x", "suffix": "@2x", "folder": "x", "includeArtboardFill": false, "artboard": 0, "useArtboards": true},
         {"format": "pdf", "marks": {"trim": true}, "preset": "High Quality Print"},
-        {"format": "vectorcraft", "compress": true, "range": "1"},
+        {"format": "stibnitevector", "compress": true, "range": "1"},
     ]});
     let r = export(&mut s, p);
     assert!(unused(&r).is_empty(), "{r}");
@@ -1513,8 +1513,8 @@ fn a_row_option_only_another_format_reads_gets_a_note() {
     let r = export(&mut s, json!({"formats": rows, "settings": {"ai": {"editingData": false}}}));
     assert_eq!(unused(&r), ["`settings.ai.editingData` was not used: legacy .ai (version 7) files don't read it"], "{r}");
     // An export writes one file per row and item: a native row doesn't read `separateArtboards`.
-    let r = export(&mut s, json!({"formats": [{"format": "vectorcraft", "separateArtboards": true}]}));
-    assert_eq!(unused(&r), ["`formats[0].separateArtboards` was not used: VectorCraft files don't read it"], "{r}");
+    let r = export(&mut s, json!({"formats": [{"format": "stibnitevector", "separateArtboards": true}]}));
+    assert_eq!(unused(&r), ["`formats[0].separateArtboards` was not used: StibniteVector files don't read it"], "{r}");
 }
 
 /// The Asset Export panel's export notes the options of its request, not those of the settings
@@ -1560,7 +1560,7 @@ fn each_piece_writes_its_own_native_document() {
     for (id, name) in ids.iter().zip(["Square", "Circle"]) {
         assets.push(s.execute("assets.add", &json!({"ids": [id], "name": name})).unwrap()["assets"][0].as_u64().unwrap());
     }
-    let r = export(&mut s, json!({"assets": assets, "formats": [{"format": "vectorcraft"}, {"format": "eps"}]}));
+    let r = export(&mut s, json!({"assets": assets, "formats": [{"format": "stibnitevector"}, {"format": "eps"}]}));
     let written = files(&r);
     assert_eq!(written.len(), 4, "{r}");
     for (name, bytes) in written {
@@ -1591,7 +1591,7 @@ fn include_bleed_native_files_hold_the_bleed_once() {
         let pages = page_sizes(&b64(&r));
         (t, pages)
     };
-    for format in ["vectorcraft", "ai", "eps"] {
+    for format in ["stibnitevector", "ai", "eps"] {
         let r = export(&mut s, json!({"includeBleed": true, "artboard": 0, "formats": [{"format": format}]}));
         let [(name, bytes)] = &files(&r)[..] else { panic!("one {format} file: {r}") };
         let (t, pages) = reopened(name, bytes);
@@ -1601,7 +1601,7 @@ fn include_bleed_native_files_hold_the_bleed_once() {
         assert_eq!(t.doc().unwrap().doc.setup.bleed, [0.0; 4], "{format}: no second bleed");
     }
     // Full Document: the art's bounds, with the document's bleed around them.
-    let r = export(&mut s, json!({"includeBleed": true, "fullDocument": true, "formats": [{"format": "vectorcraft"}]}));
+    let r = export(&mut s, json!({"includeBleed": true, "fullDocument": true, "formats": [{"format": "stibnitevector"}]}));
     let [(name, bytes)] = &files(&r)[..] else { panic!("one file: {r}") };
     let (t, _) = reopened(name, bytes);
     assert_eq!(t.doc().unwrap().doc.setup.bleed, [9.0; 4]);

@@ -1,0 +1,4 @@
+[Thumbnailer Entry]
+TryExec=stibnitevector-cli
+Exec=stibnitevector-cli thumbnail --size %s %i %o
+MimeType=application/x-stibnitevector;application/x-stibnitevector-template;

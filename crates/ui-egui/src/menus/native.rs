@@ -66,7 +66,7 @@ pub(crate) fn sync(app: &mut VectorcraftApp, ctx: &egui::Context) {
         mac_layout(&stated(app), &options)
     };
     for c in menu.sync_with(&state, read) {
-        log::info!("menu: {} is {} on macOS and {} in VectorCraft, which keeps it", c.shortcut.portable(), c.system, c.command.id);
+        log::info!("menu: {} is {} on macOS and {} in StibniteVector, which keeps it", c.shortcut.portable(), c.system, c.command.id);
     }
     app.services.native_menu = Some(menu);
 }

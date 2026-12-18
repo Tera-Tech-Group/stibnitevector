@@ -9,7 +9,7 @@ use serde_json::Value;
 fn tmp(name: &str) -> String {
     static DIR: std::sync::OnceLock<std::path::PathBuf> = std::sync::OnceLock::new();
     let dir = DIR.get_or_init(|| {
-        let dir = std::env::temp_dir().join(format!("vectorcraft-cli-fileio-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("stibnitevector-cli-fileio-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         dir
@@ -54,7 +54,7 @@ fn convert_compresses_native_files_on_request() {
     assert!(!plain_bytes.starts_with(b"\x1f\x8b"));
 
     let expected = info(&plain);
-    for (extension, name) in [("vectorcraft", "compress"), ("drawcraft", "compress-legacy")] {
+    for (extension, name) in [("stibnitevector", "compress"), ("drawcraft", "compress-legacy")] {
         let output = tmp(&format!("{name}.{extension}"));
         ok(&["convert", &svg, &output, "--compress"]);
         let bytes = std::fs::read(&output).unwrap();
@@ -68,7 +68,7 @@ fn convert_compresses_native_files_on_request() {
     let pdf = tmp("compress-invalid.pdf");
     let rejected = Command::new(crate::bin()).args(["convert", &svg, &pdf, "--compress"]).output().unwrap();
     assert!(!rejected.status.success());
-    assert!(String::from_utf8_lossy(&rejected.stderr).contains("--compress requires native VectorCraft output"));
+    assert!(String::from_utf8_lossy(&rejected.stderr).contains("--compress requires native StibniteVector output"));
     assert!(!std::path::Path::new(&pdf).exists());
 }
 
@@ -80,15 +80,15 @@ fn convert_pdf_omits_editing_data_unless_preserve_editing() {
     let plain = tmp("plain.pdf");
     ok(&["convert", &pdf, &plain]);
     let bytes = std::fs::read(&plain).unwrap();
-    assert!(!bytes.windows(b"vectorcraft-editing.vectorcraft".len()).any(|w| w == b"vectorcraft-editing.vectorcraft"));
+    assert!(!bytes.windows(b"stibnitevector-editing.vectorcraft".len()).any(|w| w == b"stibnitevector-editing.vectorcraft"));
     let kept = tmp("kept.pdf");
     let r: Value = serde_json::from_str(&ok(&["convert", &pdf, &kept, "--preserve-editing"])).unwrap();
     let bytes = std::fs::read(&kept).unwrap();
-    assert!(bytes.windows(b"vectorcraft-editing.vectorcraft".len()).any(|w| w == b"vectorcraft-editing.vectorcraft"), "{r}");
+    assert!(bytes.windows(b"stibnitevector-editing.vectorcraft".len()).any(|w| w == b"stibnitevector-editing.vectorcraft"), "{r}");
     assert!(r["warnings"].as_array().is_some_and(|w| w.iter().any(|w| w.as_str().is_some_and(|s| s.contains("preserveEditing")))), "{r}");
     // A --range without every artboard leaves the attachment out: no "embeds" note, even when the
     // output's own name contains the attachment's name.
-    let part = tmp("vectorcraft-editing.vectorcraft.pdf");
+    let part = tmp("stibnitevector-editing.vectorcraft.pdf");
     let r: Value = serde_json::from_str(&ok(&["convert", &pdf, &part, "--preserve-editing", "--range", "2"])).unwrap();
     let warnings = r["warnings"].as_array().cloned().unwrap_or_default();
     assert!(warnings.iter().any(|w| w.as_str().is_some_and(|s| s.contains("every artboard"))), "{r}");
@@ -275,7 +275,7 @@ fn help_lists_readable_formats() {
 fn help_lists_perf_deep() {
     let out = ok(&["--help"]);
     assert!(
-        out.contains("vectorcraft-cli perf [--paths N] [--deep]") && out.contains("--deep also times") && out.contains("with the peak so far on"),
+        out.contains("stibnitevector-cli perf [--paths N] [--deep]") && out.contains("--deep also times") && out.contains("with the peak so far on"),
         "{out}"
     );
 }
@@ -317,7 +317,7 @@ fn convert_warns_about_an_unused_option_only_when_one_was_given() {
         let w = out["warnings"].as_array().unwrap_or_else(|| panic!("{out}"));
         w.iter().filter_map(Value::as_str).filter(|w| w.contains("was not used")).map(str::to_string).collect()
     };
-    for ext in ["png", "jpg", "pdf", "ai", "eps", "psd", "dxf", "svg", "txt", "vectorcraft", "vctemplate"] {
+    for ext in ["png", "jpg", "pdf", "ai", "eps", "psd", "dxf", "svg", "txt", "stibnitevector", "vctemplate"] {
         let path = tmp(&format!("unused-option.{ext}"));
         let out: Value = serde_json::from_str(ok(&["convert", &svg, &path]).trim()).unwrap();
         assert!(unused(&out).is_empty(), "{ext}: {out}");

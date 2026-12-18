@@ -57,7 +57,7 @@ fn text(s: &Session, id: u64) -> vectorcraft_doc::TextObject {
 
 /// A scratch folder of the test's own.
 fn folder(name: &str) -> std::path::PathBuf {
-    let dir = std::env::temp_dir().join(format!("vectorcraft-composite-fonts-{name}-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("stibnitevector-composite-fonts-{name}-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     dir
 }

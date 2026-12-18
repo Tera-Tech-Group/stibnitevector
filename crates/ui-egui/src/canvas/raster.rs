@@ -783,13 +783,13 @@ fn report_deferred(app: &mut VectorcraftApp, effects: &vectorcraft_plugins::defe
 }
 
 /// Start the render worker, and upload the frame it finished. In unit tests no worker thread
-/// starts and every frame renders on this thread, as with `VECTORCRAFT_SYNC_RENDER` set: a test
+/// starts and every frame renders on this thread, as with `STIBNITEVECTOR_SYNC_RENDER` set: a test
 /// that needs a worker gives the canvas one whose frames it finishes itself
 /// ([`crate::render_worker::Worker::test_channel`]).
 pub(super) fn poll_worker(app: &mut VectorcraftApp, ui: &Ui, key_doc: usize) {
     if !app.canvas.worker_started {
         app.canvas.worker_started = true;
-        if !cfg!(test) && std::env::var_os("VECTORCRAFT_SYNC_RENDER").is_none() {
+        if !cfg!(test) && std::env::var_os("STIBNITEVECTOR_SYNC_RENDER").is_none() {
             app.canvas.worker = crate::render_worker::Worker::spawn(ui.ctx().clone());
             app.canvas.fill_worker = crate::render_worker::Worker::spawn(ui.ctx().clone());
         }

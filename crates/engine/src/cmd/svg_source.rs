@@ -40,7 +40,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Edit SVG Source",
             [],
             None,
-            "{uid, revision, identity, source, baseSource?} or {recorded} edits existing objects' SVG IDs, classes and ordinary path data as one undo step. Only drafts require identity. Get the revision, identity and source from document.svgSource. With an older revision, identity must still match and baseSource must exactly match the current unedited SVG. The vectorcraft-id- prefix is reserved. ID edits that would break a link within the drawing are rejected. Layer Names exports preserve explicit IDs that look like Unique export IDs when reopened. A draft can assign up to 128 classes per object, each up to 256 bytes. SVG import keeps up to 128 distinct classes per element. Synthetic text outlines have no editable path marker. A d value that changes only whitespace, separators or number spelling leaves the native path unchanged. Invalid XML or unsupported changes leave the art unchanged. Global Edit refuses changes that would overwrite an explicit path edit at SVG Source's seven-decimal precision. It checks drafts before pixel alignment and checks drafts and Actions after geometry updates, including pixel alignment, Objects on Path placement, and connector routing. Actions record SVG Source edits only when the document changes. Actions reapply submitted path geometry even when pixel alignment restored the edited path but a matching object changed. Replay returns an error and leaves the art unchanged if an edited path or a path changed by Global Edit in the recording differs from the recorded result at SVG Source precision. The recorded form plays the edits kept by Actions on their original open drawing → {changed}",
+            "{uid, revision, identity, source, baseSource?} or {recorded} edits existing objects' SVG IDs, classes and ordinary path data as one undo step. Only drafts require identity. Get the revision, identity and source from document.svgSource. With an older revision, identity must still match and baseSource must exactly match the current unedited SVG. The stibnitevector-id- prefix is reserved. ID edits that would break a link within the drawing are rejected. Layer Names exports preserve explicit IDs that look like Unique export IDs when reopened. A draft can assign up to 128 classes per object, each up to 256 bytes. SVG import keeps up to 128 distinct classes per element. Synthetic text outlines have no editable path marker. A d value that changes only whitespace, separators or number spelling leaves the native path unchanged. Invalid XML or unsupported changes leave the art unchanged. Global Edit refuses changes that would overwrite an explicit path edit at SVG Source's seven-decimal precision. It checks drafts before pixel alignment and checks drafts and Actions after geometry updates, including pixel alignment, Objects on Path placement, and connector routing. Actions record SVG Source edits only when the document changes. Actions reapply submitted path geometry even when pixel alignment restored the edited path but a matching object changed. Replay returns an error and leaves the art unchanged if an edited path or a path changed by Global Edit in the recording differs from the recorded result at SVG Source precision. The recorded form plays the edits kept by Actions on their original open drawing → {changed}",
             has_doc,
             edit
         ),
@@ -1730,7 +1730,7 @@ mod tests {
         let original = session.execute(QUERY, &json!({})).unwrap();
         let draft = original["source"].as_str().unwrap().replacen("id=\"C\"", "id=\"D\"", 1);
         assert_eq!(apply_source(&mut session, &original, draft)["changed"], 1);
-        let saved = session.execute("document.serialize", &json!({"format": "vectorcraft"})).unwrap();
+        let saved = session.execute("document.serialize", &json!({"format": "stibnitevector"})).unwrap();
 
         let mut reopened = Session::new();
         reopened.execute("document.open", &json!({"name": "identity.vectorcraft", "dataBase64": saved["dataBase64"]})).unwrap();
@@ -1755,7 +1755,7 @@ mod tests {
         let new_path = add_named_path(&mut reopened, "C-2", None);
         let projected = reopened.execute(QUERY, &json!({})).unwrap();
         assert!(marked_element(projected["source"].as_str().unwrap(), new_path).contains("id=\"C-2\""));
-        let saved = reopened.execute("document.serialize", &json!({"format": "vectorcraft"})).unwrap();
+        let saved = reopened.execute("document.serialize", &json!({"format": "stibnitevector"})).unwrap();
         reopened.execute("document.open", &json!({"name": "after-delete.vectorcraft", "dataBase64": saved["dataBase64"]})).unwrap();
         assert!(reopened.doc().unwrap().doc.node(retained).is_none());
         assert!(reopened.doc().unwrap().doc.svg_source_id(retained, "C").is_none(), "retained IDs for removed nodes are omitted when saving");

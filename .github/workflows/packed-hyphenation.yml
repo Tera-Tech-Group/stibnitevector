@@ -46,7 +46,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq pkg-config libfontconfig1-dev libfreetype6-dev fonts-dejavu-core
-      # Validation only. This doesn't pin data in VectorCraft's release builds.
+      # Validation only. This doesn't pin data in StibniteVector's release builds.
       - name: Check out immutable Language data
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

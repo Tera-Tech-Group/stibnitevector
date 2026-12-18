@@ -198,7 +198,7 @@ fn bitmap_preflight_matches_print_preview_past_the_vector_placement_limit() {
     let frame = Rect::new(0.0, 0.0, 20.0, 20.0);
     let placement = |key: String| PlacedDocument {
         key,
-        link: LinkInfo::new("/missing/vectorcraft-print-preflight-fixture.vectorcraft"),
+        link: LinkInfo::new("/missing/stibnitevector-print-preflight-fixture.vectorcraft"),
         width: frame.width(),
         height: frame.height(),
         xf: Affine::translate((10.0, 10.0)),

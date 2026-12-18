@@ -1,14 +1,14 @@
-# Releasing VectorCraft
+# Releasing StibniteVector
 
 > **Last updated:** 2026-10-12 · **Change:** minor (RPM runtime capabilities and metadata checks, #1275)
 
 Every push to the `release` branch runs `.github/workflows/release.yml`. The workflow builds
 installers for macOS, Windows, Linux (including Flatpak bundles and a RISC-V tarball) and FreeBSD, plus the web build, and creates or updates a
-**draft** GitHub Release named `VectorCraft v<version>`. Nobody sees a draft until a maintainer
+**draft** GitHub Release named `StibniteVector v<version>`. Nobody sees a draft until a maintainer
 publishes it.
 
-User-facing names say **VectorCraft**. Files, binaries and ids stay lowercase
-(`vectorcraft-<version>-<platform>-<arch>.<ext>`, `ai.storyteller.vectorcraft`).
+User-facing names say **StibniteVector**. Files, binaries and ids stay lowercase
+(`stibnitevector-<version>-<platform>-<arch>.<ext>`, `studio.norite.stibnitevector`).
 
 ## Cutting a release
 
@@ -21,10 +21,10 @@ User-facing names say **VectorCraft**. Files, binaries and ids stay lowercase
    ```
 
    Commit the change (`Cargo.toml` + `Cargo.lock`) through the normal review flow, as a
-   `Release: VectorCraft v0.4.0` commit whose message says what changed for users.
+   `Release: StibniteVector v0.4.0` commit whose message says what changed for users.
 2. **Merge `main` into `release`** (or fast-forward it) and push. The workflow starts by itself.
 3. **Wait for the draft.** When every job is done (macOS notarization is the slow part), the
-   Releases page has a draft `VectorCraft v0.4.0`, targeting the pushed commit, with every
+   Releases page has a draft `StibniteVector v0.4.0`, targeting the pushed commit, with every
    artifact and `SHA256SUMS.txt`. The notes are generated from the merged pull requests.
 4. **Check it.** Download an installer or two and read the job summaries. A `::warning::` there
    means a signing secret was missing and that artifact is unsigned.
@@ -52,19 +52,19 @@ the host Flatpak interface, and read-only access to the shared version choices.
 
 | Platform | Artifacts | Built on |
 |---|---|---|
-| macOS 11+ (universal: Apple silicon and Intel) | `vectorcraft-<v>-macos-universal.dmg`, `vectorcraft-cli-<v>-macos-universal.zip` | `macos-15` |
-| Windows x64 | `vectorcraft-<v>-windows-x64.msi`, `vectorcraft-<v>-windows-x64-portable.zip` | `windows-latest` |
-| Windows x86 (32-bit) | `vectorcraft-<v>-windows-x86.msi`, `vectorcraft-<v>-windows-x86-portable.zip` | `windows-latest` |
-| Windows on ARM64 | `vectorcraft-<v>-windows-arm64.msi`, `vectorcraft-<v>-windows-arm64-portable.zip` | `windows-latest` (cross-compiled) |
-| Linux x86_64 | `vectorcraft-<v>-linux-x86_64.{AppImage,deb,rpm,tar.gz}` | `ubuntu-22.04` |
-| Linux aarch64 | `vectorcraft-<v>-linux-aarch64.{AppImage,deb,rpm,tar.gz}` | `ubuntu-22.04-arm` |
-| Linux riscv64 | `vectorcraft-<v>-linux-riscv64.tar.gz` (cross-compiled, glibc >= 2.39; CLI smoke-tested under QEMU) | `ubuntu-24.04` |
-| Linux AppImage updates | `vectorcraft-<v>-linux-{x86_64,aarch64}.AppImage.zsync` | with the AppImages |
-| Flatpak x86_64, aarch64 | `vectorcraft-<v>-linux-{x86_64,aarch64}.flatpak` | `ubuntu-24.04`, `ubuntu-24.04-arm` (repackages the Linux tarball) |
-| FreeBSD 15.1+ x86_64 | `vectorcraft-<v>-freebsd-x86_64.tar.gz` | a FreeBSD 15.1 VM on `ubuntu-latest` |
+| macOS 11+ (universal: Apple silicon and Intel) | `stibnitevector-<v>-macos-universal.dmg`, `stibnitevector-cli-<v>-macos-universal.zip` | `macos-15` |
+| Windows x64 | `stibnitevector-<v>-windows-x64.msi`, `stibnitevector-<v>-windows-x64-portable.zip` | `windows-latest` |
+| Windows x86 (32-bit) | `stibnitevector-<v>-windows-x86.msi`, `stibnitevector-<v>-windows-x86-portable.zip` | `windows-latest` |
+| Windows on ARM64 | `stibnitevector-<v>-windows-arm64.msi`, `stibnitevector-<v>-windows-arm64-portable.zip` | `windows-latest` (cross-compiled) |
+| Linux x86_64 | `stibnitevector-<v>-linux-x86_64.{AppImage,deb,rpm,tar.gz}` | `ubuntu-22.04` |
+| Linux aarch64 | `stibnitevector-<v>-linux-aarch64.{AppImage,deb,rpm,tar.gz}` | `ubuntu-22.04-arm` |
+| Linux riscv64 | `stibnitevector-<v>-linux-riscv64.tar.gz` (cross-compiled, glibc >= 2.39; CLI smoke-tested under QEMU) | `ubuntu-24.04` |
+| Linux AppImage updates | `stibnitevector-<v>-linux-{x86_64,aarch64}.AppImage.zsync` | with the AppImages |
+| Flatpak x86_64, aarch64 | `stibnitevector-<v>-linux-{x86_64,aarch64}.flatpak` | `ubuntu-24.04`, `ubuntu-24.04-arm` (repackages the Linux tarball) |
+| FreeBSD 15.1+ x86_64 | `stibnitevector-<v>-freebsd-x86_64.tar.gz` | a FreeBSD 15.1 VM on `ubuntu-latest` |
 | Web | `vectorcraft-web-<v>.zip`, a static site (see [`packaging/web/README.md`](../packaging/web/README.md)) | `ubuntu-latest` |
 
-`vectorcraft --version` and `vectorcraft-cli --version` print the version from `Cargo.toml`.
+`stibnitevector --version` and `stibnitevector-cli --version` print the version from `Cargo.toml`.
 
 **Fonts.** Every build job checks out [craft-fonts](https://github.com/storytold/craft-fonts) at a
 pinned commit (the `ref:` of its craft-fonts checkout step) and builds with `CRAFT_FONTS_DIR` and
@@ -83,14 +83,14 @@ The build option is in
 ### macOS
 
 `packaging/macos/package.sh` builds `aarch64-apple-darwin` and `x86_64-apple-darwin` with
-`MACOSX_DEPLOYMENT_TARGET=11.0`, joins them with `lipo` and assembles `VectorCraft.app`:
+`MACOSX_DEPLOYMENT_TARGET=11.0`, joins them with `lipo` and assembles `StibniteVector.app`:
 
-- `Info.plist` is generated from `Info.plist.in` (bundle id `ai.storyteller.vectorcraft`,
+- `Info.plist` is generated from `Info.plist.in` (bundle id `studio.norite.stibnitevector`,
   `LSMinimumSystemVersion` 11.0, the version and the build commit). The icon is
-  `assets/app-icon/vectorcraft.icns`. `cargo xtask bundle` fills in the same template for its
+  `assets/app-icon/stibnitevector.icns`. `cargo xtask bundle` fills in the same template for its
   development app.
 - **Document types:** `Info.plist.in` declares every format File › Open reads, so Finder opens
-  them with VectorCraft (double-click, Open With, a drop on the Dock icon). VectorCraft owns its own
+  them with StibniteVector (double-click, Open With, a drop on the Dock icon). StibniteVector owns its own
   formats and is an alternate for the others. A test keeps the list in step with the engine's
   `OPEN_EXTS`. AppKit hands the files to the app as open-document events, which
   `apps/vectorcraft/src/open_documents.rs` opens like files named on the command line.
@@ -102,9 +102,9 @@ The build option is in
   (`hdiutil create -srcfolder`, retried when a CI runner's device is busy, with an `Applications` link
   to drag onto), which is signed, notarized and stapled too; the app mounted from it must pass
   `codesign --verify --strict --deep` (#1085). Its Finder window (background, icon size and positions) comes from
-  [`packaging/macos/dmg/`](../packaging/macos/dmg/README.md), and its volume is named `VectorCraft`
+  [`packaging/macos/dmg/`](../packaging/macos/dmg/README.md), and its volume is named `StibniteVector`
   without the version, which the window's background needs; the DMG file name keeps the version.
-- **CLI:** the universal `vectorcraft-cli` is signed the same way, zipped, and the zip is
+- **CLI:** the universal `stibnitevector-cli` is signed the same way, zipped, and the zip is
   notarized. A bare executable can't hold a stapled ticket, so Gatekeeper looks the CLI's ticket up
   online the first time a downloaded copy runs.
 
@@ -123,49 +123,49 @@ so neither the MSI nor the portable zip needs the Visual C++ redistributable. Th
 to the target triple, so host build scripts aren't affected.
 
 - Before packaging, the script checks each binary's PE machine type against `-Arch` (an x64 build
-  can never ship labelled arm64), that `vectorcraft.exe` is a GUI program (no console window),
-  that `vectorcraft-cli.exe` is a console program and that `vectorcraft_thumbnail_handler.dll` is
+  can never ship labelled arm64), that `stibnitevector.exe` is a GUI program (no console window),
+  that `stibnitevector-cli.exe` is a console program and that `vectorcraft_thumbnail_handler.dll` is
   a DLL. When the packaging process has the package's architecture, it also loads the DLL and
   checks its four COM exports.
 - **Thumbnail handler:** both packages put `vectorcraft_thumbnail_handler.dll` (the Explorer
   thumbnail handler for `.vectorcraft`, `.drawcraft` and `.vctemplate` files) next to
-  `vectorcraft-cli.exe`, which it runs from its own folder. The MSI writes the handler's
+  `stibnitevector-cli.exe`, which it runs from its own folder. The MSI writes the handler's
   registration under `Software\Classes` in the installation's scope and removes it on uninstall;
   in the portable folder, `regsvr32 vectorcraft_thumbnail_handler.dll` registers it for the
   current user.
-- **Portable zip:** it ships `packaging/windows/portable.txt` beside `vectorcraft.exe`. That
-  marker (or a `VectorCraft.portable` file) switches on portable mode, as in PhotoCraft: `ui.json`
+- **Portable zip:** it ships `packaging/windows/portable.txt` beside `stibnitevector.exe`. That
+  marker (or a `StibniteVector.portable` file) switches on portable mode, as in PhotoCraft: `ui.json`
   and the folders next to it (Swatches, Graphic Styles, Fonts, Data Recovery, logs…) go to
-  `VectorCraftData\` next to the exe instead of `%APPDATA%\VectorCraft`. The first time
-  `VectorCraftData` is created, the settings already in `%APPDATA%\VectorCraft` are copied into it
+  `StibniteVectorData\` next to the exe instead of `%APPDATA%\StibniteVector`. The first time
+  `StibniteVectorData` is created, the settings already in `%APPDATA%\StibniteVector` are copied into it
   (the originals stay), so someone updating a portable zip from before the marker keeps their
   settings. If that folder isn't writable the app logs a warning and uses `%APPDATA%`. Deleting
-  `portable.txt` returns settings to the user profile (the `VectorCraftData` folder is left as it
-  is). The MSI has no marker. `VECTORCRAFT_CONFIG_DIR` still wins, `VECTORCRAFT_NO_PREFS` never
+  `portable.txt` returns settings to the user profile (the `StibniteVectorData` folder is left as it
+  is). The MSI has no marker. `STIBNITEVECTOR_CONFIG_DIR` still wins, `STIBNITEVECTOR_NO_PREFS` never
   looks for the marker, and a portable copy skips the one-time read of the old DrawCraft settings.
   The logic is in `apps/vectorcraft/src/profile.rs`. On the other platforms the marker goes where
-  the user sees the app, never inside it: on macOS next to `VectorCraft.app` (nothing is written
+  the user sees the app, never inside it: on macOS next to `StibniteVector.app` (nothing is written
   inside the signed bundle), for an AppImage next to the `.AppImage` file (`$APPIMAGE`; the mounted
   executable's own folder is read-only). Flatpak isn't supported: `/app` is read-only and the
   sandbox has no folder "beside the app", so a Flatpak install always uses its own config folder.
-- `vectorcraft.wxs` (WiX) is a dual-scope package (per-user by default into
-  `%LOCALAPPDATA%\Programs\ArtCraft\VectorCraft`, per-machine into `Program Files\ArtCraft\VectorCraft` (`Program Files (x86)` for the 32-bit build),
+- `stibnitevector.wxs` (WiX) is a dual-scope package (per-user by default into
+  `%LOCALAPPDATA%\Programs\Norite\StibniteVector`, per-machine into `Program Files\Norite\StibniteVector` (`Program Files (x86)` for the 32-bit build),
   see `packaging/windows/INSTALLATION.md`) with a Start Menu shortcut
-  and an App Paths entry (Win+R `vectorcraft`). Same-version upgrades are allowed, so release
+  and an App Paths entry (Win+R `stibnitevector`). Same-version upgrades are allowed, so release
   candidates replace each other.
 - Double-clicking the MSI opens a setup wizard (WixUI_InstallDir without the licence page; the scope page appears only for a new full-UI install, not for
   maintenance, uninstall or reduced and silent runs):
   a scope page ("Only for me" or "Everyone on this computer"), Welcome, install folder (remembered for
-  upgrades in `HKLM` or `HKCU\Software\VectorCraft\InstallDir` according to scope),
+  upgrades in `HKLM` or `HKCU\Software\StibniteVector\InstallDir` according to scope),
   Shortcuts (a ticked "Create a desktop shortcut" box), Ready, a progress page, and a Finish page
-  that says where to find the app, with a ticked "Launch VectorCraft" box. The pages name the full
-  version (`vectorcraft.en-us.wxl`). `package.ps1` draws the wizard's banner and side bitmaps from
+  that says where to find the app, with a ticked "Launch StibniteVector" box. The pages name the full
+  version (`stibnitevector.en-us.wxl`). `package.ps1` draws the wizard's banner and side bitmaps from
   the app icon, so no WiX stock art ships. `msiexec /qn` still installs silently, with the desktop
   shortcut unless `INSTALLDESKTOPSHORTCUT=""` is passed. Building needs the WiX UI and Util
   extensions: `wix extension add -g WixToolset.UI.wixext/5.0.2 WixToolset.Util.wixext/5.0.2`.
 - The ARM64 build is cross-compiled on the x64 runner. `.github/workflows/windows-arm64.yml`
   installs that MSI on a Windows 11 ARM64 runner, checks that both installed programs are ARM64,
-  runs `vectorcraft-cli --version` natively and uninstalls.
+  runs `stibnitevector-cli --version` natively and uninstalls.
 - **Signing:** `packaging/windows/sign.ps1` signs both `.exe` files and then the `.msi` with
   `signtool` (SHA-256, RFC 3161 timestamp), using whichever material is present:
   1. a `.pfx` certificate (`WINDOWS_CERTIFICATE`, base64, and `WINDOWS_CERTIFICATE_PASSWORD`), or
@@ -181,13 +181,13 @@ to the target triple, so host build scripts aren't affected.
 `packaging/linux/package.sh` builds the release binaries and packages them as an AppImage, a
 `.deb` and an `.rpm` (with [nfpm](https://nfpm.goreleaser.com), from `nfpm.yaml`) and a plain
 `.tar.gz` tree (`bin/`, `share/`). The packages install both programs, the desktop entry, the
-AppStream metainfo, the MIME type for VectorCraft documents, the icons and the licence files.
+AppStream metainfo, the MIME type for StibniteVector documents, the icons and the licence files.
 
 **Document types.** The desktop entry's `MimeType` lists every format File › Open reads but PSD,
 PSB, `.ps` PostScript, Targa, PCX, Pixar, JPEG 2000, HEIC/HEIF, JPEG XL, CDR, CMX, PICT and
-`.pcraft`, so file managers list VectorCraft under Open With for them. DWG drawings and HP-GL plot
+`.pcraft`, so file managers list StibniteVector under Open With for them. DWG drawings and HP-GL plot
 files are listed too.
-`ai.storyteller.vectorcraft.mime.xml` declares the types that shared-mime-info lacks: VectorCraft
+`studio.norite.stibnitevector.mime.xml` declares the types that shared-mime-info lacks: StibniteVector
 documents and templates, `.ait` templates, Affinity files (`application/x-affinity`), `.dws` and
 `.dwt` DWG files (subtypes of `image/vnd.dwg`), and `.plt`, `.hgl` and `.hpg` HP-GL plot files
 (`application/x-hpgl-plot`, a subtype of `application/vnd.hp-hpgl`). An `.af` file gets the
@@ -219,10 +219,10 @@ Before publishing a Linux release:
 **RISC-V.** The `linux-riscv64` job cross-compiles `riscv64gc-unknown-linux-gnu` on `ubuntu-24.04`
 against riscv64 libraries from ports.ubuntu.com (so the floor there is glibc 2.39) and runs
 `package.sh --formats tar` with `CROSS_ARCH`, `CROSS_TARGET`, `CROSS_COMPILE` and
-`EMULATOR=qemu-riscv64` set: a `.tar.gz` only, with `vectorcraft-cli --version` run under QEMU.
+`EMULATOR=qemu-riscv64` set: a `.tar.gz` only, with `stibnitevector-cli --version` run under QEMU.
 
 **AppImage updates.** Each AppImage embeds the update information
-`gh-releases-zsync|storytold|vectorcraft|latest|vectorcraft-*-linux-<arch>.AppImage.zsync`
+`gh-releases-zsync|storytold|stibnitevector|latest|stibnitevector-*-linux-<arch>.AppImage.zsync`
 (appimagetool `-u`), and `package.sh` writes the matching `.zsync` beside it when `zsyncmake` (the
 `zsync` package) is installed. [AppImageUpdate](https://github.com/AppImageCommunity/AppImageUpdate)
 and AppImageLauncher then download only the changed blocks from the newest published,
@@ -230,10 +230,10 @@ non-pre-release release. The job checks both are there.
 
 **Flatpak.** The `flatpak` jobs (x86_64 on `ubuntu-24.04`, aarch64 on `ubuntu-24.04-arm`) take the
 Linux job's tarball and repackage it with `packaging/linux/flatpak-bundle.sh` and
-`packaging/linux/flatpak/ai.storyteller.vectorcraft.bundle.yml` into a single-file bundle
-(`flatpak install --user vectorcraft-<v>-linux-<arch>.flatpak`), then install it and run
-`vectorcraft-cli --version` in the sandbox. No Rust build happens there, so the bundle carries the
-same binaries as the AppImage. `packaging/linux/flatpak/ai.storyteller.vectorcraft.yml` is the
+`packaging/linux/flatpak/studio.norite.stibnitevector.bundle.yml` into a single-file bundle
+(`flatpak install --user stibnitevector-<v>-linux-<arch>.flatpak`), then install it and run
+`stibnitevector-cli --version` in the sandbox. No Rust build happens there, so the bundle carries the
+same binaries as the AppImage. `packaging/linux/flatpak/studio.norite.stibnitevector.yml` is the
 from-source manifest for a Flathub submission (its header says how to build it); packaging-lint
 keeps the runtime and sandbox permissions of the two manifests identical.
 
@@ -242,7 +242,7 @@ keeps the runtime and sandbox permissions of the two manifests identical.
 The shared release workflow builds in a FreeBSD 15.1 VM on `ubuntu-latest`.
 Prebuilt archives target FreeBSD 15.1 or newer, not FreeBSD 14.x. `packaging/freebsd/package.sh` writes a
 `/usr/local`-style tree; users install it with
-`tar -xzf vectorcraft-*-freebsd-x86_64.tar.gz --strip-components 1 -C /usr/local`.
+`tar -xzf stibnitevector-*-freebsd-x86_64.tar.gz --strip-components 1 -C /usr/local`.
 
 ### Web
 
@@ -254,7 +254,7 @@ files for common hosts.
 ## The draft release
 
 The last job waits for every build, downloads their artifacts, writes `SHA256SUMS.txt` and creates
-the draft `VectorCraft v<version>` with notes generated from the merged pull requests. If the draft
+the draft `StibniteVector v<version>` with notes generated from the merged pull requests. If the draft
 already exists, it replaces its assets and keeps it a draft. If that version is already published,
 the job fails and asks for a version bump (`cargo xtask version set`).
 
@@ -289,19 +289,12 @@ trust closure: all of `.github/` and `packaging/`, including `packaging/env.sh`,
 
 ## Flatpak OCI images
 
-The release run builds and signs the Flatpak OCI images but pushes no registry tag
-(`stage-flatpak-oci: true`, storytold/craft-common-actions#536). Publishing the draft starts the
-Release workflow's `flatpak-oci` job, which pushes the staged images to
-`ghcr.io/storytold/vectorcraft` (`<version>-<arch>` and, for a stable version, `stable-<arch>`), so
-nothing reaches Flatpak users while the release is a draft. Publish in the GitHub UI or with `gh`
-as yourself: a release published with the workflow's `GITHUB_TOKEN` fires no `release` event. If
-the job fails, rerun it, or run the Release workflow by hand on `release` with `flatpak-oci-tag`
-set to the tag (`v1.2.3`). The staged images expire with the run's artifacts (90 days by default),
-so publish before then, or push to `release` again to rebuild the draft.
+StibniteVector does not publish Flatpak OCI images. The release workflow does not push to
+`ghcr.io/storytold/vectorcraft` or any other registry.
 
 ## Language-data cutover checks
 
-[VectorCraft #9387](https://github.com/storytold/vectorcraft/issues/9387) tracks
+[StibniteVector #9387](https://github.com/storytold/vectorcraft/issues/9387) tracks
 the remaining language-data cutover. The current text engine uses local English
 rules and local patterns for eleven Indic language tags: as, bn, gu, hi, kn,
 ml, mr, or, pa, ta and te. It already uses shared rules for bg, ru and tr,

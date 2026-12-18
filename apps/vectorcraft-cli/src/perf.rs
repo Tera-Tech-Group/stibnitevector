@@ -76,7 +76,7 @@ fn native_io(doc: &Document) -> Result<(), String> {
     ] {
         let mut session = vectorcraft_engine::Session::new();
         session.add_document(doc.clone(), None);
-        let mut params = json!({"format":"vectorcraft","modified":null});
+        let mut params = json!({"format":"stibnitevector","modified":null});
         if let Some(value) = preview {
             params["preview"] = json!(value);
             params["compress"] = json!(value);
@@ -490,7 +490,7 @@ pub fn run(args: &[String]) -> Result<(), String> {
     let (load, label) = (load_average(), "load average");
     #[cfg(windows)]
     let (load, label) = (busy_cores(cores), "cores busy");
-    outln!("VectorCraft performance budgets — {n} paths, {cores} cores, {label} {}", load.map_or("?".into(), |l| format!("{l:.1}")));
+    outln!("StibniteVector performance budgets — {n} paths, {cores} cores, {label} {}", load.map_or("?".into(), |l| format!("{l:.1}")));
     let noisy = load.is_some_and(|l| l > cores as f64 * 0.75);
     if noisy {
         outln!("WARNING: the machine is busy; wall-clock timings below are not trustworthy.");

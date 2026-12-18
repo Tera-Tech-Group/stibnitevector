@@ -17,7 +17,7 @@ pub fn prefs_dir() -> Option<PathBuf> {
 
 /// Have the font scans read VectorCraft's own Fonts folder, next to the settings, which
 /// `text.addFontFiles` copies font files into. The folder is set whether or not
-/// `VECTORCRAFT_NO_PREFS` is set, as the Swatches and Graphic Styles folders are.
+/// `STIBNITEVECTOR_NO_PREFS` is set, as the Swatches and Graphic Styles folders are.
 pub fn install_fonts() {
     if let Some(dir) = prefs_dir().map(|dir| dir.join("Fonts")) {
         vectorcraft_text::set_app_font_dir(dir);
@@ -26,16 +26,16 @@ pub fn install_fonts() {
 
 /// Have spelling and hyphenation read the Language packs installed in the Craft apps' shared font
 /// store (`proof.installPack`, or another Craft app), and install new ones there (#4936). Like the
-/// Fonts folder, whether or not `VECTORCRAFT_NO_PREFS` is set: the packs are the store's, not
+/// Fonts folder, whether or not `STIBNITEVECTOR_NO_PREFS` is set: the packs are the store's, not
 /// VectorCraft's preferences.
 pub fn use_language_packs() {
     vectorcraft_engine::packs::use_font_store();
 }
 
 /// The folder `name` next to the settings, for what the user keeps: none in a run without
-/// preferences (`VECTORCRAFT_NO_PREFS`), which keeps nothing.
+/// preferences (`STIBNITEVECTOR_NO_PREFS`), which keeps nothing.
 fn store_dir(name: &str) -> Option<PathBuf> {
-    if std::env::var_os("VECTORCRAFT_NO_PREFS").is_some() {
+    if std::env::var_os("STIBNITEVECTOR_NO_PREFS").is_some() {
         return None;
     }
     Some(prefs_dir()?.join(name))

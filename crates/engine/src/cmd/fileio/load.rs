@@ -50,7 +50,7 @@ impl Loaded {
     /// one that an SVG, PDF, `.ai` or EPS file carries, `restored`), which keeps the grid it was
     /// saved with.
     pub(crate) fn with_grid_prefs(mut self, prefs: &Prefs) -> Self {
-        if !self.restored && !matches!(self.format.id, "vectorcraft" | "template") {
+        if !self.restored && !matches!(self.format.id, "stibnitevector" | "template") {
             self.doc.grid = prefs.grid();
         }
         self
@@ -66,7 +66,7 @@ impl Loaded {
     pub(crate) fn with_unit_prefs(mut self, prefs: &Prefs) -> Self {
         let records_units = self.restored
             || self.doc.units_from_file
-            || matches!(self.format.id, "vectorcraft" | "template" | "svg" | "svgz" | "dxf")
+            || matches!(self.format.id, "stibnitevector" | "template" | "svg" | "svgz" | "dxf")
             || super::reads_as_dwg(self.format.id);
         if !records_units {
             self.doc.units = crate::units::pref_unit(&prefs.units_general);
@@ -125,7 +125,7 @@ pub fn detect(name: &str, bytes: &[u8]) -> Option<&'static Format> {
     }
     if vectorcraft_format::sniff(bytes) {
         // A template keeps its meaning from the extension, like .ait.
-        return by_name.filter(|f| f.id == "template").or_else(|| format("vectorcraft"));
+        return by_name.filter(|f| f.id == "template").or_else(|| format("stibnitevector"));
     }
     if vectorcraft_svg::is_svgz(bytes) {
         return format("svgz");
@@ -509,7 +509,7 @@ pub fn load_with(name: &str, bytes: &[u8], opts: &LoadOptions) -> Result<Loaded>
     let fonts_generation = crate::cmd::fonts::generation();
     let format = detect(name, bytes).ok_or_else(|| match super::unsupported(&super::extension(name)) {
         Some(u) => err(format!("can't open `{}`: {}", file_name(name), u.hint)),
-        None => err(format!("can't open `{name}`: not a format VectorCraft reads (see document.formats)")),
+        None => err(format!("can't open `{name}`: not a format StibniteVector reads (see document.formats)")),
     })?;
     let title = file_name(name);
     if opts.layer_comp.is_some() && !(matches!(format.id, "psd" | "psb") && opts.layers) {
@@ -541,7 +541,7 @@ pub fn load_with(name: &str, bytes: &[u8], opts: &LoadOptions) -> Result<Loaded>
                 Ok((r.document, r.warnings))
             })?
         }
-        "vectorcraft" | "template" => {
+        "stibnitevector" | "template" => {
             let (mut d, info, mut warnings) = decode_native_file(bytes)?;
             warnings.extend(vectorcraft_text::FontDb::global().bind_document_file_fonts(&mut d));
             native_pdf_compatible = Some(info.pdf_compatible);
@@ -807,7 +807,7 @@ pub fn load_with(name: &str, bytes: &[u8], opts: &LoadOptions) -> Result<Loaded>
     doc.metadata.title = doc.metadata.title.or_else(|| held.and_then(imported_title));
     // Imports are named after the file; a native document keeps its own title (the tab shows the
     // file name once it has a path).
-    if !matches!(format.id, "vectorcraft" | "template") || doc.title.is_empty() {
+    if !matches!(format.id, "stibnitevector" | "template") || doc.title.is_empty() {
         doc.title = title;
     }
     warnings.extend(doc.images.values().filter_map(|b| size_note(&b.bytes)));
@@ -1547,7 +1547,7 @@ pub fn raster_image(bytes: &[u8]) -> Result<RasterImage> {
     if (detected.is_none() || detected == Some(craft_image_codecs::Format::Pcx)) && super::pcxread::is_pcx(bytes) {
         return as_png(super::pcxread::decode(bytes, MAX_RASTER_ALLOC).map_err(err)?, None, ppi);
     }
-    let kind = detected.ok_or_else(|| err("not an image VectorCraft reads (see document.formats)"))?;
+    let kind = detected.ok_or_else(|| err("not an image StibniteVector reads (see document.formats)"))?;
     let f = image_format(kind).ok_or_else(|| err(format!("{kind:?} images can't be opened (see document.formats)")))?;
     // A photo whose EXIF orientation turns or flips it (a camera held upright) is stored as it is
     // seen, so it places the way it was taken (#4284); the others keep their own bytes.
@@ -1720,7 +1720,7 @@ pub(super) fn stored(bytes: Vec<u8>, mime: &'static str, (width, height): (u32, 
 
 /// The keyword of the PNG text chunk holding the clipping path of the file a PNG was made from
 /// ([`png_with_clip`]).
-const CLIP_KEYWORD: &str = "VectorCraft clip";
+const CLIP_KEYWORD: &str = "StibniteVector clip";
 
 /// Longest clipping path a PNG keeps (bytes of its JSON).
 const MAX_PNG_CLIP: usize = 16 << 20;
@@ -1748,7 +1748,7 @@ pub(crate) fn png_clip(png: &[u8]) -> Option<craft_geom::PathData> {
 
 /// The keyword of the PNG text chunk in which a linked DCS image's preview keeps the clipping path
 /// of its file ([`preview_with_clip`]), drawn under the nonzero rule. Place and Open do not read it.
-const DCS_CLIP_KEYWORD: &str = "VectorCraft DCS clip";
+const DCS_CLIP_KEYWORD: &str = "StibniteVector DCS clip";
 
 /// The clipping path a linked DCS image's preview keeps ([`preview_with_clip`]), in the file's
 /// pixel space, while `blob` is that preview; `None` for other images, and past the limits
@@ -1775,8 +1775,8 @@ fn png_text<'a>(png: &'a [u8], keyword: &str) -> Option<&'a [u8]> {
 
 /// The sidecar timestamps recorded in a DCS preview, in TIFF plate-file order. They allow a later
 /// copy to be checked against the original image key even when the filesystem timestamps differ.
-const DCS_STAMPS_KEYWORD: &str = "VectorCraft DCS plate timestamps";
-const DCS_KEY_KEYWORD: &str = "VectorCraft DCS image key";
+const DCS_STAMPS_KEYWORD: &str = "StibniteVector DCS plate timestamps";
+const DCS_KEY_KEYWORD: &str = "StibniteVector DCS image key";
 
 /// Distinguish a legacy preview from one with unreadable plate identity metadata.
 pub(crate) fn has_dcs_identity(png: &[u8]) -> bool {

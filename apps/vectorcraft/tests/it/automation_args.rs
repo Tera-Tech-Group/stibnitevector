@@ -14,10 +14,10 @@ fn rejects_with_env(args: &[&str], env: &[(&str, &str)], message: &str) {
         .env_remove("DISPLAY")
         .env_remove("WAYLAND_DISPLAY")
         .env_remove("WAYLAND_SOCKET")
-        .env_remove("VECTORCRAFT_CONTROL_PORT")
-        .env_remove("VECTORCRAFT_AUTOMATION_READ_ROOT")
-        .env_remove("VECTORCRAFT_AUTOMATION_WRITE_ROOT")
-        .env("VECTORCRAFT_NO_PREFS", "1")
+        .env_remove("STIBNITEVECTOR_CONTROL_PORT")
+        .env_remove("STIBNITEVECTOR_AUTOMATION_READ_ROOT")
+        .env_remove("STIBNITEVECTOR_AUTOMATION_WRITE_ROOT")
+        .env("STIBNITEVECTOR_NO_PREFS", "1")
         .envs(env.iter().copied())
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
@@ -29,7 +29,7 @@ fn rejects_with_env(args: &[&str], env: &[(&str, &str)], message: &str) {
     assert!(out.stdout.is_empty(), "{args:?}: {:?}", out.stdout);
     // Exact stderr excludes unrelated startup warnings or display errors that could otherwise
     // make a malformed invocation fail for an unrelated reason.
-    assert_eq!(String::from_utf8(out.stderr).unwrap(), format!("vectorcraft: {message}\n"), "{args:?}");
+    assert_eq!(String::from_utf8(out.stderr).unwrap(), format!("stibnitevector: {message}\n"), "{args:?}");
 }
 
 #[test]
@@ -52,7 +52,7 @@ fn repeated_roots_are_accepted_for_both_spellings() {
     for flag in ["--automation-read-root", "--automation-write-root"] {
         let out = Command::new(crate::bin()).args([flag, ".", format!("{flag}=.").as_str(), flag, "./", "--version"]).output().unwrap();
         assert!(out.status.success(), "{flag}: {}", String::from_utf8_lossy(&out.stderr));
-        assert_eq!(String::from_utf8(out.stdout).unwrap(), format!("vectorcraft {}\n", env!("CARGO_PKG_VERSION")));
+        assert_eq!(String::from_utf8(out.stdout).unwrap(), format!("stibnitevector {}\n", env!("CARGO_PKG_VERSION")));
         assert!(out.stderr.is_empty());
         rejects(&[flag, ".", flag, ""], &format!("{flag} needs a non-empty folder"));
         rejects(&[&format!("{flag}=."), flag], &format!("{flag} needs a folder"));
@@ -64,7 +64,7 @@ fn explicit_dash_folder_does_not_consume_version() {
     let out =
         Command::new(crate::bin()).args(["--automation-read-root=-folder", "--automation-write-root", "./-folder", "--version"]).output().unwrap();
     assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
-    assert_eq!(String::from_utf8(out.stdout).unwrap(), format!("vectorcraft {}\n", env!("CARGO_PKG_VERSION")));
+    assert_eq!(String::from_utf8(out.stdout).unwrap(), format!("stibnitevector {}\n", env!("CARGO_PKG_VERSION")));
     assert!(out.stderr.is_empty());
 }
 
@@ -82,12 +82,12 @@ fn control_without_a_valid_port_fails_before_startup() {
     rejects(&["--control=65536"], &not_a_port("65536", flag));
     rejects(&["--control="], &not_a_port("", flag));
     rejects(&["--control", "7979", "--control", "7980"], "the argument '--control' cannot be used multiple times");
-    rejects_with_env(&[], &[("VECTORCRAFT_CONTROL_PORT", "abc")], &not_a_port("abc", "VECTORCRAFT_CONTROL_PORT"));
+    rejects_with_env(&[], &[("STIBNITEVECTOR_CONTROL_PORT", "abc")], &not_a_port("abc", "STIBNITEVECTOR_CONTROL_PORT"));
 }
 
 #[test]
 fn version_wins_over_a_bad_control_port_variable() {
-    let out = Command::new(crate::bin()).arg("--version").env("VECTORCRAFT_CONTROL_PORT", "abc").output().unwrap();
+    let out = Command::new(crate::bin()).arg("--version").env("STIBNITEVECTOR_CONTROL_PORT", "abc").output().unwrap();
     assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
-    assert_eq!(String::from_utf8(out.stdout).unwrap(), format!("vectorcraft {}\n", env!("CARGO_PKG_VERSION")));
+    assert_eq!(String::from_utf8(out.stdout).unwrap(), format!("stibnitevector {}\n", env!("CARGO_PKG_VERSION")));
 }

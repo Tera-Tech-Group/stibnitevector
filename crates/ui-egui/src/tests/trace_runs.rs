@@ -182,7 +182,7 @@ fn starting_a_trace_asks_for_a_frame() {
     wait(&mut app);
 }
 
-/// Without threads (the web, `VECTORCRAFT_SYNC_OPEN`, unit tests that don't ask), Make traces at once.
+/// Without threads (the web, `STIBNITEVECTOR_SYNC_OPEN`, unit tests that don't ask), Make traces at once.
 #[test]
 fn without_threads_make_traces_at_once() {
     let mut app = app();

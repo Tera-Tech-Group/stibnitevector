@@ -57,7 +57,7 @@ fn a_symbol_with_a_transparent_complex_stroke_loads_as_an_arrowhead() {
 
 /// A folder of its own for test `name`, emptied.
 fn folder(name: &str) -> std::path::PathBuf {
-    let dir = std::env::temp_dir().join(format!("vectorcraft-arrowheads-{name}-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("stibnitevector-arrowheads-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     dir
@@ -273,7 +273,7 @@ fn a_document_keeps_its_custom_heads_without_the_arrowheads_file() {
         |s: &Session| vectorcraft_render::Renderer::new().render(&s.doc().unwrap().doc, 200, 200, craft_geom::Affine::IDENTITY, &Default::default());
     let with_head = ink(&s);
     // Saved and opened in a session that has no arrowheads file: the head is drawn the same.
-    let saved = s.execute("document.export", &json!({"format": "vectorcraft"})).unwrap()["dataBase64"].clone();
+    let saved = s.execute("document.export", &json!({"format": "stibnitevector"})).unwrap()["dataBase64"].clone();
     let mut o = Session::new();
     o.execute("document.open", &json!({"name": "a.vectorcraft", "dataBase64": saved})).unwrap();
     assert_eq!(stroke(&o, id).start_arrow, Some(head));

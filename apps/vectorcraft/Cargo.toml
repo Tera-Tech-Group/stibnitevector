@@ -3,8 +3,14 @@ name = "vectorcraft"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+repository.workspace = true
 publish = false
-default-run = "vectorcraft"
+autobins = false
+default-run = "stibnitevector"
+
+[[bin]]
+name = "stibnitevector"
+path = "src/main.rs"
 
 [lints]
 workspace = true

@@ -30,7 +30,7 @@ const NO_TRANSPARENCY: &str = "transparency needs DXF 2004 or later: transparent
 const NO_FILLS: &str = "DXF R12 has no fills: filled areas are written as their outlines";
 const NO_IMAGES: &str = "DXF R12 has no images: placed images are left out";
 const NO_UNITS: &str =
-    "DXF before 2000 records no drawing unit: an app that opens the file reads its numbers in the unit it assumes (VectorCraft assumes millimeters)";
+    "DXF before 2000 records no drawing unit: an app that opens the file reads its numbers in the unit it assumes (StibniteVector assumes millimeters)";
 
 /// The warning for a 1:1 drawing in `unit`, which has no `$INSUNITS` code: the file is unitless,
 /// and VectorCraft reads it in millimeters when it reads as `metric`, else in inches.
@@ -41,7 +41,7 @@ fn no_unit_code(unit: Unit, metric: bool) -> String {
     };
     let assumed = if metric { "millimeters" } else { "inches" };
     format!(
-        "the file has no unit code for {name}: the drawing is written without a unit, and an app that opens it reads its numbers in the unit it assumes (VectorCraft assumes {assumed})"
+        "the file has no unit code for {name}: the drawing is written without a unit, and an app that opens it reads its numbers in the unit it assumes (StibniteVector assumes {assumed})"
     )
 }
 

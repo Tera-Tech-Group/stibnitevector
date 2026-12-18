@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- Info.plist of VectorCraft.app/Contents/PlugIns/VectorCraftThumbnail.appex: Finder's thumbnails of
-     VectorCraft documents (apps/vectorcraft-ql, #663). Filled in like ../Info.plist.in, by package.sh
+<!-- Info.plist of StibniteVector.app/Contents/PlugIns/StibniteVectorThumbnail.appex: Finder's thumbnails of
+     StibniteVector documents (apps/vectorcraft-ql, #663). Filled in like ../Info.plist.in, by package.sh
      and `cargo xtask bundle`. -->
 <plist version="1.0">
 <dict>
   <key>CFBundleDevelopmentRegion</key>
   <string>en</string>
   <key>CFBundleDisplayName</key>
-  <string>VectorCraft Thumbnail</string>
+  <string>StibniteVector Thumbnail</string>
   <key>CFBundleName</key>
-  <string>VectorCraftThumbnail</string>
+  <string>StibniteVectorThumbnail</string>
   <key>CFBundleExecutable</key>
-  <string>VectorCraftThumbnail</string>
+  <string>StibniteVectorThumbnail</string>
   <!-- Prefixed by the app's identifier, as an app extension's must be. -->
   <key>CFBundleIdentifier</key>
-  <string>ai.storyteller.vectorcraft.thumbnail</string>
+  <string>studio.norite.stibnitevector.thumbnail</string>
   <key>CFBundleInfoDictionaryVersion</key>
   <string>6.0</string>
   <key>CFBundlePackageType</key>
@@ -41,7 +41,7 @@
     <dict>
       <!-- The type ../Info.plist.in exports: .vectorcraft and .drawcraft files. -->
       <key>QLSupportedContentTypes</key>
-      <array><string>ai.storyteller.vectorcraft.document</string></array>
+      <array><string>studio.norite.stibnitevector.document</string></array>
       <key>QLThumbnailMinimumDimension</key>
       <integer>0</integer>
     </dict>

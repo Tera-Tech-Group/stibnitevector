@@ -384,8 +384,8 @@ const fn reader(id: &'static str, label: &'static str, extensions: &'static [&'s
 /// Every format VectorCraft reads or writes. Append-only: new formats go at the end.
 pub const FORMATS: &[Format] = &[
     Format {
-        id: "vectorcraft",
-        label: "VectorCraft",
+        id: "stibnitevector",
+        label: "StibniteVector",
         extensions: &[vectorcraft_format::EXTENSION, vectorcraft_format::LEGACY_EXTENSION],
         mime: "application/json",
         read: true,
@@ -504,7 +504,7 @@ pub const FORMATS: &[Format] = &[
     Format { id: "bmp", label: "BMP", extensions: &["bmp"], mime: "image/bmp", read: true, write: true, raster: true, options: BMP_OPTIONS },
     Format {
         id: "template",
-        label: "VectorCraft Template",
+        label: "StibniteVector Template",
         extensions: &["vctemplate"],
         mime: "application/json",
         read: true,
@@ -619,7 +619,7 @@ pub fn reads_as_dwg(id: &str) -> bool {
 
 /// Every extension `document.open` reads (the "All readable files" filter of open dialogs).
 pub const OPEN_EXTS: &[&str] = &[
-    "vectorcraft",
+    "stibnitevector",
     "drawcraft",
     "svg",
     "svgz",
@@ -739,7 +739,7 @@ fn text_document_filters() -> impl Iterator<Item = (&'static str, &'static [&'st
 /// Every extension File → Place reads: [`OPEN_EXTS`], [`TEXT_EXTS`], [`RTF_EXTS`],
 /// [`DOCX_EXTS`] and [`DOC_EXTS`].
 pub const PLACE_EXTS: &[&str] = &[
-    "vectorcraft",
+    "stibnitevector",
     "drawcraft",
     "svg",
     "svgz",
@@ -1201,7 +1201,7 @@ pub(crate) fn is_own_title(title: &str) -> bool {
 }
 
 pub fn titled_for_export(doc: &vectorcraft_doc::Document, path: Option<&str>, format: &str) -> Option<vectorcraft_doc::Document> {
-    let path = path.filter(|_| !has_own_title(doc) && !matches!(format, "vectorcraft" | "template" | "ai"))?;
+    let path = path.filter(|_| !has_own_title(doc) && !matches!(format, "stibnitevector" | "template" | "ai"))?;
     let mut d = doc.clone();
     d.title = file_stem(path);
     // A File Info title that is no title of its own (blank, or an Untitled-N name) would hide it.

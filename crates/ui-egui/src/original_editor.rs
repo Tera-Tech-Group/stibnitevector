@@ -176,7 +176,7 @@ mod tests {
 
     /// An application the platform accepts: an `.app` folder, an `.exe` file, or an executable file.
     fn editor(name: &str) -> String {
-        let dir = std::env::temp_dir().join(format!("vectorcraft-editor-{name}-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("stibnitevector-editor-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         let path = if cfg!(target_os = "macos") {
@@ -195,7 +195,7 @@ mod tests {
 
     /// An existing file that is not an application.
     fn not_an_application(name: &str) -> String {
-        let p = std::env::temp_dir().join(format!("vectorcraft-editor-{name}-{}.txt", std::process::id()));
+        let p = std::env::temp_dir().join(format!("stibnitevector-editor-{name}-{}.txt", std::process::id()));
         std::fs::write(&p, b"text").unwrap();
         p.to_string_lossy().into_owned()
     }
@@ -338,7 +338,7 @@ mod tests {
             Ok(true)
         }));
         // The chosen application is gone: only absence falls through.
-        app.original_editor.choice.path = Some(std::env::temp_dir().join("vectorcraft-no-such-editor").to_string_lossy().into_owned());
+        app.original_editor.choice.path = Some(std::env::temp_dir().join("stibnitevector-no-such-editor").to_string_lossy().into_owned());
         commit(&mut app);
         crate::io::open_original(&mut app, "/Art/a b.png").unwrap();
         app.session.prefs.edit_original_system_defaults = false;

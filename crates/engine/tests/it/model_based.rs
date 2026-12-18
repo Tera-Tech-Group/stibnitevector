@@ -262,7 +262,7 @@ fn save_open_via_commands_roundtrips() {
 #[test]
 fn serialize_all_formats_on_rich_doc() {
     let mut s = fixtures::rich_session();
-    for f in ["vectorcraft", "svg", "pdf", "png"] {
+    for f in ["stibnitevector", "svg", "pdf", "png"] {
         let v = exec(&mut s, "document.serialize", json!({"format": f}));
         assert!(v.get("dataBase64").or(v.get("text")).is_some(), "{f}: {v}");
     }

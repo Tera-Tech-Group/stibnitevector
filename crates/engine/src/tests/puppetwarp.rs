@@ -287,7 +287,7 @@ fn pins_are_never_saved() {
     s.select_tool("puppetWarp", ViewInfo::default()).unwrap();
     click(&mut s, 250.0, 150.0);
     assert!(s.doc().unwrap().doc.puppet.is_some());
-    let r = s.execute("document.serialize", &json!({"format": "vectorcraft"})).unwrap();
+    let r = s.execute("document.serialize", &json!({"format": "stibnitevector"})).unwrap();
     let data = r["dataBase64"].as_str().unwrap().to_string();
     s.execute("document.open", &json!({"name": "pins.vectorcraft", "dataBase64": data})).unwrap();
     let st = s.doc().unwrap();

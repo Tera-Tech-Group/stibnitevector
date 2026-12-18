@@ -60,7 +60,7 @@ fn export_tool_lists_engine_formats_and_options() {
     assert_eq!(
         props["format"]["enum"],
         json!([
-            "vectorcraft",
+            "stibnitevector",
             "svg",
             "svgz",
             "pdf",
@@ -160,7 +160,7 @@ fn exporting_native_keeps_the_document_path() {
     h.call("app.save", json!({"path": doc})).unwrap();
     let copy = tmp(&dir, "copy.vectorcraft");
     let r = text(&call_tool(&mut h, "export", &json!({"path": copy})));
-    assert_eq!(r["format"], "vectorcraft");
+    assert_eq!(r["format"], "stibnitevector");
     assert_eq!(h.session.doc().unwrap().path.as_deref(), Some(doc.as_str()));
     // PDF range through the tool: one page.
     let pdf = text(&call_tool(&mut h, "export", &json!({"format": "pdf", "range": "2"})));
@@ -180,7 +180,7 @@ fn saved_with(h: &mut Headless, dir: &TempFolder, name: &str, mut args: Value) -
     let path = tmp(dir, name);
     args["path"] = json!(path);
     let r = text(&call_tool(h, "save_file", &args));
-    assert_eq!(r["format"], "vectorcraft", "{r}");
+    assert_eq!(r["format"], "stibnitevector", "{r}");
     std::fs::read(&path).unwrap()
 }
 

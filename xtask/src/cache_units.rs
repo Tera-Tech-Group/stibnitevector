@@ -217,7 +217,7 @@ mod tests {
     #[test]
     fn a_recorded_build_takes_no_separator() {
         // A program that does not exist: the check comes before anything is spawned.
-        let mut c = Command::new("vectorcraft-no-such-cargo");
+        let mut c = Command::new("stibnitevector-no-such-cargo");
         c.args(["clippy", "--", "-D", "warnings"]);
         let file = std::env::temp_dir().join(format!("xtask-cache-units-separator-{}.jsonl", std::process::id()));
         let err = run_recorded(c, "cargo clippy -- -D warnings", &file).unwrap_err();

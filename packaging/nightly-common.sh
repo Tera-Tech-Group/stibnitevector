@@ -38,7 +38,7 @@ nightly_compile_gui() {
   nightly_refuse_signing_env
   # VECTORCRAFT_EMBED_FONTS: the nightly GUI compiles its fonts in and has no font folder.
   (cd "$ROOT" && VECTORCRAFT_OVERRIDE_VERSION="$VERSION" VECTORCRAFT_EMBED_FONTS=1 cargo build --profile nightly --locked -p vectorcraft --target "$NIGHTLY_RUST_TARGET")
-  NIGHTLY_GUI="$CARGO_TARGET_DIR/$NIGHTLY_RUST_TARGET/nightly/vectorcraft"
+  NIGHTLY_GUI="$CARGO_TARGET_DIR/$NIGHTLY_RUST_TARGET/nightly/stibnitevector"
   [[ -f "$NIGHTLY_GUI" && ! -L "$NIGHTLY_GUI" ]] || nightly_die 'the owned GUI build did not produce a regular executable'
   [[ "$(git -C "$ROOT" rev-parse HEAD)" == "$VECTORCRAFT_BUILD_SHA" && -z "$(git -C "$ROOT" status --porcelain)" ]] || nightly_die 'source changed during the build'
 }
@@ -48,8 +48,8 @@ nightly_build_gui() {
   local actual
   actual="$("$NIGHTLY_GUI" --version)" || nightly_die 'side-effect-free nightly version verification failed'
   # Exactly what the flavor prints for a nightly build (apps/vectorcraft: build_flavor::version):
-  # a stable build prints "vectorcraft <cargo version>", which is never the prepared identity.
-  [[ "$actual" == "VectorCraft $VERSION (nightly-v1)" ]] || nightly_die "the built version/flavor is not the prepared identity (got: $actual)"
+  # a stable build prints "stibnitevector <cargo version>", which is never the prepared identity.
+  [[ "$actual" == "StibniteVector $VERSION (nightly-v1)" ]] || nightly_die "the built version/flavor is not the prepared identity (got: $actual)"
   [[ "$(git -C "$ROOT" rev-parse HEAD)" == "$VECTORCRAFT_BUILD_SHA" && -z "$(git -C "$ROOT" status --porcelain)" ]] || nightly_die 'source changed during the version query'
 }
 

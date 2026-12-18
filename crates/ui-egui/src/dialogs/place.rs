@@ -171,7 +171,9 @@ pub(crate) fn link_tip(documents: bool, others: bool) -> String {
         (true, true) => {
             vec![
                 tl!("Images: link to the file instead of only embedding it."),
-                tl!("Documents (VectorCraft, PDF, .ai, EPS): on, one locked object updated when the file changes; off, an editable copy of the art."),
+                tl!(
+                    "Documents (StibniteVector, PDF, .ai, EPS): on, one locked object updated when the file changes; off, an editable copy of the art."
+                ),
             ]
         }
         _ => vec![tl!("Keep a link to an image file instead of only embedding it")],

@@ -143,7 +143,7 @@ pub fn unreadable(bytes: &[u8]) -> Option<String> {
         }
     };
     Some(format!(
-        "this drawing is {named}, a DWG version VectorCraft can't read: save it from the CAD app as a DXF, or as a DWG from R10 to 2018, and open that"
+        "this drawing is {named}, a DWG version StibniteVector can't read: save it from the CAD app as a DXF, or as a DWG from R10 to 2018, and open that"
     ))
 }
 
@@ -326,8 +326,8 @@ pub fn left_out_warning(left_out: &craft_dwg::Unwritten, files: usize) -> Option
 /// craft-dwg's message or note on reading a DWG, in VectorCraft's words.
 fn worded(message: &str) -> String {
     message
-        .replace("accepted by this bridge", "VectorCraft opens")
-        .replace("types this bridge can't preserve", "types VectorCraft can't read")
+        .replace("accepted by this bridge", "StibniteVector opens")
+        .replace("types this bridge can't preserve", "types StibniteVector can't read")
         .replace("; saving over the original file would lose them", "")
 }
 
@@ -433,9 +433,9 @@ mod tests {
     #[test]
     fn messages_name_what_vectorcraft_does() {
         let m = worded("DWG: the file is 9.9 MB, larger than the 1.0 MB accepted by this bridge");
-        assert_eq!(m, "DWG: the file is 9.9 MB, larger than the 1.0 MB VectorCraft opens");
+        assert_eq!(m, "DWG: the file is 9.9 MB, larger than the 1.0 MB StibniteVector opens");
         let n = worded("DWG: 2 objects of types this bridge can't preserve were left out (X × 2); saving over the original file would lose them");
-        assert_eq!(n, "DWG: 2 objects of types VectorCraft can't read were left out (X × 2)");
+        assert_eq!(n, "DWG: 2 objects of types StibniteVector can't read were left out (X × 2)");
     }
 
     #[test]

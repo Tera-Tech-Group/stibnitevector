@@ -1243,7 +1243,7 @@ fn copies_left_behind_go_when_their_document_is_saved_reverted_or_closed() {
     let _ = std::fs::remove_dir_all(&base);
     let dir = base.join("recovery");
     let path = base.join("doc.vectorcraft").to_string_lossy().to_string();
-    let left = |area: &str| std::fs::read_dir(dir.join(area)).unwrap().flatten().any(|e| e.path().extension().is_some_and(|x| x == "vectorcraft"));
+    let left = |area: &str| std::fs::read_dir(dir.join(area)).unwrap().flatten().any(|e| e.path().extension().is_some_and(|x| x == "stibnitevector"));
     for how in ["save", "revert", "close", "quit"] {
         let (mut a, _) = saved_in(&dir);
         a.execute("document.save", &json!({"path": path})).unwrap();
@@ -1933,7 +1933,7 @@ fn copies_from_before_images_were_kept_apart_still_restore() {
     let images = images_of(&s);
     drop(s);
     store.write("1-1/Old-1.vectorcraft", &vectorcraft_format::save_file(&d)).unwrap();
-    store.write("1-1/Old-1.json", br#"{"title": "Old", "format": "vectorcraft", "saved": 5}"#).unwrap();
+    store.write("1-1/Old-1.json", br#"{"title": "Old", "format": "stibnitevector", "saved": 5}"#).unwrap();
     let mut s = relaunch(&store);
     assert_eq!(restored(s.execute("file.recovery.restore", &json!({})).unwrap()), 1);
     assert_eq!(images_of(&s), images);

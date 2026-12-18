@@ -560,7 +560,7 @@ fn isolation_keeps_a_confirmed_delete_to_the_rows_listed() {
 fn delete_selection_approval_does_not_remove_restored_layer_art() {
     let (app, [_, sub, _, _, art, _]) = nested();
     let mut app = crate::testing::windowed(app);
-    let file = std::env::temp_dir().join(format!("vectorcraft-layer-delete-revert-{}.vectorcraft", std::process::id()));
+    let file = std::env::temp_dir().join(format!("stibnitevector-layer-delete-revert-{}.vectorcraft", std::process::id()));
     app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|err| err.to_string())));
     app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|err| err.to_string())));
     app.run("file.saveAs", json!({"path": file.to_string_lossy()})).unwrap();

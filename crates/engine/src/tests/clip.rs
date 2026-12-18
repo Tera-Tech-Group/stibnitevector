@@ -433,7 +433,7 @@ fn release_keeps_clip_groups_it_did_not_make_as_plain_groups() {
 fn a_new_group_mask_and_its_release_survive_saving_and_opening() {
     let mut s = session();
     let (art, mask, _, g) = group_mask(&mut s, 40.0);
-    let saved = s.execute("document.export", &json!({"format": "vectorcraft"})).unwrap()["dataBase64"].clone();
+    let saved = s.execute("document.export", &json!({"format": "stibnitevector"})).unwrap()["dataBase64"].clone();
     let mut o = Session::new();
     o.execute("document.open", &json!({"name": "mask.vectorcraft", "dataBase64": saved})).unwrap();
     let r = render(&o);

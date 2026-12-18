@@ -292,7 +292,7 @@ struct Linked(std::path::PathBuf);
 
 impl Linked {
     fn new(tag: &str) -> Self {
-        let dir = std::env::temp_dir().join(format!("vectorcraft-dxfimage-{tag}-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("stibnitevector-dxfimage-{tag}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(dir.join("img")).unwrap();
         let img = craft_image_codecs::Image::from_raw(

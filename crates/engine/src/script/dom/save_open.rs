@@ -1247,7 +1247,7 @@ const SAVES_SOME_ARTBOARDS: &str =
 /// file embeds the whole document in its main file, so its `artboardRange` never omits an artboard
 /// from what reopens.
 fn picks_artboards(st: &crate::doc_state::DocState) -> bool {
-    if matches!(st.format, "eps" | "vectorcraft" | "template") {
+    if matches!(st.format, "eps" | "stibnitevector" | "template") {
         return false;
     }
     let options = Value::Object(crate::cmd::fileio::remembered_save_options(st));

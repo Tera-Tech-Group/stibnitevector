@@ -56,7 +56,7 @@ fn compressed_saves_open_by_their_content() {
     // Recognised by its content, whatever the name says.
     for name in ["a.vectorcraft", "a.drawcraft", "a.svgz", "a.bin"] {
         let r = open(&mut s, name, &packed);
-        assert_eq!(r["format"], "vectorcraft", "{name}");
+        assert_eq!(r["format"], "stibnitevector", "{name}");
         assert_eq!(s.doc().unwrap().doc.node_count(), 2);
     }
 }
@@ -72,7 +72,7 @@ fn use_compression_preference_sets_the_default() {
     assert!(s.execute("document.save", &json!({"version": 2, "compress": true})).is_err());
     assert!(is_compressed(&bytes_of(&s.execute("file.saveAsTemplate", &json!({})).unwrap())));
     // Exports write what they're told.
-    let r = s.execute("document.serialize", &json!({"format": "vectorcraft"})).unwrap();
+    let r = s.execute("document.serialize", &json!({"format": "stibnitevector"})).unwrap();
     assert!(!is_compressed(&bytes_of(&r)));
 }
 
@@ -90,7 +90,7 @@ fn saves_for_older_versions() {
         assert!(s.execute("document.save", &bad).is_err(), "{bad}");
     }
     let formats = s.execute("document.formats", &json!({})).unwrap();
-    let native = formats["formats"].as_array().unwrap().iter().find(|f| f["id"] == "vectorcraft").unwrap();
+    let native = formats["formats"].as_array().unwrap().iter().find(|f| f["id"] == "stibnitevector").unwrap();
     for o in ["compress", "version", "preview"] {
         assert!(native["options"].get(o).is_some(), "{o} documented");
     }
@@ -134,7 +134,7 @@ fn preview_is_at_most_1024_pixels() {
 #[test]
 fn a_save_embeds_the_preview_unless_told_not_to() {
     let mut s = session();
-    let options = s.execute("file.formatOptions", &json!({"format": "vectorcraft"})).unwrap();
+    let options = s.execute("file.formatOptions", &json!({"format": "stibnitevector"})).unwrap();
     assert_eq!((&options["options"]["preview"]["default"], &options["options"]["preview"]["value"]), (&json!(true), &json!(true)));
     let by_default = saved(&mut s, json!({}));
     assert!(vectorcraft_format::preview(&by_default).is_some(), "a save without options embeds it");
@@ -145,9 +145,9 @@ fn a_save_embeds_the_preview_unless_told_not_to() {
     assert!(without.len() < by_default.len(), "{} bytes against {}", without.len(), by_default.len());
     let other = saved(&mut s, json!({"useRememberedOptions": false}));
     assert!(vectorcraft_format::preview(&other).is_some(), "the format default");
-    let serialized = bytes_of(&s.execute("document.serialize", &json!({"format": "vectorcraft"})).unwrap());
+    let serialized = bytes_of(&s.execute("document.serialize", &json!({"format": "stibnitevector"})).unwrap());
     assert!(vectorcraft_format::preview(&serialized).is_some(), "the encoder's default too");
-    let bare = bytes_of(&s.execute("document.serialize", &json!({"format": "vectorcraft", "preview": false})).unwrap());
+    let bare = bytes_of(&s.execute("document.serialize", &json!({"format": "stibnitevector", "preview": false})).unwrap());
     assert!(vectorcraft_format::preview(&bare).is_none());
     for bad in [json!({"preview": "yes"}), json!({"preview": 1})] {
         assert!(s.execute("document.save", &bad).is_err(), "{bad}");
@@ -167,7 +167,7 @@ fn a_remembered_preview_choice_is_kept() {
     assert!(vectorcraft_format::preview(&std::fs::read(&path).unwrap()).is_none(), "so does a Save given other options");
     // A new document starts from the last native save's choice.
     s.execute("file.new", &json!({"width": 100, "height": 100})).unwrap();
-    let options = s.execute("file.formatOptions", &json!({"format": "vectorcraft"})).unwrap();
+    let options = s.execute("file.formatOptions", &json!({"format": "stibnitevector"})).unwrap();
     assert_eq!(options["options"]["preview"]["value"], false);
     assert!(vectorcraft_format::preview(&saved(&mut s, json!({}))).is_none(), "and saves as it shows");
     assert!(vectorcraft_format::preview(&saved(&mut s, json!({"useRememberedOptions": false}))).is_some(), "unless told to use the defaults");
@@ -354,7 +354,7 @@ fn a_version_1_documents_twist_turns_as_it_was_saved() {
     d.insert(Some(l), 0, Node::path(id, right.clone(), a)).unwrap();
     let mut j = json_of(&vectorcraft_format::save(&d, false));
     j["document"]["version"] = json!(1);
-    j["generator"] = json!("VectorCraft 0.20.0");
+    j["generator"] = json!("StibniteVector 0.20.0");
     let mut s = Session::new();
     open(&mut s, "old.vectorcraft", &serde_json::to_vec(&j).unwrap());
     let doc = &s.doc().unwrap().doc;

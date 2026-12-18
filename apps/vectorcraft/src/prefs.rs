@@ -14,10 +14,9 @@ use super::{VectorcraftApp, prefs_dir};
 /// The file the settings were kept in before `config.toml`.
 const LEGACY_FILE: &str = "ui.json";
 
-/// The DrawCraft folder (the project's former name), read once if there are no VectorCraft
-/// preferences yet, so settings survive the rename.
+/// StibniteVector does not import VectorCraft, DrawCraft, or any other upstream profile.
 fn legacy_dir() -> Option<PathBuf> {
-    prefs_dir::profile::prefs_dir(true)
+    None
 }
 
 /// Parses the one `ui.json` slot of a legacy import: its bytes, or why it could not be read.
@@ -34,14 +33,14 @@ pub(crate) fn log_dir() -> Option<PathBuf> {
     Some(prefs_dir::prefs_dir()?.join("logs"))
 }
 
-/// Runs without preferences (`VECTORCRAFT_NO_PREFS`, agents' test runs) neither read nor write them.
+/// Runs without preferences (`STIBNITEVECTOR_NO_PREFS`, agents' test runs) neither read nor write them.
 pub(crate) fn prefs_enabled() -> bool {
-    std::env::var_os("VECTORCRAFT_NO_PREFS").is_none()
+    std::env::var_os("STIBNITEVECTOR_NO_PREFS").is_none()
 }
 
 /// The saved window placement (the framework's `window.json`) of a launch without a nightly
 /// profile: beside `config.toml` in `profile.rs`'s folder, so a portable copy keeps it in its
-/// `VectorCraftData` folder. A run without preferences keeps it in memory.
+/// `StibniteVectorData` folder. A run without preferences keeps it in memory.
 pub(crate) fn placement_store() -> Store {
     let dir = prefs_dir::prefs_dir().filter(|_| prefs_enabled());
     let old = dir.as_deref().and_then(|dir| old_placement_file(dir, prefs_dir::profile::selected_platform_prefs_dir().as_deref()));
@@ -50,10 +49,10 @@ pub(crate) fn placement_store() -> Store {
 
 /// Where earlier builds kept the window placement of the platform's settings folder `dir`: in a
 /// `vectorcraft` folder in the same parent. `platform` is that folder only when this launch selected
-/// it, so `None` for any other folder (portable, `VECTORCRAFT_CONFIG_DIR`, even one naming the same
+/// it, so `None` for any other folder (portable, `STIBNITEVECTOR_CONFIG_DIR`, even one naming the same
 /// path), whose placement was already kept in it, and when the two names are one folder (Linux).
 fn old_placement_file(dir: &Path, platform: Option<&Path>) -> Option<PathBuf> {
-    let old = dir.with_file_name("vectorcraft");
+    let old = dir.with_file_name("stibnitevector");
     (platform == Some(dir) && old != dir).then(|| old.join(PLACEMENT_FILE))
 }
 
@@ -124,7 +123,7 @@ impl Unsaved {
     pub(crate) fn new(report: &LoadReport) -> Self {
         let message = report.read_only.as_ref().map(|why| match why {
             ReadOnlyReason::NewerSchema { .. } => {
-                "A newer version of VectorCraft saved these preferences, so changes to them are not saved".to_string()
+                "A newer version of StibniteVector saved these preferences, so changes to them are not saved".to_string()
             }
             why => Self::because(&why.to_string()),
         });
@@ -1096,7 +1095,7 @@ mod tests {
     }
 
     /// The window placement is kept in the preferences folder it is given, a portable copy's
-    /// `VectorCraftData` included, and not in the platform's settings folder (#11249).
+    /// `StibniteVectorData` included, and not in the platform's settings folder (#11249).
     #[test]
     fn the_window_placement_is_kept_in_the_preferences_folder() {
         let dir = temp();
@@ -1119,14 +1118,17 @@ mod tests {
     }
 
     /// Only the platform's own settings folder looks for an earlier build's placement, beside it in
-    /// `vectorcraft`; a portable or `VECTORCRAFT_CONFIG_DIR` folder does not, even one named `VectorCraft`.
+    /// `vectorcraft`; a portable or `STIBNITEVECTOR_CONFIG_DIR` folder does not, even one named `VectorCraft`.
     #[test]
     fn only_the_platform_folder_looks_for_the_old_placement() {
-        let platform = Path::new("/home/Application Support/VectorCraft");
-        assert_eq!(old_placement_file(platform, Some(platform)), Some(PathBuf::from("/home/Application Support/vectorcraft").join(PLACEMENT_FILE)));
-        let chosen = Path::new("/elsewhere/VectorCraft");
+        let platform = Path::new("/home/Application Support/StibniteVector");
+        assert_eq!(
+            old_placement_file(platform, Some(platform)),
+            Some(PathBuf::from("/home/Application Support/stibnitevector").join(PLACEMENT_FILE))
+        );
+        let chosen = Path::new("/elsewhere/StibniteVector");
         assert_eq!(old_placement_file(chosen, Some(platform)), None);
-        let linux = Path::new("/home/.config/vectorcraft");
+        let linux = Path::new("/home/.config/stibnitevector");
         assert_eq!(old_placement_file(linux, Some(linux)), None, "one folder");
     }
 
@@ -1139,7 +1141,7 @@ mod tests {
         let mut earlier = Store::at(&old);
         earlier.set(craft::window::restore::MAIN, &placed());
         earlier.save().unwrap();
-        let prefs = dir.path().join("VectorCraft");
+        let prefs = dir.path().join("StibniteVector");
         let mut store = placement_store_in(Some(prefs.clone()), Some(old));
         assert_eq!(store.get(craft::window::restore::MAIN), Some(placed()));
         assert!(store.save().unwrap(), "the taken placement is written to the preferences folder");
@@ -1154,7 +1156,7 @@ mod tests {
         let mut earlier = Store::at(&old);
         earlier.set(craft::window::restore::MAIN, &placed());
         earlier.save().unwrap();
-        let prefs = dir.path().join("VectorCraft");
+        let prefs = dir.path().join("StibniteVector");
         let mut saved = placement_store_in(Some(prefs.clone()), None);
         let mine = craft::behavior::placement::Placement::new([800.0, 600.0], 2.0);
         saved.set(craft::window::restore::MAIN, &mine);

@@ -84,7 +84,7 @@ impl ThumbSource<PaneKey> for PaneSource {
 /// The thumbnails the panes' pictures live in.
 fn thumbnails(ctx: &egui::Context) -> Thumbnails<PaneKey> {
     let max_side = ctx.input(|i| i.max_texture_side) as u32;
-    Thumbnails::in_context(ctx, "vectorcraft.panes", ThumbnailOptions::new().max_side(max_side))
+    Thumbnails::in_context(ctx, "stibnitevector.panes", ThumbnailOptions::new().max_side(max_side))
 }
 
 /// The windows' pane state of the tiled and floating windows other than the current one.

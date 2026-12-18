@@ -74,7 +74,7 @@ commands:
                   show where test corpora live; --download fetches PngSuite into corpus/pngsuite,
                   --affinity the pinned public Affinity documents into corpus/affinity, --scripts
                   the pinned public scripts of xtask/script-corpus.txt into corpus/scripts
-  bundle          build dist/VectorCraft.app (macOS) with assets/app-icon/vectorcraft.icns
+  bundle          build dist/StibniteVector.app (macOS) with assets/app-icon/stibnitevector.icns
   font-folder [--packaged] <dest> [<program>...]
                   write the font folder desktop packages install beside the program into <dest>:
                   the assets/fonts faces other than Source Sans 3 Regular, and the faces of the
@@ -867,7 +867,7 @@ fn run_steps(steps: &[Step]) -> Result<(), String> {
 fn font_folder_tests_commands() -> [(Command, String); 3] {
     let tests: [&[&str]; 3] = [
         &["test", "-p", "vectorcraft-text", "--lib"],
-        &["test", "-p", "vectorcraft-cli", "--test", "it", "cli::a_missing_font_folder_is_reported"],
+        &["test", "-p", "stibnitevector-cli", "--test", "it", "cli::a_missing_font_folder_is_reported"],
         &["test", "-p", "vectorcraft-pdf", "--lib", "tests::realtext::japanese_and_arabic_type_is_written_in_the_craft_fonts_faces"],
     ];
     tests.map(|args| {
@@ -1331,7 +1331,7 @@ mod tests {
         let [(text, _), (cli, _), (pdf, _)] = font_folder_tests_commands();
         assert_eq!(text.get_args().collect::<Vec<_>>(), ["test", "-p", "vectorcraft-text", "--lib"]);
         let cli_args = cli.get_args().collect::<Vec<_>>();
-        assert_eq!(cli_args, ["test", "-p", "vectorcraft-cli", "--test", "it", "cli::a_missing_font_folder_is_reported"]);
+        assert_eq!(cli_args, ["test", "-p", "stibnitevector-cli", "--test", "it", "cli::a_missing_font_folder_is_reported"]);
         let pdf_args = pdf.get_args().collect::<Vec<_>>();
         assert_eq!(
             pdf_args,

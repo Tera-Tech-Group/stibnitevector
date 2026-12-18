@@ -116,7 +116,7 @@ fn a_formats_rows_and_routing() {
     assert_eq!((save_as(&mut app, "file.saveAs").as_deref(), dialog(&mut app).text("path")), (Some("svgOptions"), Some("art.svg")));
     // The save panel offers every save format, the document's own first.
     let labels: Vec<String> = picks.borrow()[0].filters.iter().map(|f| f.name.clone()).collect();
-    assert_eq!(labels, ["VectorCraft", "VectorCraft Template", "PDF", "SVG", "SVG Compressed", "PDF-compatible .ai", "EPS"]);
+    assert_eq!(labels, ["StibniteVector", "StibniteVector Template", "PDF", "SVG", "SVG Compressed", "PDF-compatible .ai", "EPS"]);
     assert_eq!(picks.borrow()[0].file_name.as_deref(), Some("Untitled-1.vectorcraft"));
     assert!(written.borrow().is_empty(), "nothing is written before OK");
     // The Font menu holds its entries' ids.
@@ -139,7 +139,7 @@ fn a_formats_rows_and_routing() {
         ("ai", false, &["aiVersion", "separateArtboards"], &["precision"]),
         ("ai", true, &["aiVersion", "transparentImages", "hiddenObjects", "outlineText"], &["editingData"]),
         ("ait", false, &["pdfCompatible"], &["aiVersion"]),
-        ("vectorcraft", false, &["version", "compress"], &["precision"]),
+        ("stibnitevector", false, &["version", "compress"], &["precision"]),
         ("template", false, &["version", "compress"], &["precision"]),
         ("eps", false, &["useArtboards", "all", "range", "previewFormat", "level"], &["selectedOnly", "precision"]),
     ];
@@ -290,7 +290,7 @@ fn save_a_copy_and_template_suggest_their_names() {
     assert_eq!(pick.file_name.as_deref(), Some("Untitled-1 template.vctemplate"));
     assert_eq!(pick.directory.as_deref(), Some(folder.as_path()));
     let filters =
-        PickRequest::save("template").filter("VectorCraft Template", &["vctemplate"]).filter("PDF-compatible .ait template", &["ait"]).filters;
+        PickRequest::save("template").filter("StibniteVector Template", &["vctemplate"]).filter("PDF-compatible .ait template", &["ait"]).filters;
     assert_eq!(pick.filters, filters);
     assert_eq!(written.borrow()[1].0, "copy.vctemplate", "the picked name, its extension replaced with the template's");
 }
@@ -358,8 +358,8 @@ fn web_save_as_names_the_file_and_picks_the_format() {
     let (mut app, written) = web();
     save_as(&mut app, "file.saveAs");
     let d = dialog(&mut app);
-    assert_eq!((d.text("path"), d.text("format")), (Some("Untitled-1.vectorcraft"), Some("vectorcraft")));
-    assert_eq!(heading(true, "file.saveAs", false, "vectorcraft"), "Save As");
+    assert_eq!((d.text("path"), d.text("format")), (Some("Untitled-1.vectorcraft"), Some("stibnitevector")));
+    assert_eq!(heading(true, "file.saveAs", false, "stibnitevector"), "Save As");
     assert!(d.contains("version"));
     frame(&mut app);
     set(&mut app, "format", json!("pdf"));
@@ -574,7 +574,7 @@ fn a_suggested_name_in_another_format_is_checked_again() {
     page_takes(&mut app, &page, "taken.svg", index);
     let taken = app.session.documents().iter().find(|st| st.path.as_deref() == Some("taken.svg")).unwrap().uid;
     app.session.document_mut(taken).unwrap().path = Some("figure-2.vectorcraft".into());
-    set(&mut app, "format", json!("vectorcraft"));
+    set(&mut app, "format", json!("stibnitevector"));
     frame(&mut app);
     assert_eq!(dialog(&mut app).text("path"), Some("figure-2.vectorcraft"), "the name follows the format");
     ok(&mut app);
@@ -597,7 +597,7 @@ fn a_suggested_name_a_longer_extension_pushes_past_the_limit_is_refitted() {
     frame(&mut app);
     let suggested = dialog(&mut app).text("path").unwrap().to_string();
     assert_eq!(suggested.chars().count(), 255);
-    set(&mut app, "format", json!("vectorcraft"));
+    set(&mut app, "format", json!("stibnitevector"));
     frame(&mut app);
     assert!(dialog(&mut app).text("path").unwrap().chars().count() > 255, "the extension made it longer");
     ok(&mut app);
@@ -650,7 +650,7 @@ fn an_in_place_web_save_checks_separate_native_artboard_filenames_before_writing
     app.session.document_mut(owner).unwrap().path = Some("drafts/figure-Back.vectorcraft".into());
     let st = app.session.doc_mut().unwrap();
     st.path = Some("figure.vectorcraft".into());
-    st.format = "vectorcraft";
+    st.format = "stibnitevector";
     let params = json!({"options": {"separateArtboards": true}});
     let result = app.run("file.save", params.clone());
     assert!(written.borrow().is_empty(), "the master file must not be written before checking its siblings");
@@ -673,7 +673,7 @@ fn an_automatic_host_save_checks_companions_of_other_open_documents() {
     let owner = app.session.active_index().unwrap();
     let st = app.session.doc_mut().unwrap();
     st.path = Some("figure.vectorcraft".into());
-    st.format = "vectorcraft";
+    st.format = "stibnitevector";
     app.run("artboard.new", json!({"x": 200, "y": 0, "width": 100, "height": 80, "name": "Back-Detail"})).unwrap();
     for _ in 0..2 {
         written.borrow_mut().clear();
@@ -684,7 +684,7 @@ fn an_automatic_host_save_checks_companions_of_other_open_documents() {
     host_opens(&mut app, &page, "other.svg", HOSTED_SVG);
     let st = app.session.doc_mut().unwrap();
     st.path = Some("figure-Back.vectorcraft".into());
-    st.format = "vectorcraft";
+    st.format = "stibnitevector";
     app.run("artboard.new", json!({"x": 200, "y": 0, "width": 100, "height": 80, "name": "Detail"})).unwrap();
     written.borrow_mut().clear();
     let result = app.run("file.save", params.clone());
@@ -727,7 +727,7 @@ fn a_browser_download_accepts_a_companion_name_longer_than_the_host_limit() {
     app.services.page_inbox = Some(crate::services::Inbox::default());
     let st = app.session.doc_mut().unwrap();
     st.path = Some("figure.vectorcraft".into());
-    st.format = "vectorcraft";
+    st.format = "stibnitevector";
     let board = "é".repeat(245);
     app.run("artboard.new", json!({"x": 200, "y": 0, "width": 100, "height": 80, "name": board})).unwrap();
     let params = json!({"options": {"separateArtboards": true}});
@@ -1251,7 +1251,7 @@ fn a_native_save_options_draft_cannot_redirect_its_path_to_another_drawing() {
 fn native_version_is_a_menu_of_the_versions_vectorcraft_writes() {
     let listed: Vec<u32> = NATIVE_VERSIONS.iter().map(|(n, _)| *n).collect();
     let writable: Vec<u32> = (vectorcraft_format::MIN_VERSION..=vectorcraft_format::VERSION).rev().collect();
-    assert_eq!(listed, writable, "every version VectorCraft writes, newest first");
+    assert_eq!(listed, writable, "every version StibniteVector writes, newest first");
     let (mut app, written, _) = desktop("art.vectorcraft");
     assert_eq!(save_as(&mut app, "file.saveAs").as_deref(), Some(KIND));
     assert_eq!(native_version_of(&dialog(&mut app)), vectorcraft_format::VERSION);

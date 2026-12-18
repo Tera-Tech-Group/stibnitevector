@@ -674,7 +674,7 @@ impl DocState {
             transparency_grid,
             show_missing_links: false,
             missing_link_markers: None,
-            format: "vectorcraft",
+            format: "stibnitevector",
             svg_open_sizing: vectorcraft_svg::ImportSizing::Legacy,
             svg_open_restored: false,
             svg_open_physical: false,

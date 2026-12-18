@@ -177,7 +177,7 @@ pub fn open(app: &mut VectorcraftApp) -> Result<Value, String> {
 }
 
 /// Makes the ticked styles of the selection: off the UI thread where it can; on the web, one part
-/// a frame; else (unit tests, `VECTORCRAFT_SYNC_OPEN`) at once.
+/// a frame; else (unit tests, `STIBNITEVECTOR_SYNC_OPEN`) at once.
 pub fn generate(app: &mut VectorcraftApp) -> Result<(), String> {
     let p = params(app);
     let frames = cfg!(target_arch = "wasm32") || app.concept_runs.by_frames;
@@ -212,7 +212,7 @@ fn spawn(run: ConceptRun, token: &CancelToken, steps: &Arc<[AtomicU64; 2]>) -> R
     let stop = token.clone();
     let counts = Arc::clone(steps);
     std::thread::Builder::new()
-        .name("vectorcraft-concept".into())
+        .name("stibnitevector-concept".into())
         .spawn(move || {
             let [done_now, total_now] = &*counts;
             let report = |done: u64, total: u64| {

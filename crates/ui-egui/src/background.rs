@@ -355,7 +355,7 @@ fn start(
         let scope = ScopeHandle::capture();
         bg.lane.push(
             &*jobs,
-            "vectorcraft-save",
+            "stibnitevector-save",
             Box::new(move |lane| {
                 let r = scope
                     .run(|| vectorcraft_engine::guard::catch_panic(|| work(&mut |p: &str, b: &[u8]| write(p, b))))

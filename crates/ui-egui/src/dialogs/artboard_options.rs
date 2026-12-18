@@ -1299,7 +1299,7 @@ mod tests {
 
     #[test]
     fn artboard_options_refuses_a_stale_draft_after_confirmed_revert() {
-        let file = std::env::temp_dir().join(format!("vectorcraft-artboard-options-revert-{}.vectorcraft", std::process::id()));
+        let file = std::env::temp_dir().join(format!("stibnitevector-artboard-options-revert-{}.vectorcraft", std::process::id()));
         let path = file.to_string_lossy();
         let mut app = app();
         app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|err| err.to_string())));

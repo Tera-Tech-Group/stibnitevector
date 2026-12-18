@@ -2,7 +2,7 @@
 
 > **Last reviewed:** 2026-10-10 · **Last updated:** 2026-10-13 · **Change:** minor (shared PDF reader and writer; app output policy and editable-import adapter retained; verified PngSuite downloads, #1729; synthetic control-input budgets, #1709; desktop printing uses craft-print) · **Target:** Adobe Illustrator 2026 (30.x)
 
-How VectorCraft is built today. The design rationale lives in the local, gitignored `plan/architecture.md`;
+How StibniteVector is built today. The design rationale lives in the local, gitignored `plan/architecture.md`;
 this file describes what is committed. Day-to-day rules (clean-room, never crash, quality gates) are in
 [`AGENTS.md`](../AGENTS.md) and [development.md](development.md).
 
@@ -72,14 +72,14 @@ See [pdf-backend.md](pdf-backend.md).
   injection and screenshots ([control-protocol.md](control-protocol.md)). Synthetic gestures are validated
   before queue mutation; the pending input queue is capped, and control requests yield after a bounded
   batch per frame (#1709).
-- **MCP:** `vectorcraft-cli mcp`, attached to a running app or headless ([mcp.md](mcp.md)).
+- **MCP:** `stibnitevector-cli mcp`, attached to a running app or headless ([mcp.md](mcp.md)).
 - **Sandboxing:** `--automation-read-root` / `--automation-write-root` confine what agents read and write.
 
 ## Robustness
 
 No panics in shipped code (workspace clippy lints ban `unwrap`, `expect`, `panic!` and friends outside tests);
 `vectorcraft_engine::guard` catches a panic at every entry point and rolls the document back; Data Recovery
-saves copies in the background. See [development.md](development.md#robustness-vectorcraft-never-crashes).
+saves copies in the background. See [development.md](development.md#robustness-stibnitevector-never-crashes).
 
 ## Corpus fetching
 

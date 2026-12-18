@@ -28,7 +28,7 @@ pub fn set_usable_cores(n: Option<usize>) {
 pub const MAX_THREADS: u16 = 64;
 
 /// Rasterizer worker threads: 0 on wasm; otherwise the count the app set, up to [`MAX_THREADS`], or
-/// when it set none, [`automatic_default_threads`]: the count `VECTORCRAFT_RENDER_THREADS` holds when
+/// when it set none, [`automatic_default_threads`]: the count `STIBNITEVECTOR_RENDER_THREADS` holds when
 /// it is set (0 when it is not a number), otherwise one per logical processor the process may run on
 /// (hardware threads included), up to [`MAX_THREADS`], and none when it may run on a single
 /// processor. The pixels don't depend on the count
@@ -81,8 +81,8 @@ pub fn automatic_default_threads() -> u16 {
     }
     #[cfg(not(target_arch = "wasm32"))]
     {
-        if std::env::var_os("VECTORCRAFT_RENDER_THREADS").is_some() {
-            return std::env::var("VECTORCRAFT_RENDER_THREADS").ok().and_then(|v| v.parse().ok()).unwrap_or(0);
+        if std::env::var_os("STIBNITEVECTOR_RENDER_THREADS").is_some() {
+            return std::env::var("STIBNITEVECTOR_RENDER_THREADS").ok().and_then(|v| v.parse().ok()).unwrap_or(0);
         }
         let usable = USABLE_CORES.load(std::sync::atomic::Ordering::Relaxed);
         std::thread::available_parallelism().map(|n| automatic_threads(n.get(), usable)).unwrap_or(0)

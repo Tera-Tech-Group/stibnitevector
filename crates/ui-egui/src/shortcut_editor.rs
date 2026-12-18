@@ -28,7 +28,7 @@ use crate::shortcut_sheet::PageSize;
 use crate::type_editing::TypeEditorCommand;
 use crate::{VectorcraftApp, menus};
 
-pub const PRESETS: &[&str] = &["VectorCraft Defaults", "Classic Defaults"];
+pub const PRESETS: &[&str] = &["StibniteVector Defaults", "Classic Defaults"];
 pub const CUSTOM: &str = "Custom";
 /// Set names earlier versions saved: (old name, current name).
 pub const LEGACY_PRESETS: &[(&str, &str)] = &[("Illustrator Defaults", "Classic Defaults")]; // brand-ok: legacy preference value
@@ -1058,7 +1058,7 @@ pub(crate) fn own_plugin_text_of(key: &str) -> Option<(String, String)> {
 /// Reads a set in the `vectorcraft-shortcuts` form earlier versions wrote: its name (an earlier
 /// name maps to today's; none is [`CUSTOM`]) and its overrides, with its hold shortcuts.
 pub fn import_json(v: &Value) -> Result<(String, Overrides), String> {
-    let o = v.get("overrides").and_then(Value::as_object).ok_or("not a VectorCraft shortcut set (missing `overrides`)")?;
+    let o = v.get("overrides").and_then(Value::as_object).ok_or("not a StibniteVector shortcut set (missing `overrides`)")?;
     for (k, v) in o {
         let s = v.as_str().ok_or_else(|| format!("shortcut for `{k}` must be a string"))?;
         if !s.is_empty() && stored::parse_vc(s).is_none() {
@@ -1123,7 +1123,7 @@ impl TextFormat {
     }
 
     fn file_name(self) -> String {
-        format!("VectorCraft Shortcuts.{}", self.extension())
+        format!("StibniteVector Shortcuts.{}", self.extension())
     }
 
     /// `path` with `format`'s extension: kept when it has it in any letter case, the extension of
@@ -1288,7 +1288,7 @@ fn options() -> Options {
         ];
         o.summary = false;
         o.accept = Some(Box::new(accept));
-        o.import_formats = vec![Format::new("kys", "Shortcut set", &["kys"]), Format::new("json", "VectorCraft shortcut set", &["json"])];
+        o.import_formats = vec![Format::new("kys", "Shortcut set", &["kys"]), Format::new("json", "StibniteVector shortcut set", &["json"])];
         o.export_formats = TextFormat::ALL.map(TextFormat::format).to_vec();
     })
 }
@@ -1777,7 +1777,7 @@ fn export(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
     let sets = &app.ui.shortcut_sets;
     let json = sets.export(sets.active_name(&BUILTINS), &BUILTINS).map_err(|e| e.to_string())?;
     let filters = file_asks::filters(&[("Shortcut sets", &["json"])]);
-    crate::io::save::write_named_as(app, path, "VectorCraft Shortcuts.json", filters, json.into_bytes(), |_, path| Ok(json!({ "path": path })))
+    crate::io::save::write_named_as(app, path, "StibniteVector Shortcuts.json", filters, json.into_bytes(), |_, path| Ok(json!({ "path": path })))
 }
 
 /// `shortcuts.exportText {path?, format?, pageSize?}`: the set in use as text, a shortcut sheet or
@@ -2004,7 +2004,7 @@ mod tests {
     }
 
     fn imported_json() -> Vec<u8> {
-        br#"{"format":"vectorcraft-shortcuts","version":1,"set":"Studio","overrides":{}}"#.to_vec()
+        br#"{"format":"stibnitevector-shortcuts","version":1,"set":"Studio","overrides":{}}"#.to_vec()
     }
 
     /// A valid set padded past the shared file limit must not become acceptable after JSON
@@ -2172,7 +2172,7 @@ mod tests {
         assert_eq!(row(&mut app, "tool:pen").unwrap()["shortcut"], spelled("Shift+9"));
         assert_eq!(row(&mut app, "edit.preferences").unwrap()["shortcut"], Value::Null);
         app.run("shortcuts.reset", json!({})).unwrap();
-        let old = json!({"format": "vectorcraft-shortcuts", "version": 1, "set": "Studio", "overrides": {"tool:pen": "Shift+8"}});
+        let old = json!({"format": "stibnitevector-shortcuts", "version": 1, "set": "Studio", "overrides": {"tool:pen": "Shift+8"}});
         app.run("shortcuts.import", json!({ "data": old })).unwrap();
         assert_eq!(app.ui.shortcut_sets.active(), "Studio");
         assert_eq!(row(&mut app, "tool:pen").unwrap()["shortcut"], spelled("Shift+8"));
@@ -2188,7 +2188,7 @@ mod tests {
     fn export_text_command_writes_the_sets_name_and_rejects_a_bad_path() {
         let (mut app, _ctx) = app();
         let written = writer(&mut app);
-        let old = json!({"format": "vectorcraft-shortcuts", "version": 1, "set": "Studio", "overrides": {}});
+        let old = json!({"format": "stibnitevector-shortcuts", "version": 1, "set": "Studio", "overrides": {}});
         app.run("shortcuts.import", json!({ "data": old })).unwrap();
         assert_eq!(app.run("shortcuts.exportText", json!({"path": "/sets/Studio.txt"})), Ok(json!({"path": "/sets/Studio.txt"})));
         assert_eq!(
@@ -3157,7 +3157,7 @@ mod tests {
     fn hold_shortcuts_export_and_import() {
         let (mut app, _ctx) = app();
         let written = writer(&mut app);
-        let old = json!({"format": "vectorcraft-shortcuts", "version": 1, "set": "Studio", "overrides": {}, "holds": {"paint.swap": "X"}});
+        let old = json!({"format": "stibnitevector-shortcuts", "version": 1, "set": "Studio", "overrides": {}, "holds": {"paint.swap": "X"}});
         app.run("shortcuts.import", json!({ "data": old })).unwrap();
         assert_eq!(row(&mut app, "paint.swap").unwrap()["hold"], spelled("X"));
         app.run("shortcuts.export", json!({"path": "/sets/Studio.json"})).unwrap();

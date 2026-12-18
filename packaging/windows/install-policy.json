@@ -1,39 +1,39 @@
 {
-  "id": "vectorcraft",
-  "name": "VectorCraft",
-  "upgradeCode": "601C6437-08AE-4645-ADCC-27F036C2EA2F",
+  "id": "stibnitevector",
+  "name": "StibniteVector",
+  "upgradeCode": "18A7197A-DFE4-42F7-9591-F51221DEFDF4",
   "sources": [
-    "vectorcraft.wxs"
+    "stibnitevector.wxs"
   ],
-  "icon": "assets/app-icon/vectorcraft.ico",
+  "icon": "assets/app-icon/stibnitevector.ico",
   "localization": [
-    "vectorcraft.en-us.wxl"
+    "stibnitevector.en-us.wxl"
   ],
   "extensions": [
     "UI",
     "Util"
   ],
   "payloads": [
-    "vectorcraft-cli.exe",
-    "vectorcraft.exe",
+    "stibnitevector-cli.exe",
+    "stibnitevector.exe",
     "vectorcraft_thumbnail_handler.dll"
   ],
   "registry": [
     [
       "-1",
-      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\vectorcraft.exe",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\stibnitevector.exe",
       "",
       "[#VectorcraftExe]"
     ],
     [
       "-1",
-      "Software\\VectorCraft",
+      "Software\\StibniteVector",
       "InstallDir",
       "[INSTALLFOLDER]"
     ],
     [
       "-1",
-      "Software\\VectorCraft",
+      "Software\\StibniteVector",
       "DesktopShortcut",
       "#1"
     ],
@@ -41,7 +41,7 @@
       "-1",
       "Software\\Classes\\CLSID\\{1971F5DA-D761-4655-AB25-6B3825BD1748}",
       "",
-      "VectorCraft document thumbnail handler"
+      "StibniteVector document thumbnail handler"
     ],
     [
       "-1",

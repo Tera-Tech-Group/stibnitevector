@@ -581,7 +581,7 @@ mod tests {
 
     /// Saves and reopens a document after deleting its placed linked files.
     fn opened_without_link_files(name: &str, names: &[&str]) -> (VectorcraftApp, std::path::PathBuf, String) {
-        let dir = std::env::temp_dir().join(format!("vectorcraft-missing-{name}-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("stibnitevector-missing-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         let mut app = drive::app();
@@ -1025,7 +1025,7 @@ mod tests {
 
     #[test]
     fn modified_links_are_offered_for_update_when_the_preference_asks() {
-        let dir = std::env::temp_dir().join(format!("vectorcraft-modified-ui-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("stibnitevector-modified-ui-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let mut app = drive::app();
         app.services.read = Some(Box::new(|p: &str| std::fs::read(p).map_err(|e| e.to_string())));
@@ -1071,7 +1071,7 @@ mod tests {
     #[cfg(not(target_arch = "wasm32"))]
     #[test]
     fn accepting_a_modified_link_offer_does_not_update_another_drawing() {
-        let dir = std::env::temp_dir().join(format!("vectorcraft-modified-switch-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("stibnitevector-modified-switch-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let mut app = drive::app();
         app.services.read = Some(Box::new(|p: &str| std::fs::read(p).map_err(|e| e.to_string())));

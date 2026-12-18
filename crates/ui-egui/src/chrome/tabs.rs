@@ -99,7 +99,7 @@ pub fn doc_tabs(app: &mut VectorcraftApp, ui: &mut Ui) {
     }
     // The strip selects a tab on the press; the tab is shown once the press ends without moving it, as a drag along
     // the strip or off it is not a switch.
-    let pressed = egui::Id::unique("vectorcraft.tabPressed");
+    let pressed = egui::Id::unique("stibnitevector.tabPressed");
     // Art carried off the canvas that rests over a tab shows its document at once, for the art to drop in.
     let carrying = craft::ui::runtime::drag::active::<PanelDrag>(ui.ctx()).is_some_and(|d| matches!(*d, PanelDrag::Art { .. }));
     if !carrying {
@@ -179,7 +179,7 @@ pub(crate) fn window_tab(app: &VectorcraftApp, ui: &mut Ui, w: Win, in_title_bar
 /// press. Elsewhere, Windows included, it starts after the pointer passes a click's reach, and a click on the room
 /// does not start a move.
 fn move_by_empty_room(ui: &Ui, strip: &egui::Response, on_tab: bool) {
-    let key = strip.id.with("vectorcraft.movesWindow");
+    let key = strip.id.with("stibnitevector.movesWindow");
     let (pressed, down, dragging) = ui.input(|i| (i.pointer.primary_pressed(), i.pointer.primary_down(), i.pointer.is_decidedly_dragging()));
     if pressed {
         let on_room = strip.contains_pointer() && !on_tab;

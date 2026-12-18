@@ -380,7 +380,7 @@ fn confined_native_output_refuses_a_linked_javascript_file_outside_the_read_root
     let file = |name: &str| home.file(name);
     let out = file("out");
     refused(&mut s, "document.serialize", json!({}));
-    for format in ["vectorcraft", "template", "pdf", "ai", "eps"] {
+    for format in ["stibnitevector", "template", "pdf", "ai", "eps"] {
         refused(&mut s, "document.serialize", json!({"format": format}));
         refused(&mut s, "document.export", json!({"format": format}));
         refused(&mut s, "document.export", json!({"format": format, "selectedOnly": true}));
@@ -392,7 +392,7 @@ fn confined_native_output_refuses_a_linked_javascript_file_outside_the_read_root
     refused(&mut s, "document.export", json!({"format": "pdf", "path": file("export.pdf")}));
     refused(&mut s, "document.export", json!({"format": "ai", "path": file("export.ai")}));
     refused(&mut s, "document.export", json!({"format": "eps", "path": file("export.eps")}));
-    refused(&mut s, "document.export", json!({"format": "vectorcraft", "path": file("export.vectorcraft")}));
+    refused(&mut s, "document.export", json!({"format": "stibnitevector", "path": file("export.vectorcraft")}));
     refused(&mut s, "document.exportPdf", json!({}));
     refused(&mut s, "document.exportPdf", json!({"path": file("direct.pdf")}));
     refused(&mut s, "document.exportEps", json!({"path": file("direct.eps")}));
@@ -405,7 +405,7 @@ fn confined_native_output_refuses_a_linked_javascript_file_outside_the_read_root
     refused(&mut s, "file.saveCopy", json!({"path": file("copy.vectorcraft")}));
     refused(&mut s, "file.saveAsTemplate", json!({}));
     refused(&mut s, "file.saveAsTemplate", json!({"format": "ait"}));
-    refused(&mut s, "document.exportForScreens", json!({"folder": out, "formats": [{"format": "png"}, {"format": "vectorcraft"}]}));
+    refused(&mut s, "document.exportForScreens", json!({"folder": out, "formats": [{"format": "png"}, {"format": "stibnitevector"}]}));
     refused(&mut s, "document.exportForScreens", json!({"zip": true, "formats": [{"format": "pdf", "preserveEditing": true}]}));
     refused(&mut s, "assets.export", json!({"folder": out, "formats": [{"format": "ai"}]}));
     refused(&mut s, "assets.export", json!({"folder": out, "formats": [{"format": "eps"}]}));
@@ -470,7 +470,7 @@ fn confined_output_without_the_document_or_with_scripts_the_caller_may_read_is_w
         run(&mut s, "svgInteractivity.addFile", json!({"file": file}));
     }
     run(&mut s, "file.saveAs", json!({"path": home.file("doc.vectorcraft")}));
-    for format in ["vectorcraft", "pdf"] {
+    for format in ["stibnitevector", "pdf"] {
         let r = written(&mut s, "document.serialize", json!({"format": format}));
         assert_eq!(carried_scripts(&r), kept, "{format}");
     }

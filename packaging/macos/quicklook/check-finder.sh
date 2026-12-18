@@ -3,7 +3,7 @@
 # Run against a registered app bundle with both extensions signed.
 set -euo pipefail
 app="$(cd "$1" && pwd -P)"
-cli="$app/Contents/MacOS/vectorcraft-cli"
+cli="$app/Contents/MacOS/stibnitevector-cli"
 probe="$2"
 
 require_provider() {
@@ -17,8 +17,8 @@ require_provider() {
   fi
 }
 
-require_provider ai.storyteller.vectorcraft.thumbnail VectorCraftThumbnail
-require_provider ai.storyteller.vectorcraft.preview VectorCraftPreview
+require_provider studio.norite.stibnitevector.thumbnail StibniteVectorThumbnail
+require_provider studio.norite.stibnitevector.preview StibniteVectorPreview
 
 fixtures="$(mktemp -d "${TMPDIR:-/tmp}/vc-finder-fixtures.XXXXXX")"
 trap 'rm -rf "$fixtures"' EXIT
@@ -42,7 +42,7 @@ folder = Path(sys.argv[1])
 plain = (folder / "normal.vectorcraft").read_bytes()
 doc = json.loads(plain)
 assert doc["preview"]
-(folder / "legacy.drawcraft").write_bytes(plain.replace(b'"vectorcraft"', b'"drawcraft"', 1))
+(folder / "legacy.drawcraft").write_bytes(plain.replace(b'"stibnitevector"', b'"drawcraft"', 1))
 with (folder / "large-tail.vectorcraft").open("wb") as file:
     file.write(plain + b"\n\0VCBLOBS\0")
     file.truncate(40 << 20)

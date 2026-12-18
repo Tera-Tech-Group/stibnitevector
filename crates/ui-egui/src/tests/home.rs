@@ -383,7 +383,7 @@ fn home_title_after(app: &mut VectorcraftApp, ctx: &egui::Context, size: egui::V
     let titles: Vec<egui::Rect> = crate::tests_labels::painted_shapes(&out.shapes)
         .into_iter()
         .filter_map(|(shape, transform, _)| match shape {
-            egui::Shape::Text(t) if t.galley.text() == "Welcome to VectorCraft" => Some(transform * t.visual_bounding_rect()),
+            egui::Shape::Text(t) if t.galley.text() == "Welcome to StibniteVector" => Some(transform * t.visual_bounding_rect()),
             _ => None,
         })
         .collect();
@@ -444,7 +444,7 @@ fn home_open_while_a_file_dialog_is_open_says_so() {
 #[test]
 fn home_lists_recent_files_and_a_click_opens_one() {
     let mut app = VectorcraftApp::new(vectorcraft_engine::Session::new(), crate::Services::default());
-    let dir = std::env::temp_dir().join("vectorcraft-home-recent");
+    let dir = std::env::temp_dir().join("stibnitevector-home-recent");
     let missing = dir.join("Gone.svg").to_string_lossy().into_owned();
     app.ui.recent_files = (0..9).map(|i| dir.join(format!("Drawing {i}.svg")).to_string_lossy().into_owned()).collect();
     app.ui.recent_files.insert(0, missing);
@@ -484,7 +484,7 @@ fn home_heads_the_recent_files_recent_files() {
     let shown = |lang: &str| {
         let mut app = VectorcraftApp::new(vectorcraft_engine::Session::new(), crate::Services::default());
         app.session.prefs.interface_language = lang.into();
-        app.ui.recent_files = vec![std::env::temp_dir().join("vectorcraft-home-heading").join("Drawing.svg").to_string_lossy().into_owned()];
+        app.ui.recent_files = vec![std::env::temp_dir().join("stibnitevector-home-heading").join("Drawing.svg").to_string_lossy().into_owned()];
         home_screen(app)
     };
     let home = shown("en");

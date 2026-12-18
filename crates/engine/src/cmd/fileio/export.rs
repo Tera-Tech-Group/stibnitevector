@@ -47,13 +47,13 @@ pub fn unused_option_notes(cmd: &str, f: &Format, p: &Value) -> Vec<String> {
 /// those files.
 pub(super) fn export_reads(f: &Format, legacy: bool, key: &str) -> bool {
     match (f.id, key) {
-        ("vectorcraft" | "template" | "ai", "separateArtboards") | ("vectorcraft" | "template", "range") => false,
+        ("stibnitevector" | "template" | "ai", "separateArtboards") | ("stibnitevector" | "template", "range") => false,
         _ => super::save::file_reads(f, legacy, key),
     }
 }
 
 pub(super) fn serialize(s: &mut Session, p: &Value) -> Result<Value> {
-    let f = writable("document.serialize", Some(text_param(p, "format", "document.serialize")?.unwrap_or("vectorcraft")), None)?;
+    let f = writable("document.serialize", Some(text_param(p, "format", "document.serialize")?.unwrap_or("stibnitevector")), None)?;
     let unused = unused_option_notes("document.serialize", f, p);
     let expanded = expand_export_presets(s, "document.serialize", f, p)?;
     let p = with_black_output(s, "document.serialize", &expanded)?;

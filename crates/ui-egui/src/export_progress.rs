@@ -109,7 +109,7 @@ fn announce_counts(ctx: &egui::Context, title: &str, started: f64, counts: Optio
     }
 
     let Some(counts) = counts else { return };
-    let id = egui::Id::unique("vectorcraft-job-progress-counts");
+    let id = egui::Id::unique("stibnitevector-job-progress-counts");
     let started = started.to_bits();
     let due = ctx.data_mut(|d| {
         let last = d.get_temp_mut_or_default::<Option<Announcement>>(id);

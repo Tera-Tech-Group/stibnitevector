@@ -9,9 +9,9 @@ use craft_nightly::AppProfileSpec;
 
 use crate::prefs_dir::profile::{PORTABLE_DATA_DIR, PORTABLE_MARKERS};
 
-const STABLE_DIR_NAMES: [&str; 2] = ["VectorCraft", "vectorcraft"];
+const STABLE_DIR_NAMES: [&str; 2] = ["StibniteVector", "stibnitevector"];
 
-const FORBIDDEN_ENV_VARS: [&str; 2] = ["VECTORCRAFT_CONFIG_DIR", "VECTORCRAFT_NO_PREFS"];
+const FORBIDDEN_ENV_VARS: [&str; 2] = ["STIBNITEVECTOR_CONFIG_DIR", "STIBNITEVECTOR_NO_PREFS"];
 
 const PROFILE_FOLDERS: [&str; 18] = [
     "Data Recovery",
@@ -69,11 +69,11 @@ fn extra_forbidden_roots_with(env: impl Fn(&str) -> Option<OsString>, exe: Optio
     #[cfg(target_os = "windows")]
     {
         if let Some(local) = non_empty_abs(&env, "LOCALAPPDATA") {
-            roots.push(local.join("Programs").join("ArtCraft").join("VectorCraft"));
+            roots.push(local.join("Programs").join("Norite").join("StibniteVector"));
         }
         for key in ["ProgramW6432", "ProgramFiles", "ProgramFiles(x86)"] {
             if let Some(base) = non_empty_abs(&env, key) {
-                roots.push(base.join("ArtCraft").join("VectorCraft"));
+                roots.push(base.join("Norite").join("StibniteVector"));
             }
         }
     }
@@ -83,7 +83,7 @@ fn extra_forbidden_roots_with(env: impl Fn(&str) -> Option<OsString>, exe: Optio
         if let Some(home) = non_empty_abs(&env, "HOME") {
             roots.push(home.join(".var").join("app").join(vectorcraft_ui_egui::os_window::APP_ID));
         }
-        for entry in ["/usr/bin/vectorcraft", "/usr/local/bin/vectorcraft", "/opt/vectorcraft"] {
+        for entry in ["/usr/bin/stibnitevector", "/usr/local/bin/stibnitevector", "/opt/stibnitevector"] {
             roots.push(PathBuf::from(entry));
         }
     }
@@ -94,9 +94,9 @@ fn extra_forbidden_roots_with(env: impl Fn(&str) -> Option<OsString>, exe: Optio
             let library = home.join("Library");
             roots.push(library.join("Preferences").join(format!("{}.plist", vectorcraft_ui_egui::os_window::APP_ID)));
             roots.push(library.join("Saved Application State").join(format!("{}.savedState", vectorcraft_ui_egui::os_window::APP_ID)));
-            roots.push(home.join("Applications").join("VectorCraft.app"));
+            roots.push(home.join("Applications").join("StibniteVector.app"));
         }
-        roots.push(PathBuf::from("/Applications/VectorCraft.app"));
+        roots.push(PathBuf::from("/Applications/StibniteVector.app"));
     }
 
     if let Some(exe) = exe {
@@ -128,11 +128,11 @@ mod tests {
     #[test]
     fn spec_preserves_vectorcraft_invariants() {
         let spec = app_profile_spec();
-        assert_eq!(spec.app_id, "vectorcraft");
-        assert_eq!(spec.display_name, "VectorCraft");
+        assert_eq!(spec.app_id, "stibnitevector");
+        assert_eq!(spec.display_name, "StibniteVector");
         assert_eq!(spec.stable_dir_names, &STABLE_DIR_NAMES);
-        assert_eq!(spec.stable_package_id, "ai.storyteller.vectorcraft");
-        assert_eq!(spec.nightly_package_id, "ai.storyteller.vectorcraft.nightly");
+        assert_eq!(spec.stable_package_id, "studio.norite.stibnitevector");
+        assert_eq!(spec.nightly_package_id, "studio.norite.stibnitevector.nightly");
         assert_eq!(spec.profile_root_env, None);
         assert_eq!(spec.forbidden_env_vars, &FORBIDDEN_ENV_VARS);
         assert_eq!(spec.portable_markers, &PORTABLE_MARKERS);
@@ -143,7 +143,7 @@ mod tests {
     fn extra_forbidden_roots_fences_platform_installs_and_portable_data() {
         let tmp = tempfile::tempdir().unwrap();
         let home = tmp.path().join("home");
-        let exe = tmp.path().join("install/vectorcraft");
+        let exe = tmp.path().join("install/stibnitevector");
         let roots = extra_forbidden_roots_with(
             |key| match key {
                 "HOME" | "LOCALAPPDATA" | "ProgramFiles" => Some(home.clone().into_os_string()),
@@ -155,22 +155,22 @@ mod tests {
 
         #[cfg(target_os = "windows")]
         {
-            assert!(roots.contains(&home.join("Programs").join("ArtCraft").join("VectorCraft")));
-            assert!(roots.contains(&home.join("ArtCraft").join("VectorCraft")));
+            assert!(roots.contains(&home.join("Programs").join("Norite").join("StibniteVector")));
+            assert!(roots.contains(&home.join("Norite").join("StibniteVector")));
         }
         #[cfg(all(unix, not(target_os = "macos")))]
         {
-            assert!(roots.contains(&home.join(".var/app/ai.storyteller.vectorcraft")));
-            assert!(roots.contains(&PathBuf::from("/usr/bin/vectorcraft")));
-            assert!(roots.contains(&PathBuf::from("/usr/local/bin/vectorcraft")));
-            assert!(roots.contains(&PathBuf::from("/opt/vectorcraft")));
+            assert!(roots.contains(&home.join(".var/app/studio.norite.stibnitevector")));
+            assert!(roots.contains(&PathBuf::from("/usr/bin/stibnitevector")));
+            assert!(roots.contains(&PathBuf::from("/usr/local/bin/stibnitevector")));
+            assert!(roots.contains(&PathBuf::from("/opt/stibnitevector")));
         }
         #[cfg(target_os = "macos")]
         {
-            assert!(roots.contains(&home.join("Library/Preferences/ai.storyteller.vectorcraft.plist")));
-            assert!(roots.contains(&home.join("Library/Saved Application State/ai.storyteller.vectorcraft.savedState")));
-            assert!(roots.contains(&home.join("Applications/VectorCraft.app")));
-            assert!(roots.contains(&PathBuf::from("/Applications/VectorCraft.app")));
+            assert!(roots.contains(&home.join("Library/Preferences/studio.norite.stibnitevector.plist")));
+            assert!(roots.contains(&home.join("Library/Saved Application State/studio.norite.stibnitevector.savedState")));
+            assert!(roots.contains(&home.join("Applications/StibniteVector.app")));
+            assert!(roots.contains(&PathBuf::from("/Applications/StibniteVector.app")));
         }
     }
 

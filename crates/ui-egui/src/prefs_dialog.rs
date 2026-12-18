@@ -317,7 +317,7 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut egui::Ui) {
     let mut state = std::mem::take(&mut w.state);
     let out = {
         let mut live = Live { app: &mut *app, w: &mut w };
-        PreferencesWindow::new(Bind::bound(&mut state)).remember(SaveKey::new("vectorcraft.preferences")).show(ui, &mut live)
+        PreferencesWindow::new(Bind::bound(&mut state)).remember(SaveKey::new("stibnitevector.preferences")).show(ui, &mut live)
     };
     w.state = state;
     if let Some(request) = out.pick_color {
@@ -523,7 +523,7 @@ pub(crate) fn options_method(app: &mut VectorcraftApp, ctx: &egui::Context, meth
 }
 
 /// The file name Export Preferences… suggests.
-const PREFS_FILE_NAME: &str = "VectorCraft Preferences.json";
+const PREFS_FILE_NAME: &str = "StibniteVector Preferences.json";
 
 /// Export Preferences…: the applied preferences (`prefs.export`) go to a file picked in a save
 /// dialog (the web downloads it). Changes in the window not yet applied with OK are not in it.

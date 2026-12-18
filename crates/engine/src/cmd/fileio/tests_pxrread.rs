@@ -250,7 +250,7 @@ fn pxr_files_open_place_and_paste() {
     let r = s.execute("file.place", &json!({"name": "ART.PXR", "dataBase64": b64(&f)})).unwrap();
     assert_eq!((&r["format"], r["ids"].as_array().map(Vec::len)), (&json!("pxr"), Some(1)), "{r}");
     // Placed from a path, linked and embedded: both show the file's pixels at its pixel size.
-    let dir = std::env::temp_dir().join(format!("vectorcraft-pxr-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("stibnitevector-pxr-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let path = dir.join("art.pxr");
     std::fs::write(&path, &f).unwrap();

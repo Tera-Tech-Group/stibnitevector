@@ -378,7 +378,7 @@ fn control_native_export_refuses_a_linked_javascript_file_outside_the_read_root(
         ("app.export", json!({"path": out("a.pdf"), "wait": true})),
         ("app.export", json!({"path": out("a.ai"), "wait": true})),
         ("app.export", json!({"format": "eps"})),
-        ("engine.execute", json!({"command": "file.exportAs", "params": {"path": out("a.vectorcraft"), "format": "vectorcraft"}})),
+        ("engine.execute", json!({"command": "file.exportAs", "params": {"path": out("a.vectorcraft"), "format": "stibnitevector"}})),
     ] {
         let r = request(&mut app, &tx, method, params.clone());
         let e = r["error"].as_str().unwrap_or_default();
@@ -389,7 +389,7 @@ fn control_native_export_refuses_a_linked_javascript_file_outside_the_read_root(
     let r = request(&mut app, &tx, "app.export", json!({"path": out("b.pdf"), "preserveEditing": false, "wait": true}));
     assert_eq!(r["ok"], true, "{r}");
     // The person at the keyboard isn't confined.
-    app.run("file.exportAs", json!({"path": out("a.vectorcraft"), "format": "vectorcraft"})).unwrap();
+    app.run("file.exportAs", json!({"path": out("a.vectorcraft"), "format": "stibnitevector"})).unwrap();
     let native = vectorcraft_format::load(&std::fs::read(out("a.vectorcraft")).unwrap()).unwrap();
     assert_eq!(native.svg_scripts, [script]);
     let _ = std::fs::remove_dir_all(base);

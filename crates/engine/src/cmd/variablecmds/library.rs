@@ -199,7 +199,7 @@ pub(crate) struct Library {
 
 /// The kind of a library variable whose `trait` is `t`: `textcontent` is text, `visibility` is
 /// visibility, `fileref` (a linked file) is image and `graphdata` is graph. A variable without a
-/// `trait`, or with one VectorCraft doesn't know, is of unknown kind.
+/// `trait`, or with one StibniteVector doesn't know, is of unknown kind.
 fn trait_kind(t: Option<&str>) -> VariableKind {
     match t {
         Some("textcontent") => VariableKind::Text,

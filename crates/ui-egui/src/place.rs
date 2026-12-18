@@ -494,7 +494,7 @@ fn is_document_file(app: &VectorcraftApp, file: &Value) -> bool {
         return false;
     }
     let Some(path) = file.get("path").and_then(Value::as_str) else { return false };
-    let native = ["vectorcraft", vectorcraft_format::LEGACY_EXTENSION, "vctemplate"];
+    let native = ["stibnitevector", vectorcraft_format::LEGACY_EXTENSION, "vctemplate"];
     // The file's start, and the file's length when that is all of it.
     let bytes = || match (&app.services.read_head, &app.services.read) {
         (Some(read_head), _) => read_head(path, DCS_HEAD_BYTES + 1).ok().map(|mut b| {
@@ -543,7 +543,7 @@ fn lines(app: &mut VectorcraftApp, files: &[Value], units: vectorcraft_doc::Unit
         let (tx, read) = std::sync::mpsc::channel();
         // The automation roots in force here are in force there.
         let scope = vectorcraft_engine::file_access::ScopeHandle::capture();
-        let spawned = std::thread::Builder::new().name("vectorcraft-place-info".into()).spawn(move || {
+        let spawned = std::thread::Builder::new().name("stibnitevector-place-info".into()).spawn(move || {
             let lines: Vec<String> = scope.run(|| {
                 sources
                     .iter()

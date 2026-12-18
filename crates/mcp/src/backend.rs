@@ -22,8 +22,8 @@ pub trait Backend {
     fn describe(&self) -> String;
 }
 
-/// The control token a running app was started with: `VECTORCRAFT_CONTROL_TOKEN`, else the
-/// trimmed content of the file `VECTORCRAFT_CONTROL_TOKEN_FILE` names. One place reads it, for
+/// The control token a running app was started with: `STIBNITEVECTOR_CONTROL_TOKEN`, else the
+/// trimmed content of the file `STIBNITEVECTOR_CONTROL_TOKEN_FILE` names. One place reads it, for
 /// MCP and the CLI alike.
 pub fn control_token() -> Result<String, String> {
     let names = EnvNames::for_app("VECTORCRAFT");
@@ -82,10 +82,10 @@ impl Remote {
         if !self.client.as_ref().is_some_and(ControlClient::is_usable) {
             self.client = None;
             let client = (self.connect)(self.sock, &self.token)
-                .map_err(|e| format!("VectorCraft app at {} is not reachable: {e}; `{method}`: nothing was sent", self.addr))?;
+                .map_err(|e| format!("StibniteVector app at {} is not reachable: {e}; `{method}`: nothing was sent", self.addr))?;
             self.client = Some(client);
         }
-        self.client.as_mut().ok_or_else(|| format!("VectorCraft app at {} is not reachable; `{method}`: nothing was sent", self.addr))
+        self.client.as_mut().ok_or_else(|| format!("StibniteVector app at {} is not reachable; `{method}`: nothing was sent", self.addr))
     }
 }
 
@@ -108,9 +108,9 @@ impl Backend for Remote {
             // The connection survived: the app answered with this error.
             Err(e) if !client.is_broken() => Err(e),
             Err(_) if cancellable && vectorcraft_engine::cancel::is_cancelled() => Err(format!(
-                "VectorCraft app at {addr}: `{method}` cancelled; the app may still finish what it was asked, which can't be stopped from here"
+                "StibniteVector app at {addr}: `{method}` cancelled; the app may still finish what it was asked, which can't be stopped from here"
             )),
-            Err(e) => Err(format!("VectorCraft app at {addr}: `{method}` failed: {e}; operation may have completed; inspect state before retrying")),
+            Err(e) => Err(format!("StibniteVector app at {addr}: `{method}` failed: {e}; operation may have completed; inspect state before retrying")),
         }
     }
 

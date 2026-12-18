@@ -7,7 +7,7 @@ use serde_json::{Value, json};
 /// that folder and creates it again empty.
 fn tmp(name: &str) -> std::path::PathBuf {
     static DIR: std::sync::OnceLock<std::path::PathBuf> = std::sync::OnceLock::new();
-    DIR.get_or_init(|| empty_dir(std::env::temp_dir().join(format!("vectorcraft-cli-test-{}", std::process::id())))).join(name)
+    DIR.get_or_init(|| empty_dir(std::env::temp_dir().join(format!("stibnitevector-cli-test-{}", std::process::id())))).join(name)
 }
 
 /// Removes `dir` and everything in it, creates it again empty and returns it.
@@ -23,10 +23,10 @@ fn approval_param_needs_the_start_up_flag(key: &str, value: Value) {
     let module = vectorcraft_format::base64_encode(include_bytes!("../../../../crates/plugins/tests/fixtures/desaturate.wasm"));
     let steps = tmp(&format!("{key}.json"));
     std::fs::write(&steps, json!([{"command": "plugin.install", "params": {"dataBase64": module, key: value}}]).to_string()).unwrap();
-    let config = empty_dir(std::env::temp_dir().join(format!("vectorcraft-cli-test-{key}-{}", std::process::id())));
+    let config = empty_dir(std::env::temp_dir().join(format!("stibnitevector-cli-test-{key}-{}", std::process::id())));
     let run = |extra: &[&str]| {
         Command::new(crate::bin())
-            .env("VECTORCRAFT_CONFIG_DIR", &config)
+            .env("STIBNITEVECTOR_CONFIG_DIR", &config)
             .args(["run", "--commands", steps.to_str().unwrap()])
             .args(extra)
             .output()
@@ -39,10 +39,10 @@ fn approval_param_needs_the_start_up_flag(key: &str, value: Value) {
     let out = run(&["--allow-plugin-grants"]);
     assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
 
-    let mcp_config = empty_dir(std::env::temp_dir().join(format!("vectorcraft-cli-test-mcp-{key}-{}", std::process::id())));
+    let mcp_config = empty_dir(std::env::temp_dir().join(format!("stibnitevector-cli-test-mcp-{key}-{}", std::process::id())));
     let mcp_install = |extra: &[&str]| -> Value {
         let mut child = Command::new(crate::bin())
-            .env("VECTORCRAFT_CONFIG_DIR", &mcp_config)
+            .env("STIBNITEVECTOR_CONFIG_DIR", &mcp_config)
             .args(["mcp", "--headless"])
             .args(extra)
             .stdin(Stdio::piped())
@@ -169,18 +169,18 @@ fn run_reports_errors() {
 #[test]
 fn a_missing_font_folder_is_reported() {
     let empty = empty_dir(tmp("no-font-folder"));
-    let out = Command::new(crate::bin()).env("VECTORCRAFT_FONTS_DIR", &empty).args(["run", "--cmd", "text.fontList"]).output().unwrap();
+    let out = Command::new(crate::bin()).env("STIBNITEVECTOR_FONTS_DIR", &empty).args(["run", "--cmd", "text.fontList"]).output().unwrap();
     let stderr = String::from_utf8_lossy(&out.stderr);
     assert!(out.status.success(), "{stderr}");
     let lines = json_lines(&out.stdout);
     let result = &lines.last().unwrap()["result"];
     if option_env!("VECTORCRAFT_EMBED_FONTS") == Some("1") {
         assert_eq!(result.get("warnings"), None, "{result}");
-        assert!(!stderr.contains("vectorcraft-cli: warning:"), "{stderr}");
+        assert!(!stderr.contains("stibnitevector-cli: warning:"), "{stderr}");
     } else {
         let warning = format!("font folder not found (looked in {}); text uses the other fonts", empty.display());
         assert_eq!(result["warnings"], json!([warning]), "{result}");
-        assert!(stderr.contains(&format!("vectorcraft-cli: warning: {warning}")), "{stderr}");
+        assert!(stderr.contains(&format!("stibnitevector-cli: warning: {warning}")), "{stderr}");
     }
 }
 
@@ -349,7 +349,7 @@ fn help_later_in_the_line_prints_the_usage() {
 fn help_as_an_option_value_goes_to_the_option() {
     let out = Command::new(crate::bin()).args(["run", "--cmd", "-h"]).output().unwrap();
     let err = String::from_utf8_lossy(&out.stderr);
-    assert!(!out.status.success() && err.contains("vectorcraft-cli: step 0 (-h):") && out.stdout.is_empty(), "{err}");
+    assert!(!out.status.success() && err.contains("stibnitevector-cli: step 0 (-h):") && out.stdout.is_empty(), "{err}");
     let out = Command::new(crate::bin()).args(["convert", "in.svg", "--range", "-h"]).output().unwrap();
     let err = String::from_utf8_lossy(&out.stderr);
     assert!(!out.status.success() && err.contains("convert needs IN and OUT") && out.stdout.is_empty(), "{err}");
@@ -375,7 +375,7 @@ fn mcp_headless_over_stdio() {
     assert!(out.status.success());
     let replies: Vec<Value> = String::from_utf8(out.stdout).unwrap().lines().map(|l| serde_json::from_str(l).unwrap()).collect();
     assert_eq!(replies.iter().map(|r| r["id"].as_u64().unwrap()).collect::<Vec<_>>(), [1, 2, 3, 4]);
-    assert_eq!(replies[0]["result"]["serverInfo"]["name"], "vectorcraft");
+    assert_eq!(replies[0]["result"]["serverInfo"]["name"], "stibnitevector");
     assert_eq!(replies[2]["result"]["isError"], false);
     assert_eq!(replies[3]["result"]["content"][0]["type"], "image");
 }
@@ -385,13 +385,14 @@ fn mcp_headless_over_stdio() {
 /// plug-ins.
 #[test]
 fn safe_mode_mcp_does_not_connect_to_a_running_app() {
-    let out = Command::new(crate::bin()).args(["--safe-mode", "mcp", "--connect", "127.0.0.1:9"]).env("VECTORCRAFT_NO_PREFS", "1").output().unwrap();
+    let out =
+        Command::new(crate::bin()).args(["--safe-mode", "mcp", "--connect", "127.0.0.1:9"]).env("STIBNITEVECTOR_NO_PREFS", "1").output().unwrap();
     let err = String::from_utf8_lossy(&out.stderr);
     assert!(!out.status.success() && err.contains("--safe-mode runs a headless session"), "{err}");
     // Something listening on the default address, as a running app does; a running app or another
     // program already holding it serves as well.
     let _app = std::net::TcpListener::bind(vectorcraft_mcp::DEFAULT_ADDR);
-    let out = Command::new(crate::bin()).args(["--safe-mode", "mcp"]).env("VECTORCRAFT_NO_PREFS", "1").stdin(Stdio::null()).output().unwrap();
+    let out = Command::new(crate::bin()).args(["--safe-mode", "mcp"]).env("STIBNITEVECTOR_NO_PREFS", "1").stdin(Stdio::null()).output().unwrap();
     let err = String::from_utf8_lossy(&out.stderr);
     assert!(out.status.success() && err.contains("MCP server on stdio (headless)"), "{err}");
 }
@@ -492,7 +493,7 @@ fn automation_roots(base: &std::path::Path) {
     fails(&["mcp", "--automation-write-root"], "needs a folder");
     fails(
         &["mcp", "--connect", "127.0.0.1:1", &format!("--automation-write-root={}", dir("out"))],
-        "a running app enforces its own roots: start it with `vectorcraft --control <port>",
+        "a running app enforces its own roots: start it with `stibnitevector --control <port>",
     );
 
     let mut child = Command::new(crate::bin())
@@ -604,7 +605,7 @@ fn exercise_mcp_core(
         json!({"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"test","version":"0"}}}),
     );
     let r = mcp_recv(lines, notes, 1);
-    assert_eq!(r["result"]["serverInfo"]["name"], "vectorcraft");
+    assert_eq!(r["result"]["serverInfo"]["name"], "stibnitevector");
     assert!(r["result"]["capabilities"]["prompts"].is_object(), "{r}");
     mcp_send(stdin, json!({"jsonrpc":"2.0","method":"notifications/initialized"}));
 
@@ -635,7 +636,7 @@ fn exercise_mcp_core(
     assert_eq!(r["result"]["isError"], false, "{r}");
     let id: i64 = serde_json::from_str::<Value>(r["result"]["content"][0]["text"].as_str().unwrap()).unwrap()["id"].as_i64().unwrap();
 
-    mcp_send(stdin, json!({"jsonrpc":"2.0","id":8,"method":"resources/read","params":{"uri": format!("vectorcraft://object/{id}")}}));
+    mcp_send(stdin, json!({"jsonrpc":"2.0","id":8,"method":"resources/read","params":{"uri": format!("stibnitevector://object/{id}")}}));
     let r = mcp_recv(lines, notes, 8);
     let body: Value = serde_json::from_str(r["result"]["contents"][0]["text"].as_str().unwrap()).unwrap();
     assert_eq!(body["id"].as_i64(), Some(id), "{body}");
@@ -647,9 +648,9 @@ fn exercise_mcp_resource_errors(
     notes: &mut Vec<Value>,
 ) {
     // Unknown resources (-32002) and bad template values (-32602) stay apart.
-    mcp_send(stdin, json!({"jsonrpc":"2.0","id":9,"method":"resources/read","params":{"uri":"vectorcraft://nope" }}));
+    mcp_send(stdin, json!({"jsonrpc":"2.0","id":9,"method":"resources/read","params":{"uri":"stibnitevector://nope" }}));
     assert_eq!(mcp_recv(lines, notes, 9)["error"]["code"], -32002);
-    mcp_send(stdin, json!({"jsonrpc":"2.0","id":10,"method":"resources/read","params":{"uri":"vectorcraft://object/"}}));
+    mcp_send(stdin, json!({"jsonrpc":"2.0","id":10,"method":"resources/read","params":{"uri":"stibnitevector://object/"}}));
     assert_eq!(mcp_recv(lines, notes, 10)["error"]["code"], -32602);
 }
 
@@ -764,7 +765,7 @@ fn run_with_a_closed_stdout_ends_quietly_and_finishes_the_batch() {
     assert!(!out.status.success());
 }
 
-/// A fresh settings folder for one test (`VECTORCRAFT_CONFIG_DIR`), so no run reads or writes the
+/// A fresh settings folder for one test (`STIBNITEVECTOR_CONFIG_DIR`), so no run reads or writes the
 /// developer's real profile.
 fn config_dir(name: &str) -> std::path::PathBuf {
     let dir = tmp(&format!("config-{name}"));
@@ -776,7 +777,7 @@ fn config_dir(name: &str) -> std::path::PathBuf {
 /// the result of each step.
 fn run_in(config: &std::path::Path, steps: &[(&str, Value)]) -> Vec<Value> {
     let mut cmd = Command::new(crate::bin());
-    cmd.arg("run").env("VECTORCRAFT_CONFIG_DIR", config).env_remove("VECTORCRAFT_NO_PREFS");
+    cmd.arg("run").env("STIBNITEVECTOR_CONFIG_DIR", config).env_remove("STIBNITEVECTOR_NO_PREFS");
     for (id, params) in steps {
         cmd.args(["--cmd", id, "--params", &params.to_string()]);
     }
@@ -841,15 +842,15 @@ fn saved_pdf_presets_and_loaded_profiles_survive_a_restart() {
     assert!(!profile_names(&r[1]).contains(&"StudioRGB3"));
 }
 
-/// Runs without preferences (`VECTORCRAFT_NO_PREFS`) keep what they save for the run only, and
+/// Runs without preferences (`STIBNITEVECTOR_NO_PREFS`) keep what they save for the run only, and
 /// leave nothing in the settings folder.
 #[test]
 fn runs_without_preferences_remember_nothing() {
     let config = config_dir("noprefs");
     let out = Command::new(crate::bin())
         .args(["run", "--cmd", "pdf.preset.save", "--params", r#"{"name":"Press"}"#])
-        .env("VECTORCRAFT_CONFIG_DIR", &config)
-        .env("VECTORCRAFT_NO_PREFS", "1")
+        .env("STIBNITEVECTOR_CONFIG_DIR", &config)
+        .env("STIBNITEVECTOR_NO_PREFS", "1")
         .output()
         .unwrap();
     assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
@@ -863,7 +864,7 @@ fn runs_without_preferences_remember_nothing() {
 #[test]
 fn mcp_when_closed_and_the_deprecated_connect() {
     let fails = |args: &[&str], why: &str| {
-        let out = Command::new(crate::bin()).args(args).env("VECTORCRAFT_NO_PREFS", "1").stdin(Stdio::null()).output().unwrap();
+        let out = Command::new(crate::bin()).args(args).env("STIBNITEVECTOR_NO_PREFS", "1").stdin(Stdio::null()).output().unwrap();
         let err = String::from_utf8_lossy(&out.stderr);
         assert!(!out.status.success() && err.contains(why), "{args:?}: {err}");
         err.into_owned()

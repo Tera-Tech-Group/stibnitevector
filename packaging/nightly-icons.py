@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Render VectorCraft's Nightly art from the committed app icon.
+"""Render StibniteVector's Nightly art from the committed app icon.
 
-The field (the VectorCraft colour) goes a few shades deeper; the figure (ink and paper) is left
+The field (the StibniteVector colour) goes a few shades deeper; the figure (ink and paper) is left
 exactly as it is. The palette keeps the figure neutral (r = g = b), so the field's contribution to
 each pixel is solved exactly instead of guessed per channel:
 
     w = ((r-g)(Br-Bg) + (g-b)(Bg-Bb)) / |(Br-Bg, Bg-Bb)|^2
     out = pixel + w * (B' - B)
 
-Writes assets/app-icon/vectorcraft-nightly-1024.png (the padded macOS master, Apple's 824/1024 tile),
-vectorcraft-nightly.png (the full tile), vectorcraft-nightly.ico and vectorcraft-nightly.icns.
+Writes assets/app-icon/stibnitevector-nightly-1024.png (the padded macOS master, Apple's 824/1024 tile),
+stibnitevector-nightly.png (the full tile), stibnitevector-nightly.ico and stibnitevector-nightly.icns.
 Needs ffmpeg for scaling. Run from any folder: python3 packaging/nightly-icons.py
 """
 import os
@@ -21,8 +21,9 @@ import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / "assets/app-icon"
-FIELD = (0xE8, 0x57, 0x3F)
-NIGHTLY_FIELD = (0xA8, 0x3A, 0x24)
+# StibniteVector badge #4B4F58, and a deeper lead gray for the nightly tile.
+FIELD = (0x4B, 0x4F, 0x58)
+NIGHTLY_FIELD = (0x32, 0x36, 0x3E)
 # Apple's margin: the tile is 824 of the 1024 canvas, centred.
 MAC_TILE = 824
 MAC_CANVAS = 1024
@@ -208,17 +209,17 @@ def ico(tile_1024, out):
 
 
 def main() -> int:
-    width, height, rgba = read_png(ART / "vectorcraft-1024.png")
+    width, height, rgba = read_png(ART / "stibnitevector-1024.png")
     if (width, height) != (1024, 1024):
         raise SystemExit("the mastered tile must be 1024 square")
     nightly = deepen(width, height, rgba)
-    tile = ART / "vectorcraft-nightly.png"
+    tile = ART / "stibnitevector-nightly.png"
     write_png(tile, width, height, nightly)
-    master = ART / "vectorcraft-nightly-1024.png"
+    master = ART / "stibnitevector-nightly-1024.png"
     padded_master(tile, master)
-    icns(master, ART / "vectorcraft-nightly.icns")
-    ico(tile, ART / "vectorcraft-nightly.ico")
-    for name in ("vectorcraft-nightly.png", "vectorcraft-nightly-1024.png", "vectorcraft-nightly.ico", "vectorcraft-nightly.icns"):
+    icns(master, ART / "stibnitevector-nightly.icns")
+    ico(tile, ART / "stibnitevector-nightly.ico")
+    for name in ("stibnitevector-nightly.png", "stibnitevector-nightly-1024.png", "stibnitevector-nightly.ico", "stibnitevector-nightly.icns"):
         print(f"{name}: {(ART / name).stat().st_size} bytes")
     return 0
 

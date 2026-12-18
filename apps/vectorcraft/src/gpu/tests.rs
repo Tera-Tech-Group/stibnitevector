@@ -24,7 +24,7 @@ fn an_explicit_graphics_choice_keeps_its_renderer_on_a_fallback_start() {
 /// file is removed once read, and a missing file hands over nothing.
 #[test]
 fn a_restart_hands_on_the_files_it_was_asked_to_open() {
-    let dir = tempfile::Builder::new().prefix("vectorcraft-open-handoff-").tempdir().unwrap();
+    let dir = tempfile::Builder::new().prefix("stibnitevector-open-handoff-").tempdir().unwrap();
     let paths = vec!["/tmp/a b.ai".to_string(), "-c.svg".to_string(), "/tmp/two\nlines.pdf".to_string()];
     let file = write_open_handoff(dir.path(), &paths).unwrap();
     let second = write_open_handoff(dir.path(), &paths).unwrap();
@@ -44,8 +44,8 @@ fn a_restart_hands_on_the_files_it_was_asked_to_open() {
 /// an empty list, so the start can say the files it was asked to open were lost.
 #[test]
 fn an_unreadable_handoff_file_is_an_error() {
-    let dir = tempfile::Builder::new().prefix("vectorcraft-open-handoff-").tempdir().unwrap();
-    let file = dir.path().join("vectorcraft-open-folder");
+    let dir = tempfile::Builder::new().prefix("stibnitevector-open-handoff-").tempdir().unwrap();
+    let file = dir.path().join("stibnitevector-open-folder");
     std::fs::create_dir(&file).unwrap();
     assert!(read_open_handoff(&file).is_err());
     assert!(file.exists());
@@ -300,7 +300,7 @@ fn internal_panels_are_edp_lvds_and_dsi_connectors() {
 /// PCI ids. Each GPU is listed once, the one with the panel as primary.
 #[test]
 fn linux_display_gpus_come_from_the_connected_connectors() -> std::io::Result<()> {
-    let temp = tempfile::Builder::new().prefix("vectorcraft-drm-").tempdir()?;
+    let temp = tempfile::Builder::new().prefix("stibnitevector-drm-").tempdir()?;
     let dir = temp.path();
     let card = |name: &str, (vendor, device): (u32, u32)| -> std::io::Result<()> {
         std::fs::create_dir_all(dir.join(name).join("device"))?;
@@ -642,7 +642,7 @@ fn panics_in_wgpu_egui_wgpu_and_naga_are_graphics_failures() {
     }
     for file in [
         "apps/vectorcraft/src/main.rs",
-        "/home/wgpu/vectorcraft/crates/ui-egui/src/lib.rs",
+        "/home/wgpu/stibnitevector/crates/ui-egui/src/lib.rs",
         "egui-0.36.2/src/context.rs",
         "winit-0.30.12/src/x.rs",
         "/home/u/.cargo/git/checkouts/egui-057e9a0485eda407/399fc6e/crates/eframe/src/native/run.rs",
@@ -790,7 +790,7 @@ impl AsRef<std::path::Path> for TestDir {
 }
 
 fn start_dir(tag: &str) -> TestDir {
-    TestDir(tempfile::Builder::new().prefix(&format!("vectorcraft-gpu-start-{tag}-")).tempdir().unwrap())
+    TestDir(tempfile::Builder::new().prefix(&format!("stibnitevector-gpu-start-{tag}-")).tempdir().unwrap())
 }
 
 /// A start that ends frees the start file even while another handle to it is open, as a child

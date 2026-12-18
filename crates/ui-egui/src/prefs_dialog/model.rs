@@ -150,7 +150,7 @@ fn agents_page(live: &mut Live<'_>, ui: &mut egui::Ui) -> bool {
     let mut changed = false;
     if !mcp_flag {
         Text::new(tl!(
-            "While Let AI agents use this window and Allow Agent Control are on, AI apps on this computer can use this window through vectorcraft-cli mcp. Agents open and save files only in their agent folders, by default Documents/ArtCraft/Agents/VectorCraft."
+            "While Let AI agents use this window and Allow Agent Control are on, AI apps on this computer can use this window through stibnitevector-cli mcp. Agents open and save files only in their agent folders, by default Documents/Norite/Agents/StibniteVector."
         ))
         .shade(Shade::Muted)
         .show(ui);
@@ -220,7 +220,7 @@ const UNREAD: [&str; 4] = ["scratchPrimary", "scratchSecondary", "copyAicb", "ai
 
 /// The note under a setting the desktop app reads once, when it starts.
 fn applies_at_start() -> String {
-    tl!("Applies the next time VectorCraft starts.").to_string()
+    tl!("Applies the next time StibniteVector starts.").to_string()
 }
 
 /// The search text of the row `key` labeled `english`: the label, the key, its section's title in the interface's
@@ -285,9 +285,9 @@ impl Live<'_> {
             // Automatic Render Threads holds -1 while it is on. The web version always draws without worker threads.
             "renderThreads" => !cfg!(target_arch = "wasm32") && !self.threads_automatic(),
             controls::AUTO_THREADS_KEY => !cfg!(target_arch = "wasm32"),
-            // VECTORCRAFT_TITLEBAR chooses the frame while it is set.
+            // STIBNITEVECTOR_TITLEBAR chooses the frame while it is set.
             "systemTitleBar" => !self.app.titlebar_from_env,
-            // System Title Bar and VECTORCRAFT_TITLEBAR take precedence over it.
+            // System Title Bar and STIBNITEVECTOR_TITLEBAR take precedence over it.
             "appTitleBar" => !self.app.titlebar_from_env && !self.bool_of("systemTitleBar"),
             // The Classic colour scheme has its own accent.
             "uiAccent" => crate::theme::Scheme::parse(self.text_of("uiColorScheme")).unwrap_or_default() == crate::theme::Scheme::Modern,
@@ -335,7 +335,7 @@ impl Live<'_> {
                 if APP_TITLE_BAR_SHOWN && self.app.desktop_keeps_frame && !from_env && !self.bool_of("appTitleBar") {
                     notes.push(
                         tl!(
-                            "This desktop draws the window's title bar with this option on or off while VectorCraft Title Bar on Every Desktop is off."
+                            "This desktop draws the window's title bar with this option on or off while StibniteVector Title Bar on Every Desktop is off."
                         )
                         .to_string(),
                     );
@@ -348,7 +348,7 @@ impl Live<'_> {
                     notes.push(tl!("System Title Bar takes precedence over this option while it is on.").to_string());
                 }
                 notes.push(if from_env {
-                    tl!("The VECTORCRAFT_TITLEBAR environment variable chooses the title bar while it is set.").to_string()
+                    tl!("The STIBNITEVECTOR_TITLEBAR environment variable chooses the title bar while it is set.").to_string()
                 } else {
                     applies_at_start()
                 });
@@ -405,7 +405,7 @@ impl Live<'_> {
             PrefKind::Int { max, .. } if key == "renderThreads" => {
                 let (threads, max) = match self.num_of(key) {
                     Some(n) if n >= 0.0 => (n.round() as i64, max),
-                    // `VECTORCRAFT_RENDER_THREADS` can make the automatic count larger than a count the field takes.
+                    // `STIBNITEVECTOR_RENDER_THREADS` can make the automatic count larger than a count the field takes.
                     _ => (self.w.automatic_threads, max.max(self.w.automatic_threads)),
                 };
                 RowKind::int(threads, 0..=max)
@@ -662,7 +662,7 @@ impl PreferencesModel for Live<'_> {
         #[cfg(not(target_arch = "wasm32"))]
         if self.app.agents.is_some() {
             use crate::agents::PAGE_TITLE;
-            let keywords = "agents AI MCP ArtCraft Launcher control port folders";
+            let keywords = "agents AI MCP Norite Launcher control port folders";
             pages.push(PageSpec::custom(PAGE_TITLE, tl!(PAGE_TITLE)).keywords(keywords).resettable(false));
         }
         pages

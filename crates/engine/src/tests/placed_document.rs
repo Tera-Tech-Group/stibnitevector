@@ -305,7 +305,7 @@ fn print_recovers_a_preview_inside_two_held_placements() {
 
     let mut parent = session();
     place(&mut parent, &inner);
-    let embedded = parent.execute("document.serialize", &json!({"format":"vectorcraft","includeLinked":true})).unwrap();
+    let embedded = parent.execute("document.serialize", &json!({"format":"stibnitevector","includeLinked":true})).unwrap();
     write(&outer, &decode(&embedded));
     std::fs::remove_file(&photo).unwrap();
     std::fs::remove_file(&inner).unwrap();
@@ -933,7 +933,7 @@ fn the_preview_is_saved_so_the_document_shows_it_without_its_file() {
     let entry = &saved["images"][key];
     assert_eq!((entry["proxy"].as_bool(), entry["mime"].as_str()), (Some(true), Some("image/jpeg")), "the preview, as JPEG (opaque)");
     // Include Linked Files keeps the file itself.
-    let full = file_json(&decode(&s.execute("document.serialize", &json!({"format": "vectorcraft", "includeLinked": true})).unwrap()));
+    let full = file_json(&decode(&s.execute("document.serialize", &json!({"format": "stibnitevector", "includeLinked": true})).unwrap()));
     assert_eq!((full["images"][key]["proxy"].clone(), full["images"][key]["mime"].as_str()), (Value::Null, Some("application/json")));
     std::fs::remove_file(&src).unwrap();
     let r = open(&mut s, &doc_path);
@@ -967,7 +967,7 @@ fn the_preview_is_saved_so_the_document_shows_it_without_its_file() {
     assert!(near([r, g, b], RED), "{:?}", [r, g, b]);
     // Saved for older apps: the art it shows (here its preview), as plain objects.
     let old: Value =
-        serde_json::from_slice(&decode(&s.execute("document.serialize", &json!({"format": "vectorcraft", "version": 2})).unwrap())).unwrap();
+        serde_json::from_slice(&decode(&s.execute("document.serialize", &json!({"format": "stibnitevector", "version": 2})).unwrap())).unwrap();
     let old = old["document"]["layers"][0]["kind"]["children"][0].to_string();
     assert!(old.contains("\"image\"") && !old.contains("placeddocument"), "{old}");
 }
@@ -1046,7 +1046,7 @@ fn ai_export_public_aliases_preserve_missing_placed_links() {
     assert!(s.doc().unwrap().doc.images[&original.key].is_proxy());
 
     for alias in
-        ["vectorcraft", ".vectorcraft", "VECTORCRAFT", "drawcraft", ".DRAWCRAFT", "template", "vctemplate", ".VCTEMPLATE", "ai", ".ai", "AI", ".AI"]
+        ["stibnitevector", ".vectorcraft", "VECTORCRAFT", "drawcraft", ".DRAWCRAFT", "template", "vctemplate", ".VCTEMPLATE", "ai", ".ai", "AI", ".AI"]
     {
         let canonical = cmd::fileio::format(alias).unwrap().id;
         let enc = cmd::fileio::encode_all(&s.doc().unwrap().doc, alias, &json!({"pdfCompatible": false, "includeLinked": false})).unwrap();
@@ -1096,7 +1096,7 @@ fn native_included_links_keep_missing_placed_documents_editable() {
         let source_bytes = std::fs::read(&src).unwrap();
         let mut s = session();
         let id = place(&mut s, &src);
-        let parent = decode(&s.execute("document.serialize", &json!({"format": "vectorcraft"})).unwrap());
+        let parent = decode(&s.execute("document.serialize", &json!({"format": "stibnitevector"})).unwrap());
         if missing {
             std::fs::remove_file(&src).unwrap();
         }
@@ -1104,7 +1104,7 @@ fn native_included_links_keep_missing_placed_documents_editable() {
         let original = placed(&s, id);
         assert!(s.doc().unwrap().doc.images[&original.key].is_proxy());
         let before = s.execute("document.json", &json!({})).unwrap();
-        for format in ["vectorcraft", "template"] {
+        for format in ["stibnitevector", "template"] {
             for command in ["document.serialize", "document.export", "document.save"] {
                 for include_linked in [true, false] {
                     let out = s.execute(command, &json!({"format": format, "includeLinked": include_linked, "compress": false})).unwrap();
@@ -1188,7 +1188,7 @@ fn a_document_saved_with_previews_outputs_its_files_art() {
     let text = svg["text"].as_str().unwrap();
     assert!(!text.contains("<image") && (text.contains("<path") || text.contains("<rect")), "vectors");
     // So does saving with Include Linked Files, and the document stays as it was.
-    let full = file_json(&decode(&s.execute("document.serialize", &json!({"format": "vectorcraft", "includeLinked": true})).unwrap()));
+    let full = file_json(&decode(&s.execute("document.serialize", &json!({"format": "stibnitevector", "includeLinked": true})).unwrap()));
     assert_eq!(full["images"][&key]["mime"], "application/json");
     assert!(s.doc().unwrap().doc.images[&key].is_proxy());
 }
@@ -1206,7 +1206,7 @@ fn a_changed_file_is_modified_and_update_links_reads_it_again() {
     assert_eq!((c["modified"].as_u64(), c["links"][0]["status"].as_str()), (Some(0), Some("ok")), "{c}");
     let list = s.execute("links.list", &json!({})).unwrap();
     let row = &list["links"][0];
-    assert_eq!((row["format"].as_str(), row["document"].as_bool(), row["status"].as_str()), (Some("VectorCraft"), Some(true), Some("ok")), "{row}");
+    assert_eq!((row["format"].as_str(), row["document"].as_bool(), row["status"].as_str()), (Some("StibniteVector"), Some(true), Some("ok")), "{row}");
     // A blue document, wider, and a different file size.
     source(&src, 200.0, 50.0, BLUE, 1);
     assert_eq!(s.execute("links.check", &json!({})).unwrap()["links"][0]["status"], "modified");
@@ -1694,7 +1694,7 @@ fn a_changed_pdf_is_modified_and_update_links_reads_it_again() {
     let notes = dir.file("notes.txt");
     write(&notes, b"not a page");
     let e = s.execute("links.relink", &json!({"ids": [id.0], "path": notes})).unwrap_err().to_string();
-    assert!(e.contains("isn't a VectorCraft document, a PDF or a PDF-compatible .ai file"), "{e}");
+    assert!(e.contains("isn't a StibniteVector document, a PDF or a PDF-compatible .ai file"), "{e}");
     assert_eq!(placed(&s, id).link.path, other);
 }
 
@@ -1751,7 +1751,7 @@ fn a_linked_pdf_page_outputs_as_vectors_after_the_document_reopens() {
     let svg = s.execute("document.serialize", &json!({"format": "svg"})).unwrap();
     assert!(!svg["text"].as_str().unwrap().contains("<image"), "vectors");
     // Include Linked Files keeps the PDF itself.
-    let full = file_json(&decode(&s.execute("document.serialize", &json!({"format": "vectorcraft", "includeLinked": true})).unwrap()));
+    let full = file_json(&decode(&s.execute("document.serialize", &json!({"format": "stibnitevector", "includeLinked": true})).unwrap()));
     assert_eq!((full["images"][&key]["proxy"].clone(), full["images"][&key]["mime"].as_str()), (Value::Null, Some("application/pdf")));
 }
 
@@ -2175,7 +2175,7 @@ fn nested_included_eps(depth: usize) -> String {
     let mut eps = "%!PS-Adobe-3.0 EPSF-3.0\n%%BoundingBox: 10 20 50 50\n%%EndComments\n1 0 0 setrgbcolor\n10 20 40 30 rectfill\n%%EOF\n".to_string();
     for _ in 0..depth {
         eps = format!(
-            "%!PS-Adobe-3.0 EPSF-3.0\n%%Creator: VectorCraft\n%AI5_FileFormat 4.0\n%%BoundingBox: 10 20 50 50\n%%EndComments\n\
+            "%!PS-Adobe-3.0 EPSF-3.0\n%%Creator: StibniteVector\n%AI5_FileFormat 4.0\n%%BoundingBox: 10 20 50 50\n%%EndComments\n\
              %%BeginProlog\n{prolog}\n%%EndProlog\n%AI5_BeginLayer\n1 1 1 1 0 0 0 79 128 255 Lb\n(Back) Ln\n0 A\n\
              [1 0 0 1 0 0] 10 20 50 50 (art.eps) `\n%%BeginDocument: art.eps\n{eps}%%EndDocument\n~\nLB\n%AI5_EndLayer--\nshowpage\n%%EOF\n"
         );
@@ -2262,7 +2262,7 @@ fn an_ai_saved_without_pdf_compatibility_places_the_requested_artboard() {
 #[test]
 fn placed_editing_art_keeps_only_the_selected_artboards_fill() {
     let dir = Folder::new("placed-editing-artboard-fill");
-    for format in ["ai", "vectorcraft", "eps"] {
+    for format in ["ai", "stibnitevector", "eps"] {
         for filled in [true, false] {
             let mut d = Document::new(100.0, 50.0);
             d.artboards[0].color = Some(Color::rgb8(255, 0, 0));
@@ -2375,7 +2375,7 @@ fn an_ai_with_a_stale_editing_copy_places_its_pdf_page() {
     let d = pdf_artwork(&[RED], 0);
     let mut bytes = cmd::fileio::encode_all(&d, "ai", &json!({"pdfCompatible": false})).unwrap().files.remove(0).1;
     // Invalidate the seal without moving the PDF objects or changing any of the page bytes.
-    let seal = b"(VectorCraft editing data; page hash ";
+    let seal = b"(StibniteVector editing data; page hash ";
     let index = bytes.windows(seal.len()).position(|w| w == seal).unwrap() + seal.len();
     bytes[index] = if bytes[index] == b'f' { b'0' } else { b'f' };
     write(&path, &bytes);
@@ -2492,7 +2492,7 @@ fn a_changed_eps_file_is_modified_and_update_links_reads_it_again() {
     let notes = dir.file("notes.txt");
     write(&notes, b"not a page");
     let e = s.execute("links.relink", &json!({"ids": [id.0], "path": notes})).unwrap_err().to_string();
-    assert!(e.contains("isn't a VectorCraft document"), "{e}");
+    assert!(e.contains("isn't a StibniteVector document"), "{e}");
     assert_eq!(placed(&s, id).link.path, other);
     // Its file replaced by one that isn't PostScript: updating keeps the art it shows.
     write(&other, b"not a page");
@@ -2534,7 +2534,7 @@ fn a_linked_eps_file_outputs_as_vectors_and_shows_its_preview_without_its_file()
     assert_eq!(images, 0, "no image in the PDF");
     assert!(paths > 0);
     // Include Linked Files keeps the EPS file itself.
-    let full = file_json(&decode(&s.execute("document.serialize", &json!({"format": "vectorcraft", "includeLinked": true})).unwrap()));
+    let full = file_json(&decode(&s.execute("document.serialize", &json!({"format": "stibnitevector", "includeLinked": true})).unwrap()));
     assert_eq!((full["images"][&key]["proxy"].clone(), full["images"][&key]["mime"].as_str()), (Value::Null, Some("application/postscript")));
 }
 
@@ -2710,10 +2710,10 @@ fn a_placed_documents_resources_stay_its_own() {
     let svg = s.execute("document.serialize", &json!({"format": "svg"})).unwrap();
     assert!(!svg["text"].as_str().unwrap().contains("<image"));
     // Nor its saves.
-    let saved = String::from_utf8(decode(&s.execute("document.serialize", &json!({"format": "vectorcraft"})).unwrap())).unwrap();
+    let saved = String::from_utf8(decode(&s.execute("document.serialize", &json!({"format": "stibnitevector"})).unwrap())).unwrap();
     assert!(!saved.contains(prefix), "{saved}");
     // Saved for older apps: the art and its resources, as plain objects.
-    let old = vectorcraft_format::load(&decode(&s.execute("document.serialize", &json!({"format": "vectorcraft", "version": 2})).unwrap())).unwrap();
+    let old = vectorcraft_format::load(&decode(&s.execute("document.serialize", &json!({"format": "stibnitevector", "version": 2})).unwrap())).unwrap();
     assert!(!old.has_placed());
     assert!(near(centre_colour(&old), BLUE));
 }
@@ -2752,9 +2752,9 @@ fn saved_for_older_apps_with_a_precision_the_placed_art_is_rounded_too() {
         out
     };
     let at4 = |x: f64| (x * 1e4).round() / 1e4 == x;
-    let exact = saved(json!({"format": "vectorcraft", "version": 3}));
+    let exact = saved(json!({"format": "stibnitevector", "version": 3}));
     assert!(exact.len() >= 6 && !exact.iter().all(|x| at4(*x)), "{exact:?}");
-    let rounded = saved(json!({"format": "vectorcraft", "version": 3, "precision": 4}));
+    let rounded = saved(json!({"format": "stibnitevector", "version": 3, "precision": 4}));
     assert_eq!(rounded.len(), exact.len());
     assert!(rounded.iter().all(|x| at4(*x)), "{rounded:?}");
     // The preview shows the rounded art the older app opens, not the placed file's exact art.
@@ -2817,17 +2817,17 @@ fn saved_for_older_apps_placed_documents_in_brush_art_become_their_art() {
     let prefix = vectorcraft_doc::placed_document::RESOURCE_PREFIX;
     let older = vectorcraft_format::PLACED_SINCE - 1;
     let old =
-        vectorcraft_format::load(&decode(&s.execute("document.serialize", &json!({"format": "vectorcraft", "version": older})).unwrap())).unwrap();
+        vectorcraft_format::load(&decode(&s.execute("document.serialize", &json!({"format": "stibnitevector", "version": older})).unwrap())).unwrap();
     assert_eq!(placed_in_brushes(&old), 0, "{}", old.unknown[vectorcraft_brush::DOC_KEY]);
     assert_eq!(vectorcraft_brush::library(&old).len(), 2);
     for b in vectorcraft_brush::library(&old) {
         assert!(matches!(b.art()[0].kind, NodeKind::Group { .. }), "{}: {}", b.name, b.art()[0].kind_label());
     }
     assert!(old.symbols.iter().any(|s| s.name.starts_with(prefix)), "the art's symbol is saved with it");
-    let current = vectorcraft_format::load(&decode(&s.execute("document.serialize", &json!({"format": "vectorcraft"})).unwrap())).unwrap();
+    let current = vectorcraft_format::load(&decode(&s.execute("document.serialize", &json!({"format": "stibnitevector"})).unwrap())).unwrap();
     assert_eq!(placed_in_brushes(&current), 2, "the current version keeps them placed");
     assert!(current.symbols.iter().all(|s| !s.name.starts_with(prefix)));
-    let v4 = vectorcraft_format::load(&decode(&s.execute("document.serialize", &json!({"format": "vectorcraft", "version": 4})).unwrap())).unwrap();
+    let v4 = vectorcraft_format::load(&decode(&s.execute("document.serialize", &json!({"format": "stibnitevector", "version": 4})).unwrap())).unwrap();
     assert_eq!(placed_in_brushes(&v4), 2, "version 4 keeps them placed too");
     // With a precision, the preview shows the brushes' art as the file holds it, rounded.
     let file = decode(&s.execute("file.saveCopy", &json!({"version": older, "precision": 0, "preview": true})).unwrap());
@@ -3896,7 +3896,7 @@ fn native_save_catalog_defaults_keep_placed_documents_editable() {
         if missing {
             std::fs::remove_file(&src).unwrap();
         }
-        let options = s.execute("file.formatOptions", &json!({"format": "vectorcraft"})).unwrap();
+        let options = s.execute("file.formatOptions", &json!({"format": "stibnitevector"})).unwrap();
         let saved = dir.file("default-options.vectorcraft");
         s.execute("document.save", &json!({"path": saved, "version": options["options"]["version"]["value"]})).unwrap();
         let bytes = std::fs::read(&saved).unwrap();
@@ -3931,7 +3931,7 @@ fn pdf_editing_keeps_placed_links_separate_from_drawn_previews() {
         parent_star(&mut s);
         let id = place(&mut s, &src);
         s.execute("artboard.new", &json!({"x":600,"y":0,"width":100,"height":100})).unwrap();
-        let parent = decode(&s.execute("document.serialize", &json!({"format": "vectorcraft"})).unwrap());
+        let parent = decode(&s.execute("document.serialize", &json!({"format": "stibnitevector"})).unwrap());
         if missing {
             std::fs::remove_file(&src).unwrap();
         }
@@ -3997,7 +3997,7 @@ fn eps_editing_keeps_placed_links_and_requested_source_bytes() {
         let mut s = session();
         parent_star(&mut s);
         let id = place(&mut s, &src);
-        let parent = decode(&s.execute("document.serialize", &json!({"format":"vectorcraft"})).unwrap());
+        let parent = decode(&s.execute("document.serialize", &json!({"format":"stibnitevector"})).unwrap());
         if missing {
             std::fs::remove_file(&src).unwrap();
         }
@@ -4075,7 +4075,7 @@ fn svg_editing_keeps_placed_links_separate_from_drawn_previews() {
         let mut s = session();
         parent_star(&mut s);
         let id = place(&mut s, &src);
-        let parent = decode(&s.execute("document.serialize", &json!({"format": "vectorcraft"})).unwrap());
+        let parent = decode(&s.execute("document.serialize", &json!({"format": "stibnitevector"})).unwrap());
         if missing {
             std::fs::remove_file(&src).unwrap();
         }

@@ -1826,7 +1826,7 @@ fn clipboard_svg_keeps_a_millimeter_documents_size() {
     let (tile, _) = svg_length(&svg, "pattern", "width");
     assert!((tile * scale - 20.0 * 25.4 / 72.0).abs() < 1e-3, "the tile reads as {} mm: {svg}", tile * scale);
 
-    // VectorCraft reads it back at the same size.
+    // StibniteVector reads it back at the same size.
     let mut t = session();
     t.execute("clipboard.importSvg", &json!({"svg": svg, "center": [200, 150]})).unwrap();
     t.execute("edit.pasteInPlace", &json!({})).unwrap();

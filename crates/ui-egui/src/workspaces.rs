@@ -606,7 +606,7 @@ pub fn save_as(ui: &mut UiState, name: &str) -> Result<(), String> {
 }
 
 const WORKSPACE_EXT: &str = "vcworkspace";
-const WORKSPACE_FORMAT: &str = "vectorcraft-workspace";
+const WORKSPACE_FORMAT: &str = "stibnitevector-workspace";
 const WORKSPACE_FILE_LIMIT: usize = 2 * 1024 * 1024;
 
 #[derive(Serialize, Deserialize)]
@@ -635,7 +635,7 @@ fn export_workspace(app: &mut VectorcraftApp, key: &str, path: Option<String>) -
     if bytes.len() > WORKSPACE_FILE_LIMIT {
         return Err("This workspace is too large to export".into());
     }
-    let filters = vec![FileFilter::new(tl!("VectorCraft Workspace"), &[WORKSPACE_EXT])];
+    let filters = vec![FileFilter::new(tl!("StibniteVector Workspace"), &[WORKSPACE_EXT])];
     let context = WriteContext { owner: Owner::Free, over: None };
     write_named_in(app, context, path, "Workspace.vcworkspace", filters, bytes, |app, path| {
         app.status("Workspace exported");
@@ -647,14 +647,14 @@ fn import_workspace_bytes(ui: &mut UiState, bytes: &[u8]) -> Result<String, Stri
     if bytes.len() > WORKSPACE_FILE_LIMIT {
         return Err("This workspace file is too large".into());
     }
-    let mut file: WorkspaceFile = serde_json::from_slice(bytes).map_err(|_| "Invalid VectorCraft workspace file".to_string())?;
+    let mut file: WorkspaceFile = serde_json::from_slice(bytes).map_err(|_| "Invalid StibniteVector workspace file".to_string())?;
     if file.format != WORKSPACE_FORMAT {
-        return Err("Invalid VectorCraft workspace file".into());
+        return Err("Invalid StibniteVector workspace file".into());
     }
     if file.version != 1 {
-        return Err("Unsupported VectorCraft workspace file version".into());
+        return Err("Unsupported StibniteVector workspace file version".into());
     }
-    file.layout.validate().map_err(|_| "Invalid VectorCraft workspace layout".to_string())?;
+    file.layout.validate().map_err(|_| "Invalid StibniteVector workspace layout".to_string())?;
     let base = file.name.trim();
     if base.is_empty() {
         return Err("The workspace file has no name".into());
@@ -710,7 +710,7 @@ fn import_workspace(app: &mut VectorcraftApp, path: Option<String>) -> Result<Va
     if let Some(path) = path {
         return read(app, &path);
     }
-    let request = PickRequest::open("workspace").filter(tl!("VectorCraft Workspace"), &[WORKSPACE_EXT]);
+    let request = PickRequest::open("workspace").filter(tl!("StibniteVector Workspace"), &[WORKSPACE_EXT]);
     Ok(file_asks::ask(app, request, Owner::Free, move |app, picked| match picked {
         Picked::Contents(files) => finish(app, files.into_iter().next().ok_or("cancelled")?.1),
         picked => read(app, &picked.first_path().ok_or("cancelled")?.to_string_lossy()),
@@ -942,7 +942,7 @@ mod tests {
         let result = run_command(&mut editor, "window.workspace.import", &json!({"path": "test.vcworkspace"}));
         crate::i18n::set_current(previous);
         let error = result.expect("workspace import command").expect_err("invalid workspace");
-        assert_eq!(error, "Invalid VectorCraft workspace file");
+        assert_eq!(error, "Invalid StibniteVector workspace file");
         assert_ne!(crate::i18n::message(swedish, &error), error);
     }
 
@@ -992,7 +992,7 @@ mod tests {
         invalid_layout["layout"]["version"] = json!(u32::MAX);
         assert_eq!(
             import_workspace_bytes(&mut editor.ui, &serde_json::to_vec(&invalid_layout).unwrap()).unwrap_err(),
-            "Invalid VectorCraft workspace layout"
+            "Invalid StibniteVector workspace layout"
         );
         let mut wrong_format = serde_json::to_value(&file).unwrap();
         wrong_format["format"] = json!("unsupported");

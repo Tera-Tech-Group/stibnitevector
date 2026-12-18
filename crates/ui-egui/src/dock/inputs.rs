@@ -21,7 +21,7 @@ fn borrowed<T: Clone + PartialEq + Send + Sync + 'static>(ctx: &Context, salt: &
 
 fn keep<T: Send + Sync + 'static, V>(ctx: &Context, salt: &str, value: V, same: impl FnOnce(&T, &V) -> bool, read: impl FnOnce(V) -> T) -> u64 {
     static NEXT: AtomicU64 = AtomicU64::new(1);
-    let id = egui::Id::unique(("vectorcraft-inputs", salt, ctx.viewport_id()));
+    let id = egui::Id::unique(("stibnitevector-inputs", salt, ctx.viewport_id()));
     ctx.data_mut(|data| {
         if let Some(previous) = data.get_temp::<Arc<(T, u64)>>(id)
             && same(&previous.0, &value)
@@ -42,7 +42,7 @@ pub(crate) fn derived<T: PartialEq + Send + Sync + 'static, G: PartialEq + Send 
     gate: G,
     read: impl FnOnce() -> T,
 ) -> u64 {
-    let id = egui::Id::unique(("vectorcraft-derived", salt, ctx.viewport_id()));
+    let id = egui::Id::unique(("stibnitevector-derived", salt, ctx.viewport_id()));
     if let Some(previous) = ctx.data(|data| data.get_temp::<Arc<(G, u64)>>(id))
         && previous.0 == gate
     {

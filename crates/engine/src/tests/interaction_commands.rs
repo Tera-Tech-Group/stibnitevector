@@ -810,7 +810,7 @@ fn a_dialog_refuses_prefs_import_as_its_preview() {
     s.begin_interaction("Preferences").unwrap();
     s.doc_mut().unwrap().interaction.as_mut().unwrap().dialog = true;
     s.preview("object.transform", &json!({"ids": [target.0], "matrix": [1, 0, 0, 1, 30, 15]})).unwrap();
-    let file = json!({"format": "vectorcraft-preferences", "version": 1, "prefs": {"uiAccent": "green"}}).to_string();
+    let file = json!({"format": "stibnitevector-preferences", "version": 1, "prefs": {"uiAccent": "green"}}).to_string();
     let e = s.preview("prefs.import", &json!({"data": file})).unwrap_err().to_string();
     assert!(e.contains("`prefs.import` runs on its own, not as a preview"), "{e}");
     assert_eq!(s.doc().unwrap().doc, base, "the refusal takes back the earlier preview");

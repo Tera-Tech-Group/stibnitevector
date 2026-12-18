@@ -123,7 +123,7 @@ fn applying_a_reset_allows_a_later_explicit_document_units_edit() {
 fn imported_rows_follow_a_later_external_reset() {
     let mut a = app();
     open(&mut a, Some("General"));
-    let data = json!({"format": "vectorcraft-preferences", "version": 1, "prefs": {"keyboardIncrement": 7}}).to_string();
+    let data = json!({"format": "stibnitevector-preferences", "version": 1, "prefs": {"keyboardIncrement": 7}}).to_string();
     a.run("prefs.import", json!({"data": data})).unwrap();
     a.run("prefs.reset", json!({"category": "General"})).unwrap();
     confirm(&mut a).unwrap();
@@ -307,7 +307,7 @@ fn a_render_threads_change_restarts_the_renderer_at_the_next_push() {
     apply_runtime(&mut app, &ctx);
     app.canvas.worker_started = true;
     // The automatic count as an explicit value: the process-wide count other tests read stays the same.
-    // `VECTORCRAFT_RENDER_THREADS` can give more than the 64 the preference accepts.
+    // `STIBNITEVECTOR_RENDER_THREADS` can give more than the 64 the preference accepts.
     let threads = vectorcraft_render::default_threads().min(64);
     app.run("prefs.set", json!({"key": "renderThreads", "value": threads})).unwrap();
     apply_runtime(&mut app, &ctx);
@@ -380,7 +380,7 @@ fn number_rows_show_their_own_decimals_and_keep_untouched_values() {
     assert!(is_open(&a));
     assert_eq!(a.session.prefs.to_json(), saved, "a refused value leaves the other edit unapplied");
     assert!(a.run("prefs.set", json!({"values": {"keyHoldDelay": 0.25, "selectionTolerance": 42.0}})).is_err());
-    let file = json!({"format": "vectorcraft-preferences", "version": 1, "prefs": {"keyHoldDelay": 0.25, "selectionTolerance": 42.0}});
+    let file = json!({"format": "stibnitevector-preferences", "version": 1, "prefs": {"keyHoldDelay": 0.25, "selectionTolerance": 42.0}});
     assert!(a.run("prefs.import", json!({"data": file.to_string()})).is_err());
     assert_eq!(a.session.prefs.to_json(), saved);
 }
@@ -452,7 +452,7 @@ fn automatic_render_threads_is_a_box_over_the_threads_field() {
     assert!(confirm(&mut a).is_err());
     assert_eq!(a.session.prefs.render_threads, -1);
     assert!(a.run("prefs.set", json!({"key": "renderThreads", "value": -2})).is_err());
-    let file = json!({"format": "vectorcraft-preferences", "version": 1, "prefs": {"renderThreads": 65}});
+    let file = json!({"format": "stibnitevector-preferences", "version": 1, "prefs": {"renderThreads": 65}});
     assert!(a.run("prefs.import", json!({"data": file.to_string()})).is_err());
     assert_eq!(a.session.prefs.render_threads, -1);
 }
@@ -1272,7 +1272,7 @@ fn unread_scratch_disk_and_legacy_clipboard_settings_are_stored_but_not_shown() 
     c.run("prefs.import", json!({"data": data})).unwrap();
     assert!(c.session.prefs.copy_aicb, "the exported file keeps copyAicb");
     assert_eq!(c.session.prefs.aicb_mode, "preservePaths", "the exported file keeps aicbMode");
-    let file = json!({"format": "vectorcraft-preferences", "version": 1, "prefs": {"scratchPrimary": "None", "scratchSecondary": "Startup"}});
+    let file = json!({"format": "stibnitevector-preferences", "version": 1, "prefs": {"scratchPrimary": "None", "scratchSecondary": "Startup"}});
     c.run("prefs.import", json!({"data": file.to_string()})).unwrap();
     assert_eq!(
         (c.session.prefs.scratch_primary.as_str(), c.session.prefs.scratch_secondary.as_str()),
@@ -1295,7 +1295,7 @@ fn dimmed_rows_follow_the_settings_they_depend_on() {
             let label = format!("variable {from_env}, system {system}");
             assert_eq!(enabled, !from_env && !system, "app title bar: {label}");
             // The note, not the setting's sentence, which names the variable too.
-            let note = help.is_some_and(|h| h.contains("VECTORCRAFT_TITLEBAR environment variable"));
+            let note = help.is_some_and(|h| h.contains("STIBNITEVECTOR_TITLEBAR environment variable"));
             assert_eq!(note, from_env, "app title bar note: {label}");
         }
         if let Some((enabled, _)) = row_state(&mut a, "systemTitleBar") {
@@ -1531,7 +1531,7 @@ fn app_with_files() -> VectorcraftApp {
 #[test]
 fn export_and_import_preferences_buttons_round_trip() {
     let dir = temp_folder("prefs-file");
-    let path = dir.join("VectorCraft Preferences.json").to_string_lossy().into_owned();
+    let path = dir.join("StibniteVector Preferences.json").to_string_lossy().into_owned();
     let mut a = app_with_files();
     a.run("file.new", json!({"width": 400, "height": 400})).unwrap();
     a.run("document.setUnits", json!({"units": "Millimeters"})).unwrap();
@@ -1541,7 +1541,7 @@ fn export_and_import_preferences_buttons_round_trip() {
     open(&mut a, Some("General"));
     a.run("prefs.export", json!({"path": path})).unwrap();
     let file: Value = serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
-    assert_eq!(file["format"], "vectorcraft-preferences");
+    assert_eq!(file["format"], "stibnitevector-preferences");
     assert_eq!(file["prefs"]["uiAccent"], "green");
 
     cancel(&mut a);
@@ -1568,14 +1568,14 @@ fn export_and_import_preferences_buttons_round_trip() {
 fn import_preferences_of_a_bad_file_changes_nothing() {
     let dir = temp_folder("prefs-bad-file");
     let path = dir.join("newer.json");
-    std::fs::write(&path, r#"{"format": "vectorcraft-preferences", "version": 2, "prefs": {"uiAccent": "pink"}}"#).unwrap();
+    std::fs::write(&path, r#"{"format": "stibnitevector-preferences", "version": 2, "prefs": {"uiAccent": "pink"}}"#).unwrap();
     let path = path.to_string_lossy().into_owned();
     let mut a = app_with_files();
     let before = a.session.prefs.to_json();
     open(&mut a, Some("General"));
     set_field(&mut a, "keyboardIncrement", json!(9)).unwrap();
     let err = a.run("prefs.import", json!({"path": path})).unwrap_err();
-    assert!(err.contains("newer version of VectorCraft"), "{err}");
+    assert!(err.contains("newer version of StibniteVector"), "{err}");
     assert_eq!(a.session.prefs.to_json(), before);
     assert!(same(&field(&a, "keyboardIncrement"), &json!(9)), "the window keeps its edits");
     let _ = std::fs::remove_dir_all(&dir);
@@ -1587,7 +1587,7 @@ fn import_preferences_of_a_bad_file_changes_nothing() {
 fn prefs_import_refreshes_an_open_preferences_dialog() {
     let mut a = app();
     open(&mut a, Some("General"));
-    let data = json!({"format": "vectorcraft-preferences", "version": 1, "prefs": {"keyboardIncrement": 7}}).to_string();
+    let data = json!({"format": "stibnitevector-preferences", "version": 1, "prefs": {"keyboardIncrement": 7}}).to_string();
     a.run("prefs.import", json!({ "data": data })).unwrap();
     assert!(same(&field(&a, "keyboardIncrement"), &json!(7.0)));
     assert_eq!(a.ui.engine_prefs["keyboardIncrement"], json!(7.0));
@@ -1600,7 +1600,7 @@ fn browser_import_applies_picked_preferences_and_refreshes_the_draft() {
     set_field(&mut a, "keyboardIncrement", json!(9)).unwrap();
     let picker = crate::tests::picks::scripted(&mut a);
     a.services.read = None;
-    let data = json!({"format": "vectorcraft-preferences", "version": 1, "prefs": {"keyboardIncrement": 7}}).to_string();
+    let data = json!({"format": "stibnitevector-preferences", "version": 1, "prefs": {"keyboardIncrement": 7}}).to_string();
     import_preferences(&mut a);
     picker.answer_contents(&[("preferences.json", data.as_bytes())]);
     file_asks::poll(&mut a);
@@ -1636,7 +1636,7 @@ fn prefs_import_of_touch_workspace_switches_the_workspace() {
     a.run("prefs.set", json!({"key": "touchWorkspace", "value": false})).unwrap();
     a.touch_screen = true;
     crate::workspaces::switch(&mut a, "Typography").unwrap();
-    let file = |on: bool| json!({"format": "vectorcraft-preferences", "version": 1, "prefs": {"touchWorkspace": on}}).to_string();
+    let file = |on: bool| json!({"format": "stibnitevector-preferences", "version": 1, "prefs": {"touchWorkspace": on}}).to_string();
     a.run("prefs.import", json!({ "data": file(true) })).unwrap();
     assert!(crate::workspaces::is_current(&a.ui, crate::workspaces::TOUCH));
     a.run("prefs.import", json!({ "data": file(false) })).unwrap();
@@ -2218,7 +2218,7 @@ fn ai_integrations_page_saves_the_agent_settings_on_ok() {
         into.lock().unwrap().push(s.clone());
         Ok(())
     });
-    let agents = crate::agents::Agents::new(None, "VectorCraft test".into(), AgentSwitch::fixed(true, false), AgentSettings::default(), save)
+    let agents = crate::agents::Agents::new(None, "StibniteVector test".into(), AgentSwitch::fixed(true, false), AgentSettings::default(), save)
         .with_default_folder(None);
     let mut a = app().with_agents(agents);
     open(&mut a, Some("ai integrations"));
@@ -2246,7 +2246,7 @@ fn ok_does_not_save_agent_settings_edited_while_automation_drove_the_window() {
         into.lock().unwrap().push(s.clone());
         Ok(())
     });
-    let agents = crate::agents::Agents::new(None, "VectorCraft test".into(), AgentSwitch::fixed(true, false), AgentSettings::default(), save)
+    let agents = crate::agents::Agents::new(None, "StibniteVector test".into(), AgentSwitch::fixed(true, false), AgentSettings::default(), save)
         .with_default_folder(None);
     let (tx, rx) = std::sync::mpsc::channel();
     let mut a = crate::testing::windowed(VectorcraftApp::new(Session::new(), Services::default()).with_control(rx)).with_agents(agents);
@@ -2293,7 +2293,7 @@ fn ok_sent_by_automation_keeps_the_persons_agent_edit_unsaved_in_the_window() {
         into.lock().unwrap().push(s.clone());
         Ok(())
     });
-    let agents = crate::agents::Agents::new(None, "VectorCraft test".into(), AgentSwitch::fixed(true, false), AgentSettings::default(), save)
+    let agents = crate::agents::Agents::new(None, "StibniteVector test".into(), AgentSwitch::fixed(true, false), AgentSettings::default(), save)
         .with_default_folder(None);
     let mut a = app().with_agents(agents);
     open(&mut a, Some(crate::agents::PAGE_TITLE));
@@ -2321,7 +2321,7 @@ fn ok_keeps_an_agent_setting_changed_while_preferences_is_open() {
         into.lock().unwrap().push(s.clone());
         Ok(())
     });
-    let agents = crate::agents::Agents::new(None, "VectorCraft test".into(), AgentSwitch::fixed(true, false), AgentSettings::default(), save)
+    let agents = crate::agents::Agents::new(None, "StibniteVector test".into(), AgentSwitch::fixed(true, false), AgentSettings::default(), save)
         .with_default_folder(None);
     let mut a = app().with_agents(agents);
     open(&mut a, Some(crate::agents::PAGE_TITLE));
@@ -2355,7 +2355,7 @@ fn only_the_persons_click_lets_agents_use_the_window() {
     }
     let on = |a: &VectorcraftApp| a.prefs.as_ref().and_then(|w| w.draft.get::<bool>("integrations.connectAgents")).unwrap_or(false);
     let save: crate::agents::SaveFn = Box::new(|_, _| Ok(()));
-    let agents = crate::agents::Agents::new(None, "VectorCraft test".into(), AgentSwitch::fixed(false, false), AgentSettings::default(), save)
+    let agents = crate::agents::Agents::new(None, "StibniteVector test".into(), AgentSwitch::fixed(false, false), AgentSettings::default(), save)
         .with_default_folder(None);
     let mut a = app().with_agents(agents);
     open(&mut a, Some(crate::agents::PAGE_TITLE));

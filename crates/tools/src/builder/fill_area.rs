@@ -686,7 +686,7 @@ fn spawn_find(finder: AreaFinder, p: Point) -> Result<std::sync::mpsc::Receiver<
     HOVER_SEARCHES.with(|n| n.set(n.get() + 1));
     let (tx, done) = std::sync::mpsc::channel();
     let (back_tx, back) = std::sync::mpsc::channel();
-    let spawned = std::thread::Builder::new().name("vectorcraft-fill-area".into()).spawn(move || {
+    let spawned = std::thread::Builder::new().name("stibnitevector-fill-area".into()).spawn(move || {
         // The finder comes in through a channel, so a thread that does not start leaves it here.
         if let Ok(mut f) = back.recv() {
             let area = AreaFinder::find(&mut f, p);

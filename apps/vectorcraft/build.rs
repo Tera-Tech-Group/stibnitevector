@@ -47,17 +47,20 @@ fn main() -> Result<(), String> {
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() != Ok("windows") {
         return Ok(());
     }
-    println!("cargo:rerun-if-changed=../../assets/app-icon/vectorcraft.ico");
-    println!("cargo:rerun-if-changed=../../assets/app-icon/vectorcraft-nightly.ico");
+    println!("cargo:rerun-if-changed=../../assets/app-icon/stibnitevector.ico");
+    println!("cargo:rerun-if-changed=../../assets/app-icon/stibnitevector-nightly.ico");
     println!("cargo:rerun-if-env-changed=VECTORCRAFT_REQUIRE_WINRES");
     let mut res = winresource::WindowsResource::new();
     res.set_icon(build_channel::windows_icon_path(nightly))
-        .set("ProductName", if nightly { "VectorCraft Nightly" } else { "VectorCraft" })
-        .set("FileDescription", if nightly { "VectorCraft Nightly vector illustration editor" } else { "VectorCraft vector illustration editor" })
-        .set("CompanyName", "Learning Machines LLC")
+        .set("ProductName", if nightly { "StibniteVector Nightly" } else { "StibniteVector" })
+        .set(
+            "FileDescription",
+            if nightly { "StibniteVector Nightly vector illustration editor" } else { "StibniteVector vector illustration editor" },
+        )
+        .set("CompanyName", "Norite")
         .set("LegalCopyright", "Copyright (c) the VectorCraft authors. MIT OR Apache-2.0.")
-        .set("OriginalFilename", "vectorcraft.exe")
-        .set("InternalName", "vectorcraft");
+        .set("OriginalFilename", "stibnitevector.exe")
+        .set("InternalName", "stibnitevector");
     if nightly {
         // The Launcher verifies the PE ProductVersion against the exact feed identity, not FileVersion.
         res.set("ProductVersion", &built_version);
@@ -66,7 +69,7 @@ fn main() -> Result<(), String> {
         if std::env::var_os("VECTORCRAFT_REQUIRE_WINRES").is_some() {
             return Err(format!("embedding Windows resources failed: {e}"));
         }
-        println!("cargo:warning=vectorcraft.exe built without icon/version resources: {e}");
+        println!("cargo:warning=stibnitevector.exe built without icon/version resources: {e}");
     }
     Ok(())
 }

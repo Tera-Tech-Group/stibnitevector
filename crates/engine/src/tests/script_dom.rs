@@ -1440,7 +1440,7 @@ fn removing_the_last_path_of_a_compound_path_keeps_the_compound_path() {
     // The native format keeps it, and the other writers and Release Compound Path accept it.
     let back = vectorcraft_format::load(&vectorcraft_format::save(&doc, false)).unwrap();
     assert!(back.node(compound).is_some_and(|n| matches!(n.kind, NodeKind::Compound { .. }) && n.children().is_some_and(|c| c.is_empty())));
-    for format in ["svg", "pdf", "vectorcraft"] {
+    for format in ["svg", "pdf", "stibnitevector"] {
         s.execute("document.export", &json!({"format": format})).unwrap_or_else(|e| panic!("{format}: {e}"));
     }
     s.execute("select.set", &json!({"ids": [compound.0]})).unwrap();

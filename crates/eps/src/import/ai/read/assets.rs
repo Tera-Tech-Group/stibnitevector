@@ -24,7 +24,7 @@ const MAX_TAGGED: usize = 1_000_000;
 /// assets can list it.
 const MAX_MEMBERS: usize = 1_000_000;
 /// The note when a limit above cuts the collection short.
-pub(super) const CUT: &str = "the Asset Export collection has more assets, art or ids than VectorCraft reads: the assets past its limits are left out or hold less of their art";
+pub(super) const CUT: &str = "the Asset Export collection has more assets, art or ids than StibniteVector reads: the assets past its limits are left out or hold less of their art";
 
 /// An asset of the collection.
 #[derive(Debug)]

@@ -21,7 +21,7 @@ impl Mcp {
             .stdout(Stdio::piped())
             .stderr(Stdio::null())
             .spawn()
-            .expect("spawn vectorcraft-cli");
+            .expect("spawn stibnitevector-cli");
         let stdin = child.stdin.take();
         let stdout = BufReader::new(child.stdout.take().unwrap());
         Self { child, stdin, stdout, next: 1 }
@@ -67,7 +67,7 @@ impl Mcp {
         self.tool_json("run_command", json!({"command": command, "params": params}))
     }
     fn document(&mut self) -> Value {
-        let v = self.request("resources/read", json!({"uri": "vectorcraft://document/json"}));
+        let v = self.request("resources/read", json!({"uri": "stibnitevector://document/json"}));
         serde_json::from_str(v["result"]["contents"][0]["text"].as_str().unwrap()).unwrap()
     }
     fn art_count(&mut self) -> usize {
@@ -78,7 +78,7 @@ impl Mcp {
         let v =
             self.request("initialize", json!({"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "e2e", "version": "0"}}));
         let r = &v["result"];
-        assert_eq!(r["serverInfo"]["name"], "vectorcraft");
+        assert_eq!(r["serverInfo"]["name"], "stibnitevector");
         assert!(r["protocolVersion"].is_string());
         assert!(r["capabilities"]["tools"].is_object());
         self.notify("notifications/initialized");
@@ -210,7 +210,7 @@ fn export_formats_and_reopen() {
     let svg = tmp("e2e.svg");
     let pdf = tmp("e2e.pdf");
     let png = tmp("e2e.png");
-    m.tool("export", json!({"format": "vectorcraft", "path": dc}));
+    m.tool("export", json!({"format": "stibnitevector", "path": dc}));
     m.tool("export", json!({"path": svg}));
     m.tool("export", json!({"path": png, "scale": 0.25}));
     m.run("document.export", json!({"format": "pdf", "path": pdf}));

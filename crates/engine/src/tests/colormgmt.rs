@@ -1251,7 +1251,7 @@ fn a_saved_proof_setup_loads_back() {
     assert_eq!((r["path"].as_str(), r["target"].as_str(), r["intent"].as_str()), (Some(path.as_str()), Some(device.as_str()), Some("perceptual")));
     assert_eq!(vectorcraft_render::proof::view(), Default::default(), "saving leaves the proof view alone");
     let text = std::fs::read_to_string(&path).unwrap();
-    assert!(text.contains("\"format\": \"vectorcraft-proof-setup\"") && text.contains("\"version\": 1"), "{text}");
+    assert!(text.contains("\"format\": \"stibnitevector-proof-setup\"") && text.contains("\"version\": 1"), "{text}");
     let r = s.execute("view.proofSetup.read", &json!({"path": path})).unwrap();
     assert_eq!((r["target"].as_str(), r["preserveNumbers"].as_bool(), r["simulateBlack"].as_bool()), (Some(device.as_str()), Some(true), Some(true)));
     assert_eq!(vectorcraft_render::proof::view(), Default::default(), "reading changes nothing");
@@ -1320,12 +1320,12 @@ pub(crate) fn proof_setup_files_refuse_what_they_cannot_use() {
         std::fs::write(&p, text).unwrap();
         p
     };
-    let ok = r#"{"format": "vectorcraft-proof-setup", "version": 1, "target": "workingCmyk", "intent": "relative"}"#;
+    let ok = r#"{"format": "stibnitevector-proof-setup", "version": 1, "target": "workingCmyk", "intent": "relative"}"#;
     let cases = [
         (write("big.vcproof", &format!("{ok}{}", " ".repeat(64 << 10))), "larger than 65536 bytes"),
         (write("junk.vcproof", "not json"), "not a proof setup file"),
-        (write("other.vcproof", r#"{"format": "other", "version": 1}"#), "not a VectorCraft proof setup file"),
-        (write("newer.vcproof", &ok.replace("\"version\": 1", "\"version\": 2")), "made by a newer VectorCraft"),
+        (write("other.vcproof", r#"{"format": "other", "version": 1}"#), "not a StibniteVector proof setup file"),
+        (write("newer.vcproof", &ok.replace("\"version\": 1", "\"version\": 2")), "made by a newer StibniteVector"),
         (write("missing.vcproof", &ok.replace("workingCmyk", "cmyk:Not Loaded")), "the CMYK profile `Not Loaded`, which is not loaded"),
         (write("blind.vcproof", &ok.replace("workingCmyk", "deuteranopia")), "not a device to simulate"),
         (write("intent.vcproof", &ok.replace("relative", "vivid")), "unknown intent `vivid`"),
@@ -1407,7 +1407,7 @@ fn proof_setups_are_listed_by_names_that_load_them() {
     let folder = dir.join("Proof Setups");
     std::fs::create_dir_all(&folder).unwrap();
     s.attach_proof_setups(folder.clone());
-    let ok = r#"{"format": "vectorcraft-proof-setup", "version": 1, "target": "workingCmyk", "intent": "relative"}"#;
+    let ok = r#"{"format": "stibnitevector-proof-setup", "version": 1, "target": "workingCmyk", "intent": "relative"}"#;
     for file in ["Press.vcproof", "Press Matte.vcproof", "Loud.VCPROOF", " Lead.vcproof"] {
         std::fs::write(folder.join(file), ok).unwrap();
     }

@@ -9,7 +9,7 @@
 //! the document or its selection changed meanwhile: then nothing changes and the status bar says to
 //! run it again. The control channel, MCP and scripts run the commands at once, and so does every
 //! search on the web, in unit tests that don't set `off_the_ui_thread`, and with
-//! `VECTORCRAFT_SYNC_OPEN` set ([`available`]).
+//! `STIBNITEVECTOR_SYNC_OPEN` set ([`available`]).
 
 use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -94,7 +94,7 @@ pub fn start(app: &mut VectorcraftApp, command: &str, p: Value, from_panel: bool
     let counts = Arc::clone(&steps);
     let search = run.search();
     std::thread::Builder::new()
-        .name("vectorcraft-retype".into())
+        .name("stibnitevector-retype".into())
         .spawn(move || {
             let sink: ProgressSink = std::rc::Rc::new(move |done, total, _| {
                 let [done_now, total_now] = &*counts;

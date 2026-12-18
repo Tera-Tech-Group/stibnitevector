@@ -208,7 +208,7 @@ fn an_action_records_a_message_and_shows_it_again_when_played() {
 
 /// A folder of its own for one test's files, empty.
 fn scratch_folder(test: &str) -> std::path::PathBuf {
-    let dir = std::env::temp_dir().join(format!("vectorcraft-actions-{test}-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("stibnitevector-actions-{test}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     dir
@@ -632,7 +632,7 @@ fn a_save_panel_records_only_the_file_it_picks() {
     assert_eq!(app.run("file.saveCopy", json!({})).unwrap(), json!({"pending": "fileDialog"}));
     picker.cancel();
     crate::tests::picks::poll(&mut app, &ctx);
-    app.run("file.export.pdf", json!({"preset": "VectorCraft Default"})).unwrap();
+    app.run("file.export.pdf", json!({"preset": "StibniteVector Default"})).unwrap();
     picker.cancel();
     crate::tests::picks::poll(&mut app, &ctx);
     assert_eq!(app.run("file.saveCopy", json!({})).unwrap(), json!({"pending": "fileDialog"}));
@@ -751,7 +751,7 @@ fn stale_exports(test: &str, full: bool) {
             app.session.journal.push(("object.group".to_string(), json!({})));
         }
     }
-    app.run("file.export.pdf", json!({"preset": "VectorCraft Default"})).unwrap();
+    app.run("file.export.pdf", json!({"preset": "StibniteVector Default"})).unwrap();
     app.run("shape.rectangle", json!({"x": 10, "y": 10, "width": 20, "height": 20})).unwrap();
     let journal = app.session.journal.len();
     picker.answer_saved(&path, None);
@@ -770,7 +770,7 @@ fn stale_exports(test: &str, full: bool) {
 /// Save as PDF leaves a step out when canceling an undo group changes its artwork and preserves the journal length.
 #[test]
 fn a_pdf_export_is_not_recorded_after_a_same_length_journal_rewrite() {
-    stale_rewritten_export("rewritten-pdf", "Art.pdf", |app| app.run("file.export.pdf", json!({"preset": "VectorCraft Default"})));
+    stale_rewritten_export("rewritten-pdf", "Art.pdf", |app| app.run("file.export.pdf", json!({"preset": "StibniteVector Default"})));
 }
 
 /// Export As leaves a step out when canceling an undo group changes its snapshot and preserves the journal length.
@@ -821,7 +821,7 @@ fn a_pending_pdf_export_does_not_join_the_next_recording() {
     app.run("file.new", json!({"width": 200, "height": 100})).unwrap();
     app.run(START_RECORDING, json!({})).unwrap();
     let start = recording::recording_start(&app);
-    assert_eq!(app.run("file.export.pdf", json!({"preset": "VectorCraft Default"})).unwrap(), json!({"pending": "fileDialog"}));
+    assert_eq!(app.run("file.export.pdf", json!({"preset": "StibniteVector Default"})).unwrap(), json!({"pending": "fileDialog"}));
     app.run(STOP_RECORDING, json!({})).unwrap();
     app.run(START_RECORDING, json!({})).unwrap();
     assert_eq!(recording::recording_start(&app), start);
@@ -875,7 +875,7 @@ fn a_pending_pdf_export_is_recorded_after_another_export_is_canceled() {
     app.run("file.new", json!({"width": 200, "height": 100})).unwrap();
     app.run(START_RECORDING, json!({})).unwrap();
     for _ in 0..2 {
-        assert_eq!(app.run("file.export.pdf", json!({"preset": "VectorCraft Default"})).unwrap(), json!({"pending": "fileDialog"}));
+        assert_eq!(app.run("file.export.pdf", json!({"preset": "StibniteVector Default"})).unwrap(), json!({"pending": "fileDialog"}));
     }
     picker.cancel();
     crate::tests::picks::poll(&mut app, &ctx);
@@ -903,7 +903,7 @@ fn a_pdf_export_overwrite_warning_keeps_its_recording_snapshot() {
     st.imported_from = Some(path.into());
     st.import_losses = vec!["hidden type".into()];
     app.run(START_RECORDING, json!({})).unwrap();
-    assert_eq!(app.run("file.export.pdf", json!({"preset": "VectorCraft Default"})).unwrap(), json!({"pending": "fileDialog"}));
+    assert_eq!(app.run("file.export.pdf", json!({"preset": "StibniteVector Default"})).unwrap(), json!({"pending": "fileDialog"}));
     picker.answer_saved(path, None);
     crate::tests::picks::poll(&mut app, &ctx);
     let key = crate::dialogs::confirm::KIND;
@@ -975,7 +975,7 @@ fn a_save_without_a_recognized_extension_records_its_resolved_format() {
     app.run("file.saveAs", json!({"path": path, "svg": {"decimals": 3}})).unwrap();
     app.run(STOP_RECORDING, json!({})).unwrap();
     let steps = recorded_steps(&app);
-    assert_eq!(steps[0].params["format"], json!("vectorcraft"), "{}", steps[0].params);
+    assert_eq!(steps[0].params["format"], json!("stibnitevector"), "{}", steps[0].params);
     assert_eq!(steps[0].params["path"], json!(path));
     let written = std::fs::read(&path).unwrap();
     std::fs::remove_file(&path).unwrap();
@@ -1000,7 +1000,7 @@ fn an_in_place_save_plays_on_a_document_saved_in_another_format() {
     app.run("file.new", json!({"width": 200, "height": 100})).unwrap();
     app.run("file.saveAs", json!({"path": original})).unwrap();
     app.run(START_RECORDING, json!({})).unwrap();
-    app.run("file.save", json!({"path": original, "format": "vectorcraft", "options": {"version": 3}})).unwrap();
+    app.run("file.save", json!({"path": original, "format": "stibnitevector", "options": {"version": 3}})).unwrap();
     app.run(STOP_RECORDING, json!({})).unwrap();
     let before = std::fs::read(&original).unwrap();
     app.run("file.new", json!({"width": 200, "height": 100})).unwrap();
@@ -1112,7 +1112,7 @@ fn a_save_to_its_own_file_in_another_format_keeps_the_path() {
     app.run("file.new", json!({"width": 200, "height": 100})).unwrap();
     app.run("file.saveAs", json!({"path": poster})).unwrap();
     app.run(START_RECORDING, json!({})).unwrap();
-    app.run("file.save", json!({"path": poster, "format": "vectorcraft"})).unwrap();
+    app.run("file.save", json!({"path": poster, "format": "stibnitevector"})).unwrap();
     app.run("file.save", json!({"path": poster, "format": "svg"})).unwrap();
     app.run(STOP_RECORDING, json!({})).unwrap();
     let steps = recorded_steps(&app);
@@ -1136,7 +1136,7 @@ fn a_save_to_its_own_file_resolves_the_extension_before_removing_the_path() {
     app.run(STOP_RECORDING, json!({})).unwrap();
     let steps = recorded_steps(&app);
     assert_eq!(steps[0].params["path"], json!(poster));
-    assert_eq!(steps[0].params["format"], json!("vectorcraft"));
+    assert_eq!(steps[0].params["format"], json!("stibnitevector"));
     let _ = std::fs::remove_dir_all(&dir);
 }
 

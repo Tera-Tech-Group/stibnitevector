@@ -17,11 +17,11 @@ pub(in crate::ai_editing) const SYMBOL_OPTIONS: &str =
     "the 9-slice guides and export types of symbols are left out of the editing data for other apps";
 pub(in crate::ai_editing) const SYMBOL_CHANGES: &str =
     "the changes of dynamic symbol instances are kept in dictionary entries of their own, which other apps leave out";
-pub(crate) const DYNAMIC_KEY: &str = "VectorCraftDynamicSymbol";
-pub(crate) const OVERRIDES_KEY: &str = "VectorCraftSymbolOverrides";
+pub(crate) const DYNAMIC_KEY: &str = "StibniteVectorDynamicSymbol";
+pub(crate) const OVERRIDES_KEY: &str = "StibniteVectorSymbolOverrides";
 /// Version 1 declares that pattern matrices in this definition use its art coordinates.
 /// Foreign definitions without that declaration retain the reader's conservative fallback.
-pub(crate) const PATTERN_SPACE_KEY: &str = "VectorCraftSymbolPatternSpace";
+pub(crate) const PATTERN_SPACE_KEY: &str = "StibniteVectorSymbolPatternSpace";
 const MAX_OVERRIDES_BYTES: usize = 1 << 20;
 
 #[cfg(test)]

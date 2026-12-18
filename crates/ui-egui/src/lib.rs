@@ -6,13 +6,20 @@
 #![forbid(unsafe_code)]
 #![doc(test(attr(forbid(unsafe_code))))]
 
-/// VectorCraft as craft-update knows it, with its 128 px icon and accent colour: the update
-/// prompt shows both, and an AppImage's menu entry gets the icon.
+/// StibniteVector as craft-update knows it. Releases come from this repository, never from
+/// VectorCraft, and the accent is the Norite lead-gray badge.
 #[cfg(not(target_arch = "wasm32"))]
 pub const UPDATE_APP: craft::update::app::App = craft::update::app::App {
-    icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.vectorcraft.png")),
-    accent: Some([0xe8, 0x57, 0x3f]),
-    ..craft::update::suite::VECTORCRAFT
+    id: "stibnitevector",
+    name: "StibniteVector",
+    tagline: "Vector illustration",
+    repo: "Tera-Tech-Group/stibnitevector",
+    former_ids: &[],
+    former_names: &[],
+    icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/studio.norite.stibnitevector.png")),
+    accent: Some(crate::brand::ACCENT_RGB),
+    developer: "Norite",
+    bundle_id_override: Some("studio.norite.stibnitevector"),
 };
 
 /// Translate a UI string literal into the language the UI is drawn in (see [`i18n`]).
@@ -224,11 +231,11 @@ pub struct VectorcraftApp {
     clipboard_publishing: sysclip::Publishing,
     /// A URL to open through egui in the next frame's tick.
     pending_url: Option<String>,
-    /// `VECTORCRAFT_TITLEBAR` chose this window's frame (Linux and the BSDs), so Preferences › User
+    /// `STIBNITEVECTOR_TITLEBAR` chose this window's frame (Linux and the BSDs), so Preferences › User
     /// Interface › System Title Bar and VectorCraft Title Bar on Every Desktop do not apply while
     /// it is set. `false` unless the host sets it.
     pub titlebar_from_env: bool,
-    /// Linux and the BSDs: `VECTORCRAFT_TITLEBAR` is unset and the desktop would draw the window's
+    /// Linux and the BSDs: `STIBNITEVECTOR_TITLEBAR` is unset and the desktop would draw the window's
     /// frame on this session with Preferences › User Interface › System Title Bar on or off while
     /// VectorCraft Title Bar on Every Desktop is off, so the dialog says so under System Title Bar.
     /// Set by the desktop app from the frame decision when it opens the window; `false` elsewhere.

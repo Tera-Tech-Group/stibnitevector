@@ -709,7 +709,7 @@ fn directive_line(d: DirectiveName) -> &'static str {
         DirectiveName::IncludePath => "#includepath \"lib\"",
         DirectiveName::Script => "#script Tidy",
         DirectiveName::Strict => "#strict on",
-        DirectiveName::Target => "#target vectorcraft",
+        DirectiveName::Target => "#target stibnitevector",
         DirectiveName::TargetEngine => "#targetengine session",
     }
 }

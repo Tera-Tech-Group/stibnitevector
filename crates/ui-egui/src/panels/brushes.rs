@@ -116,7 +116,7 @@ fn preview_key(doc: &Document, def: &Value, art: Vec<&Node>) -> (u64, ArtResourc
 }
 
 /// The thumbnail store every stroke preview is kept in: the panel's, the library panels' and Brush Options'.
-const THUMBS: &str = "vectorcraft.brushes";
+const THUMBS: &str = "stibnitevector.brushes";
 
 /// A stroke preview in the thumbnail store: the [`preview_key`] of the brush with the resources it renders with, and
 /// the cell's width over its height in thousandths.

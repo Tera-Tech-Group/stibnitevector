@@ -301,7 +301,7 @@ pub fn start(app: &mut VectorcraftApp, p: Value) -> Result<Value, String> {
         // The app may have quit meanwhile: nothing to hand it to.
         let _ = tx.send((run, output));
     };
-    app.host.jobs().spawn("vectorcraft-plugin", Box::new(job));
+    app.host.jobs().spawn("stibnitevector-plugin", Box::new(job));
     Ok(push(app, Started { who, plugin, command: "plugin.run".into(), params, progress: shown, backend: Backend::Thread(done) }))
 }
 

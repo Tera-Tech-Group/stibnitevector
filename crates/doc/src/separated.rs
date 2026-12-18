@@ -25,13 +25,13 @@ pub const MAX_SAMPLES: u64 = 1 << 29;
 /// its plates.
 pub const MAX_PIXELS: u64 = 1 << 26;
 /// How a plate's ImageDescription starts.
-const MARK: &str = "VectorCraft plate ";
+const MARK: &str = "StibniteVector plate ";
 
 /// How the composite's ImageDescription starts when plates were read from files of their own.
-const FILES_MARK: &str = "VectorCraft plate files";
+const FILES_MARK: &str = "StibniteVector plate files";
 
 /// An optional separate line so older readers still find the original plate-file stamps.
-const HASHES_MARK: &str = "VectorCraft plate hashes";
+const HASHES_MARK: &str = "StibniteVector plate hashes";
 
 fn valid_plate_hash(hash: &str) -> bool {
     hash.strip_prefix("img").is_some_and(|hex| hex.len() == 16 && hex.bytes().all(|b| b.is_ascii_hexdigit()))
@@ -245,7 +245,7 @@ fn files_description(files: &[PlateFile]) -> String {
 }
 
 /// How the composite's ImageDescription line holding the clipping path starts.
-const CLIP_MARK: &str = "VectorCraft clip ";
+const CLIP_MARK: &str = "StibniteVector clip ";
 
 /// Longest clipping path kept (bytes of its JSON).
 const MAX_CLIP: usize = 16 << 20;

@@ -2565,7 +2565,7 @@ fn a_ready_placed_bitmap() {
     let mut src = Session::new();
     src.execute("file.new", &json!({"width": 60, "height": 30})).unwrap();
     src.execute("shape.rectangle", &json!({"x": 0, "y": 0, "width": 60, "height": 30})).unwrap();
-    let dir = std::env::temp_dir().join(format!("vectorcraft-placed-redraw-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("stibnitevector-placed-redraw-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let path = dir.join("card.vectorcraft");
     std::fs::write(&path, vectorcraft_format::save_file(&src.active().unwrap().doc)).unwrap();
@@ -4129,7 +4129,7 @@ fn without_a_worker_a_heavy_canvas() {
     frame(&mut app);
     let k = app.canvas.key.clone().unwrap();
     assert_eq!((k.revision, k.cy), (app.session.active().unwrap().revision, app.view().unwrap().center.y), "rendered whole after the edit");
-    // With a worker's build settings and no worker (VECTORCRAFT_SYNC_RENDER), a heavy document
+    // With a worker's build settings and no worker (STIBNITEVECTOR_SYNC_RENDER), a heavy document
     // renders every change of view at once.
     app.canvas.waits_for_still = false;
     app.canvas.last_ms = 50.0;
@@ -4235,7 +4235,7 @@ fn a_bitmap_for_another_documents_file() {
     let mut src = Session::new();
     src.execute("file.new", &json!({"width": 70, "height": 40})).unwrap();
     src.execute("shape.ellipse", &json!({"x": 0, "y": 0, "width": 70, "height": 40})).unwrap();
-    let dir = std::env::temp_dir().join(format!("vectorcraft-placed-pan-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("stibnitevector-placed-pan-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let path = dir.join("badge.vectorcraft");
     std::fs::write(&path, vectorcraft_format::save_file(&src.active().unwrap().doc)).unwrap();
@@ -4289,7 +4289,7 @@ fn a_documents_placed_key_moves_only_for_bitmaps_of_its_own_files() {
     let mut src = Session::new();
     src.execute("file.new", &json!({"width": 60, "height": 30})).unwrap();
     src.execute("shape.rectangle", &json!({"x": 0, "y": 0, "width": 60, "height": 30})).unwrap();
-    let dir = std::env::temp_dir().join(format!("vectorcraft-placed-key-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("stibnitevector-placed-key-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let path = dir.join("card.vectorcraft");
     std::fs::write(&path, vectorcraft_format::save_file(&src.active().unwrap().doc)).unwrap();
@@ -4369,7 +4369,7 @@ fn a_documents_font_key_follows_the_fonts_while_it_shows_a_placed_document() {
     let mut src = Session::new();
     src.execute("file.new", &json!({"width": 60, "height": 30})).unwrap();
     src.execute("text.create", &json!({"x": 5, "y": 20, "text": "Card", "font": "Inter"})).unwrap();
-    let dir = std::env::temp_dir().join(format!("vectorcraft-font-key-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("stibnitevector-font-key-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let path = dir.join("card.vectorcraft");
     std::fs::write(&path, vectorcraft_format::save_file(&src.active().unwrap().doc)).unwrap();
@@ -4442,7 +4442,7 @@ fn a_frame_drawn_again_at_a_new_placed_value_draws_where_the_bitmaps_since_the_l
     let mut src = Session::new();
     src.execute("file.new", &json!({"width": 60, "height": 30})).unwrap();
     src.execute("shape.rectangle", &json!({"x": 0, "y": 0, "width": 60, "height": 30})).unwrap();
-    let dir = std::env::temp_dir().join(format!("vectorcraft-placed-changes-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("stibnitevector-placed-changes-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let path = dir.join("card.vectorcraft");
     std::fs::write(&path, vectorcraft_format::save_file(&src.active().unwrap().doc)).unwrap();
@@ -8599,7 +8599,7 @@ fn a_plug_in_change_in_a_placed_document() {
     src.execute("file.new", &json!({"width": 70, "height": 40})).unwrap();
     let rect = src.execute("shape.rectangle", &json!({"x": 0, "y": 0, "width": 70, "height": 40})).unwrap()["id"].clone();
     src.execute("effect.apply", &json!({"effect": vectorcraft_plugins::effect::effect_id(id), "ids": [rect]})).unwrap();
-    let dir = std::env::temp_dir().join(format!("vectorcraft-placed-plugins-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("stibnitevector-placed-plugins-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let path = dir.join("badge.vectorcraft");
     std::fs::write(&path, vectorcraft_format::save_file(&src.active().unwrap().doc)).unwrap();
@@ -8647,7 +8647,7 @@ fn a_font_change_with_a_placed_document() {
     let mut src = Session::new();
     src.execute("file.new", &json!({"width": 70, "height": 40})).unwrap();
     src.execute("text.create", &json!({"x": 5, "y": 30, "text": "Card", "font": "Placedredraw Sans", "size": 30})).unwrap();
-    let dir = std::env::temp_dir().join(format!("vectorcraft-placed-fonts-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("stibnitevector-placed-fonts-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let path = dir.join("card.vectorcraft");
     std::fs::write(&path, vectorcraft_format::save_file(&src.active().unwrap().doc)).unwrap();

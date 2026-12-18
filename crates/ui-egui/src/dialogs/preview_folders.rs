@@ -6,7 +6,7 @@
 pub(super) const PREVIEW_KEEP: std::time::Duration = std::time::Duration::from_secs(3600);
 
 /// The folder Save for Web's browser previews go to inside the system's temporary folder.
-pub(super) const ROOT: &str = "VectorCraft Save for Web";
+pub(super) const ROOT: &str = "StibniteVector Save for Web";
 
 /// The preview page's name from the document's title `stem`: one file name in the preview folder.
 /// `file_stem` gives back a title it can't take a stem of ("../.."), so one with a separator or of
@@ -37,7 +37,7 @@ thread_local! {
 /// a failed preview leaves no folder behind. The log says when it can't be removed.
 pub(super) fn remove_preview_folder(dir: &str) {
     if let Err(e) = std::fs::remove_dir_all(dir) {
-        log::warn!("vectorcraft: the browser preview folder {dir} can't be removed: {e}");
+        log::warn!("stibnitevector: the browser preview folder {dir} can't be removed: {e}");
     }
 }
 
@@ -58,7 +58,7 @@ pub(super) fn preview_folder_under(tmp: &std::path::Path, root: &str, keep: std:
     let beside = format!("{root} ");
     remove_old(tmp, &beside, keep);
     preview_folder(&tmp.join(root), keep).or_else(|e| {
-        log::warn!("vectorcraft: a browser preview can't use {e}, so the preview goes to a new folder of its own");
+        log::warn!("stibnitevector: a browser preview can't use {e}, so the preview goes to a new folder of its own");
         new_folder(tmp, &beside)
     })
 }

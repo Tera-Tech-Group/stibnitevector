@@ -9,7 +9,7 @@ schedule. The installed policy
 Its `producer_workflow_id` is the registration of `nightly.yml` on main, read with:
 
 ```bash
-gh api repos/storytold/vectorcraft/actions/workflows/nightly.yml --jq .id
+gh api repos/storytold/stibnitevector/actions/workflows/nightly.yml --jq .id
 ```
 
 The callers pass no platform secrets. The unsigned reusable caller's maximum OIDC/attestation
@@ -51,7 +51,7 @@ switch between `release` and `nightly-signer`, so the switch happens before the 
 
 **Registry admission.** The signer requires the protected policy's `platforms` map to equal the
 run app's admitted targets in craft-common-actions' `nightly-apps.json`, and it refuses rather
-than sign a subset. VectorCraft's row admits `linux-x86_64`, `windows-x86_64` and `macos-aarch64`, with
+than sign a subset. StibniteVector's row admits `linux-x86_64`, `windows-x86_64` and `macos-aarch64`, with
 each target's entrypoint and asset pattern, since craft-common-actions #370 (in the pin).
 
 **Manual actors.** `bflatastic`, `dylanmtaylor`, `echelon`, `FredApps` and `skylartaylor`, in the
@@ -72,8 +72,8 @@ Read on 2026-11-24; re-read anything that may have moved before `nightly-signer`
 
 | Field | Value | Source |
 |---|---|---|
-| `repository_id` | `1398097510` | `gh api repos/storytold/vectorcraft --jq .id` |
-| `producer_workflow_id` | `430275079` | `gh api repos/storytold/vectorcraft/actions/workflows/nightly.yml --jq .id` |
+| `repository_id` | `1398097510` | `gh api repos/storytold/stibnitevector --jq .id` |
+| `producer_workflow_id` | `430275079` | `gh api repos/storytold/stibnitevector/actions/workflows/nightly.yml --jq .id` |
 | `producer_tooling_revision`, `signer_tooling_revision`, `producer_workflow_ref` | `be00e5cc…` (craft-common-actions #371 after #370, #369 and #364) | The callers' pin |
 | `manual_actors` / `automatic_signer_actors` | the five release managers / `[]` | release-managers team (id 19837241) members who can push; equals the producer caller's `manual-actors` |
 | `max_age_seconds`, `max_artifact_bytes` | `86400`, `2147483648` | Go-live checklist |
@@ -86,11 +86,11 @@ The signer reads the policy from `nightly-signer`, so a candidate is admitted on
 ## Ownership and interface
 
 - `.github/workflows/nightly.yml`: default-main registration of the unsigned producer, named
-  `VectorCraft unsigned nightly`, enabled for manual dispatch by `manual-actors`; no signing secrets
+  `StibniteVector unsigned nightly`, enabled for manual dispatch by `manual-actors`; no signing secrets
   may be passed or inherited.
 - `.github/workflows/nightly-sign.yml`: top-level registration on `nightly-signer`, enabled for manual dispatch,
   and only ever fast-forwards to reviewed main commits. It rejects wrong repository/event/actual branch,
-  including same-name tags. Its constant whole-run concurrency (`vectorcraft-nightly-release`) is distinct
+  including same-name tags. Its constant whole-run concurrency (`stibnitevector-nightly-release`) is distinct
   from stable, cancellation is off and `queue: max` must be hosted-qualified. The caller itself passes no
   credentials; only the shared callee's sign jobs bind the `release` environment, which must admit
   `nightly-signer` alongside `release` before the first dispatch.
@@ -110,9 +110,9 @@ The signer reads the policy from `nightly-signer`, so a candidate is admitted on
 - Exact context guards on `nightly.yml` and `nightly-sign.yml` (including multi-line continuation checks).
 - Manual actors match the reviewed release-managers list in both `nightly.yml` and `.github/nightly-signing-policy.json`, with `automatic_signer_actors` empty.
 - Both callers pin the same immutable `craft-common-actions` commit in `uses` and `tooling-revision`.
-- No nightly schedule is registered, no cache actions or secrets appear in the app callers, and `nightly-sign.yml` retains its literal root `concurrency` block (`group: vectorcraft-nightly-release`, `cancel-in-progress: false`, `queue: max`).
+- No nightly schedule is registered, no cache actions or secrets appear in the app callers, and `nightly-sign.yml` retains its literal root `concurrency` block (`group: stibnitevector-nightly-release`, `cancel-in-progress: false`, `queue: max`).
 - Policy v3 schema, platform rows, bounds, required main-push CI workflow, and SonarCloud project identity match `sonar-project.properties`, and the Sonar gate shape keeps every live condition once with accepted failures inside the reviewed issue scope.
-- The signer guards `refs/heads/nightly-signer`, passes `app-name: vectorcraft`, and the policy's
+- The signer guards `refs/heads/nightly-signer`, passes `app-name: stibnitevector`, and the policy's
   `release_branch` names it.
 - A trust-closure scan reads every workflow: nothing binds an `environment`, only `nightly-sign.yml`
   calls `nightly-release.yml` (at a full SHA), and the only caller of the shared stable `release.yml`
@@ -140,18 +140,18 @@ runs them with the Windows PowerShell suites, and `.github/workflows/nightly-mac
 verifies the unsigned bundle behind the `full-ci` label.
 
 Every packaged Linux Nightly format starts the app the same way, through one launcher
-(`packaging/linux/nightly-launch.sh`): the deb/rpm's `/usr/bin/vectorcraft-nightly`, the AppImage's
-`AppRun`, the Arch handoff's `bin/vectorcraft` and the Flatpak's `/app/bin/vectorcraft`. It runs the
+(`packaging/linux/nightly-launch.sh`): the deb/rpm's `/usr/bin/stibnitevector-nightly`, the AppImage's
+`AppRun`, the Arch handoff's `bin/stibnitevector` and the Flatpak's `/app/bin/stibnitevector`. It runs the
 GUI beside it (`<app>-bin`, the standard Nightly layout;
-`/usr/lib/vectorcraft-nightly/vectorcraft-bin` for deb/rpm, `/app/libexec/vectorcraft-bin` inside the
+`/usr/lib/stibnitevector-nightly/stibnitevector-bin` for deb/rpm, `/app/libexec/stibnitevector-bin` inside the
 Flatpak) with `--launch-profile nightly-v1 --profile-root <dir> -- "$@"`, and passes a version query,
 help or the Launcher's own `--launch-profile` invocation straight through. The plain tar's
-`vectorcraft` is craft-common-actions' shared template instead
+`stibnitevector` is craft-common-actions' shared template instead
 (`packaging/linux/nightly-tar-launch.sh`, #363 rendered for this app): it adds its own tokens unless the first argument is already a `--launch-profile` pair,
-execs `vectorcraft-bin` beside it with
-`--profile-root <${XDG_DATA_HOME:-~/.local/share}/ai.storyteller.vectorcraft.nightly> --`, and asks a
+execs `stibnitevector-bin` beside it with
+`--profile-root <${XDG_DATA_HOME:-~/.local/share}/studio.norite.stibnitevector.nightly> --`, and asks a
 bare `--version`/`-V` in the Launcher's form. The
-Nightly tar therefore holds `vectorcraft` (launcher), `vectorcraft-bin` (GUI), `vectorcraft.png`
+Nightly tar therefore holds `stibnitevector` (launcher), `stibnitevector-bin` (GUI), `stibnitevector.png`
 (the Nightly art) and the notices.
 
 The build switch is `VECTORCRAFT_BUILD_CHANNEL=nightly-v1`, which `apps/vectorcraft/build.rs` turns
@@ -162,14 +162,14 @@ to cargo. A nightly build without that identity refuses to build.
 
 The executable answers `--version`, `-V` and the Launcher's `--launch-profile nightly-v1
 --profile-root <abs> --version` before root validation, logging, IPC or any window, with exactly
-`VectorCraft <version> (nightly-v1)`. A nightly without a profile is refused (exit 2) with the
-message to open VectorCraft Nightly from ArtCraft Launcher; a stable build refuses the profile. That
+`StibniteVector <version> (nightly-v1)`. A nightly without a profile is refused (exit 2) with the
+message to open StibniteVector Nightly from Norite Launcher; a stable build refuses the profile. That
 refusal goes to standard error, which a Launcher launch records: a release build has no console, so
 a Nightly started outside the Launcher exits 2 without a dialog. A native message box would need a
 new dependency (the workspace denies `unsafe_code`, and a cross-platform dialog crate would change
 `Cargo.lock`); the Launcher is the supported way in.
 
-A nightly does not update itself: Help › Check for Updates says that ArtCraft Launcher manages
+A nightly does not update itself: Help › Check for Updates says that Norite Launcher manages
 the Nightly's updates, and the startup check, the pending install and the updater itself are not
 created (`updates_ui::Runtime` keeps no updater unless `os_window::stable_services_allowed()`). The
 craft-update records, downloads and logs otherwise live in the stable app's folders, which the

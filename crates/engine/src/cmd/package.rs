@@ -259,7 +259,7 @@ fn editing_data(name: &str, bytes: &[u8]) -> Result<Option<Document>> {
     Ok(doc)
 }
 
-/// Collect dependencies depth-first so nested VectorCraft files are rewritten before
+/// Collect dependencies depth-first so nested StibniteVector files are rewritten before
 /// their parents: each parent can record the final hash of the rewritten child.
 /// Cycles, excessive nesting, and unreadable children are reported, not fatal.
 struct Collector<'a> {

@@ -901,7 +901,7 @@ fn temp_path(target: &Path) -> io::Result<PathBuf> {
     let n = NEXT.fetch_add(1, Ordering::Relaxed);
     // Leave room for the process id and counter even at their maximum lengths.
     let name = name.to_string_lossy();
-    let name = if name.len() > 180 { "vectorcraft" } else { &name };
+    let name = if name.len() > 180 { "stibnitevector" } else { &name };
     Ok(target.with_file_name(format!(".{name}.{}-{n}.tmp", std::process::id())))
 }
 

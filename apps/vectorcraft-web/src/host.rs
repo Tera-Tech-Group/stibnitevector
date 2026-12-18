@@ -26,7 +26,7 @@
 
 /// The app id in the host messages (`vectorcraft:ready`).
 #[cfg(target_arch = "wasm32")]
-const APP: &str = "vectorcraft";
+const APP: &str = "stibnitevector";
 
 /// The largest file taken from the host page, refused before it is copied into the app's memory.
 pub(crate) const MAX_OPEN_BYTES: usize = 512 << 20;
@@ -48,12 +48,12 @@ pub(crate) enum Refusal {
 /// start `fonts:`, which the host contract keeps for a refused font list.
 pub(crate) fn refused_text(name: &str, why: Refusal) -> String {
     let why = match why {
-        Refusal::NotBytes => "VectorCraft opens a file sent as `bytes`, not as `file`".to_string(),
+        Refusal::NotBytes => "StibniteVector opens a file sent as `bytes`, not as `file`".to_string(),
         Refusal::TooLarge { size } => format!("its {size} bytes are over the {} MiB a host can open", MAX_OPEN_BYTES >> 20),
-        Refusal::NoMemory { size } => format!("VectorCraft hasn't the memory for its {size} bytes"),
-        Refusal::Unreadable => "VectorCraft couldn't read its `bytes`".to_string(),
+        Refusal::NoMemory { size } => format!("StibniteVector hasn't the memory for its {size} bytes"),
+        Refusal::Unreadable => "StibniteVector couldn't read its `bytes`".to_string(),
     };
-    format!("vectorcraft:open {name}: {why}")
+    format!("stibnitevector:open {name}: {why}")
 }
 
 #[cfg(target_arch = "wasm32")]
@@ -101,7 +101,7 @@ mod bridge {
             self.host().listen(move |message| match message {
                 Message::Open { name, data } => bridge.open(name.as_deref(), &data),
                 Message::AttachPdf { name, .. } => {
-                    bridge.refuse(&format!("vectorcraft:attach-pdf {name}: VectorCraft opens a PDF with vectorcraft:open; it attaches no pages"))
+                    bridge.refuse(&format!("stibnitevector:attach-pdf {name}: StibniteVector opens a PDF with stibnitevector:open; it attaches no pages"))
                 }
                 // `host` (what the host supports) changes nothing. VectorCraft takes no host fonts,
                 // and the contract lets such an app ignore `fonts`. It hands nothing off and
@@ -126,7 +126,7 @@ mod bridge {
 
         fn open(&self, name: Option<&str>, data: &FileData) {
             let Some(name) = name else {
-                self.refuse("vectorcraft:open needs the file's `name`: VectorCraft opens a file by its extension");
+                self.refuse("stibnitevector:open needs the file's `name`: StibniteVector opens a file by its extension");
                 return;
             };
             // Copied before the inbox is locked: the lock is never held across a call into the page.
@@ -192,7 +192,7 @@ mod tests {
     fn a_refused_open_names_the_file_and_the_reason() {
         let refused = |why| {
             let text = refused_text("a.svg", why);
-            assert!(text.starts_with("vectorcraft:open a.svg: "), "{text}");
+            assert!(text.starts_with("stibnitevector:open a.svg: "), "{text}");
             text
         };
         let not_bytes = refused(Refusal::NotBytes);

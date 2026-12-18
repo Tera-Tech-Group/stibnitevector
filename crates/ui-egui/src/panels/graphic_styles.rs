@@ -1342,7 +1342,7 @@ mod tests {
     fn delete_confirmation_keeps_the_style_restored_by_revert() {
         let mut app = app();
         app.run("graphicStyle.new", json!({"name": "Mine"})).unwrap();
-        let file = std::env::temp_dir().join(format!("vectorcraft-style-delete-revert-{}.vectorcraft", std::process::id()));
+        let file = std::env::temp_dir().join(format!("stibnitevector-style-delete-revert-{}.vectorcraft", std::process::id()));
         app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|err| err.to_string())));
         app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|err| err.to_string())));
         app.run("file.saveAs", json!({"path": file.to_string_lossy()})).unwrap();

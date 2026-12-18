@@ -17,7 +17,7 @@ from nightly_paths import OwnedBuildRoot
 
 MAX_TEMPLATE_BYTES = 256 * 1024
 
-IDENTIFIER = "ai.storyteller.vectorcraft.nightly"
+IDENTIFIER = "studio.norite.stibnitevector.nightly"
 ASSOCIATIONS = ("CFBundleDocumentTypes", "CFBundleURLTypes", "UTExportedTypeDeclarations", "UTImportedTypeDeclarations")
 VERSION = re.compile(r"([0-9]+\.[0-9]+\.[0-9]+)-nightly\.([0-9]{8})\.[0-9]+\.[0-9]+\.g([0-9a-f]{12})\Z")
 
@@ -33,15 +33,15 @@ def render(template: bytes, version: str, commit: str) -> bytes:
     for key in ASSOCIATIONS:
         data.pop(key, None)
     data.update(
-        CFBundleDisplayName="VectorCraft Nightly",
-        CFBundleName="VectorCraft Nightly",
+        CFBundleDisplayName="StibniteVector Nightly",
+        CFBundleName="StibniteVector Nightly",
         CFBundleIdentifier=IDENTIFIER,
-        CFBundleExecutable="VectorCraft",
-        CFBundleIconFile="vectorcraft-nightly",
+        CFBundleExecutable="StibniteVector",
+        CFBundleIconFile="stibnitevector-nightly",
         CFBundleShortVersionString=match[1],
         CFBundleVersion=match[1],
-        VectorCraftVersion=version,
-        VectorCraftBuildCommit=commit,
+        StibniteVectorVersion=version,
+        StibniteVectorBuildCommit=commit,
     )
     return plistlib.dumps(data, fmt=plistlib.FMT_XML, sort_keys=False)
 

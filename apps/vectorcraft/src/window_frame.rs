@@ -104,7 +104,7 @@ struct CaptionLayout {
 
 impl egui::Plugin for CaptionLayout {
     fn debug_name(&self) -> &'static str {
-        "vectorcraft.caption_layout"
+        "stibnitevector.caption_layout"
     }
 
     fn input_hook(&mut self, _ctx: &egui::Context, raw: &mut egui::RawInput) {
@@ -281,7 +281,7 @@ mod tests {
         let host = WindowHost::of(&ctx);
         let before = host.frame();
         assert!(matches!(before, super::Frame::Integrated(_)));
-        super::install_caption_layout(&ctx, |key| (key == "VECTORCRAFT_CAPTION_LAYOUT").then(|| "close:".into()));
+        super::install_caption_layout(&ctx, |key| (key == "STIBNITEVECTOR_CAPTION_LAYOUT").then(|| "close:".into()));
         let mut raw = egui::RawInput { focused: false, ..Default::default() };
         super::caption_layout_input(&ctx, &mut raw);
         let _ = ctx.run_logic(&raw, |_| {});

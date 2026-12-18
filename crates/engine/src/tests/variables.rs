@@ -479,7 +479,7 @@ fn a_document_with_two_text_variables_on_one_type_object_opens_unchanged() {
     s.execute("variable.bind", &json!({"variable": "Title", "ids": [t.0]})).unwrap();
     Arc::make_mut(&mut s.doc_mut().unwrap().doc).variables.bind(t, "Price");
     s.execute("dataset.new", &json!({"name": "D", "values": {"Title": "Hat", "Price": "9.99"}})).unwrap();
-    let saved = s.execute("document.export", &json!({"format": "vectorcraft"})).unwrap()["dataBase64"].clone();
+    let saved = s.execute("document.export", &json!({"format": "stibnitevector"})).unwrap()["dataBase64"].clone();
 
     let mut o = Session::new();
     o.execute("document.open", &json!({"name": "two.vectorcraft", "dataBase64": saved})).unwrap();

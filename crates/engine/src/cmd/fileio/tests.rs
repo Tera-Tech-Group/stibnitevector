@@ -71,8 +71,8 @@ fn opens_every_readable_format() {
     let svgz = vectorcraft_svg::compress(&svg);
 
     for (name, bytes, format) in [
-        ("a.vectorcraft", native.clone(), "vectorcraft"),
-        ("a.drawcraft", native, "vectorcraft"),
+        ("a.vectorcraft", native.clone(), "stibnitevector"),
+        ("a.drawcraft", native, "stibnitevector"),
         ("a.svg", svg.into_bytes(), "svg"),
         ("a.svgz", svgz, "svgz"),
         ("a.pdf", pdf.clone(), "pdf"),
@@ -80,7 +80,7 @@ fn opens_every_readable_format() {
     ] {
         let r = open(&mut s, name, &bytes);
         assert_eq!(r["format"], format, "{name}");
-        assert_eq!(r["title"], if format == "vectorcraft" { "Untitled-1" } else { name }, "{name}");
+        assert_eq!(r["title"], if format == "stibnitevector" { "Untitled-1" } else { name }, "{name}");
         assert!(s.doc().unwrap().doc.node_count() >= 2, "{name}: the rectangle came through");
     }
     for (name, kind) in [
@@ -540,7 +540,7 @@ fn export_extensions_name_every_writable_format() {
     assert_eq!(
         exts,
         [
-            "vectorcraft",
+            "stibnitevector",
             "svg",
             "svgz",
             "pdf",
@@ -578,7 +578,7 @@ fn formats_query_lists_readers_writers_and_options() {
     assert_eq!(
         ids("writable"),
         [
-            "vectorcraft",
+            "stibnitevector",
             "svg",
             "svgz",
             "pdf",
@@ -691,7 +691,7 @@ fn export_without_path_returns_bytes_and_never_retargets() {
     s.execute("document.save", &json!({"path": doc_path})).unwrap();
     let copy = dir.join("copy.vectorcraft").to_string_lossy().to_string();
     let r = s.execute("document.export", &json!({"path": copy})).unwrap();
-    assert_eq!(r["format"], "vectorcraft");
+    assert_eq!(r["format"], "stibnitevector");
     assert!(vectorcraft_format::sniff(&std::fs::read(&copy).unwrap()));
     assert_eq!(s.doc().unwrap().path.as_deref(), Some(doc_path.as_str()), "exporting the native format keeps the document's path");
     let r = s.execute("document.export", &json!({"format": "jpg"})).unwrap();
@@ -762,7 +762,7 @@ fn export_for_screens_one_page_per_pdf_unique_names() {
     assert_eq!(r["files"][0]["name"], "Artboard-3@0.5x.jpg");
     assert_eq!(image::load_from_memory(&b64(&r["files"][0])).unwrap().width(), 50);
     // A native row: each artboard as a document of its own to edit.
-    let r = s.execute("document.exportForScreens", &json!({"range": "1", "formats": [{"format": "vectorcraft"}]})).unwrap();
+    let r = s.execute("document.exportForScreens", &json!({"range": "1", "formats": [{"format": "stibnitevector"}]})).unwrap();
     assert!(r["files"][0]["name"].as_str().unwrap().ends_with(".vectorcraft"), "{r}");
     let _ = std::fs::remove_dir_all(dir);
 }

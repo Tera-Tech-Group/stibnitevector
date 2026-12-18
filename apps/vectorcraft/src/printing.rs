@@ -381,8 +381,11 @@ mod system {
             use std::io::Write as _;
             use std::sync::atomic::{AtomicU64, Ordering};
             static NEXT: AtomicU64 = AtomicU64::new(0);
-            let test_path =
-                std::env::temp_dir().join(format!("vectorcraft-printer-papers-{}-{}.test", std::process::id(), NEXT.fetch_add(1, Ordering::Relaxed)));
+            let test_path = std::env::temp_dir().join(format!(
+                "stibnitevector-printer-papers-{}-{}.test",
+                std::process::id(),
+                NEXT.fetch_add(1, Ordering::Relaxed)
+            ));
             let Ok(mut test) = std::fs::File::options().write(true).create_new(true).open(&test_path) else { return papers };
             let written = test.write_all(
                 b"{\n\
@@ -717,7 +720,7 @@ mod setup_tests {
         let pid_file = dir.path().join("pid");
         let mut fallback = Command::new("sh");
         fallback.arg("-c").arg("echo $$ > \"$1\"; exit 3").arg("sh").arg(&pid_file);
-        let reaper = start_first([Command::new("vectorcraft-no-such-program"), fallback]).unwrap().expect("a reaper on Linux");
+        let reaper = start_first([Command::new("stibnitevector-no-such-program"), fallback]).unwrap().expect("a reaper on Linux");
         let status = reaper.join().unwrap().unwrap();
         assert_eq!(status.code(), Some(3), "the fallback ran after the missing program");
         let pid = std::fs::read_to_string(&pid_file).unwrap();
@@ -732,7 +735,7 @@ mod setup_tests {
     #[test]
     fn with_no_command_starting_the_last_error_is_returned() {
         // A missing program fails with NotFound; a directory fails with PermissionDenied.
-        let err = start_first([Command::new("vectorcraft-no-such-program"), Command::new("/")]).unwrap_err();
+        let err = start_first([Command::new("stibnitevector-no-such-program"), Command::new("/")]).unwrap_err();
         assert_eq!(err.kind(), std::io::ErrorKind::PermissionDenied);
     }
 }

@@ -965,7 +965,7 @@ fn a_marks_layer_whose_key_holds_other_text_is_still_the_marks_layer() {
     let (r, marks) = marked_page(&mut s);
     let layer = marks["layer"].as_u64().unwrap();
     s.execute("layer.setProps", &json!({"id": layer, "locked": false})).unwrap();
-    s.execute("object.setProps", &json!({"ids": [layer], "data": {"vectorcraft-registration-marks": "sheet"}})).unwrap();
+    s.execute("object.setProps", &json!({"ids": [layer], "data": {"stibnitevector-registration-marks": "sheet"}})).unwrap();
     // The marks are still left out of the cut, and the registration still follows them.
     let mut ids = ids_of(&marks);
     ids.push(r);

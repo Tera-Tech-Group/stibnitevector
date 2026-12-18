@@ -446,11 +446,11 @@ fn file_info_edits_a_files_own_title_and_the_document_follows() {
 fn restored_file_info_title_keeps_authored_spaces() {
     let mut s = session();
     std::sync::Arc::make_mut(&mut s.doc_mut().unwrap().doc).metadata.title = Some("Release  Plan".into());
-    for format in ["vectorcraft", "svg", "pdf"] {
+    for format in ["stibnitevector", "svg", "pdf"] {
         let bytes = b64(&s.execute("document.export", &json!({"format": format, "preserveEditing": true})).unwrap());
         let mut reopened = Session::new();
         let reply = open_named(&mut reopened, &format!("again.{format}"), &bytes);
-        assert_eq!(reply["restored"], format != "vectorcraft", "{format}");
+        assert_eq!(reply["restored"], format != "stibnitevector", "{format}");
         assert_eq!(reopened.doc().unwrap().doc.metadata.title.as_deref(), Some("Release  Plan"), "{format}");
         assert_eq!(titles(&mut reopened)[1], "Release  Plan", "{format}");
     }
@@ -461,7 +461,7 @@ fn the_files_own_title_is_kept_by_saves_and_written_by_exports() {
     let mut s = Session::new();
     open_named(&mut s, "box.svg", svg_titled("<title>Access paths</title>").as_bytes());
     // The native file: its own title is the document's name, the File Info title survives.
-    let native = b64(&s.execute("document.export", &json!({"format": "vectorcraft"})).unwrap());
+    let native = b64(&s.execute("document.export", &json!({"format": "stibnitevector"})).unwrap());
     let mut t = Session::new();
     open_named(&mut t, "other.vectorcraft", &native);
     assert_eq!(titles(&mut t), ["box.svg", "Access paths"]);

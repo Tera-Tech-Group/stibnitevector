@@ -17420,7 +17420,7 @@ fn static_symbols_write_no_dynamic_entries() {
         doc.insert(Some(layer), usize::MAX, i).unwrap();
     }
     let p = program(&doc);
-    assert!(!p.contains("VectorCraftDynamicSymbol") && !p.contains("VectorCraftSymbolOverrides"));
+    assert!(!p.contains("StibniteVectorDynamicSymbol") && !p.contains("StibniteVectorSymbolOverrides"));
     assert!(export_ai_editing(&doc, &opts()).unwrap().warnings.is_empty());
     let back = read_back(&doc);
     assert!(!back.symbols[0].dynamic);

@@ -1,5 +1,5 @@
-//! `--present-mode <mode>` (or `VECTORCRAFT_PRESENT_MODE`) and `--frame-latency <frames>` (or
-//! `VECTORCRAFT_FRAME_LATENCY`) set how the window's frames reach the display for one launch. The
+//! `--present-mode <mode>` (or `STIBNITEVECTOR_PRESENT_MODE`) and `--frame-latency <frames>` (or
+//! `STIBNITEVECTOR_FRAME_LATENCY`) set how the window's frames reach the display for one launch. The
 //! modes are `fifo` (vsync), `autovsync` (the default: wgpu picks relaxed vsync, which tears a late
 //! frame, else vsync, by what the driver offers) and `novsync` (wgpu picks Immediate, else Mailbox,
 //! else Fifo). A mode the driver may not offer is never requested. The latency is the number of
@@ -88,18 +88,18 @@ impl Overrides {
         Ok(false)
     }
 
-    /// Fills what the flags left unset from `VECTORCRAFT_PRESENT_MODE` and `VECTORCRAFT_FRAME_LATENCY`.
+    /// Fills what the flags left unset from `STIBNITEVECTOR_PRESENT_MODE` and `STIBNITEVECTOR_FRAME_LATENCY`.
     /// Unset or empty is no override; a variable is not read when its flag was given.
     pub fn with_env(self, mode_var: Option<OsString>, latency_var: Option<OsString>) -> Result<Self, String> {
         let set = |v: Option<OsString>| v.filter(|v| !v.is_empty()).map(|v| v.to_string_lossy().into_owned());
         let mode = match (self.mode, set(mode_var)) {
             (Some(m), _) => Some(m),
-            (None, Some(v)) => Some(mode("VECTORCRAFT_PRESENT_MODE", Some(&v))?),
+            (None, Some(v)) => Some(mode("STIBNITEVECTOR_PRESENT_MODE", Some(&v))?),
             (None, None) => None,
         };
         let latency = match (self.latency, set(latency_var)) {
             (Some(n), _) => Some(n),
-            (None, Some(v)) => Some(latency("VECTORCRAFT_FRAME_LATENCY", Some(&v))?),
+            (None, Some(v)) => Some(latency("STIBNITEVECTOR_FRAME_LATENCY", Some(&v))?),
             (None, None) => None,
         };
         Ok(Self { mode, latency })
@@ -227,9 +227,9 @@ mod tests {
         assert_eq!(none.with_env(Some("FIFO".into()), Some("2".into())), Ok(Overrides { mode: Some(Mode::Fifo), latency: Some(2) }));
         assert_eq!(
             none.with_env(Some("mailbox".into()), None),
-            Err("VECTORCRAFT_PRESENT_MODE needs fifo, autovsync or novsync, not `mailbox`".into())
+            Err("STIBNITEVECTOR_PRESENT_MODE needs fifo, autovsync or novsync, not `mailbox`".into())
         );
-        assert_eq!(none.with_env(None, Some("0".into())), Err("VECTORCRAFT_FRAME_LATENCY needs 1, 2 or 3 frames, not `0`".into()));
+        assert_eq!(none.with_env(None, Some("0".into())), Err("STIBNITEVECTOR_FRAME_LATENCY needs 1, 2 or 3 frames, not `0`".into()));
         // A flag wins, and its variable is not read, so a bad value there doesn't stop the app.
         let flags = Overrides { mode: Some(Mode::NoVsync), latency: Some(3) };
         assert_eq!(flags.with_env(Some("bad".into()), Some("9".into())), Ok(flags));

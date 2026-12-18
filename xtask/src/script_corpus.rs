@@ -430,7 +430,7 @@ fn download(url: &str, out: &Path, max: u64) -> Result<(), String> {
         "--retry",
         "3",
         "-A",
-        "VectorCraft-dev",
+        "StibniteVector-dev",
         "--max-filesize",
         &max.max(1).to_string(),
         "-o",

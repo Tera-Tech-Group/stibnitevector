@@ -920,7 +920,7 @@ pub(crate) fn pump(app: &mut VectorcraftApp, ctx: &egui::Context) {
         });
         let wake = ctx.clone();
         app.jobs().spawn(
-            "vectorcraft-dxf-preview",
+            "stibnitevector-dxf-preview",
             Box::new(move || {
                 let imported = scope
                     .run(|| vectorcraft_engine::guard::catch_panic(|| fileio::dxfimport::import_drawing_held(&file.bytes, &o, path.as_deref())))
@@ -1620,7 +1620,7 @@ mod tests {
                 let _ = std::fs::remove_dir_all(&self.0);
             }
         }
-        let dir = std::env::temp_dir().join(format!("vectorcraft-dxf-xref-{name}-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("stibnitevector-dxf-xref-{name}-{}", std::process::id()));
         std::fs::create_dir_all(dir.join("moved")).unwrap();
         let dxf = |pairs: &[(i32, &str)]| pairs.iter().map(|(c, v)| format!("{c:>3}\n{v}\n")).collect::<String>().into_bytes();
         let host = dxf(&[

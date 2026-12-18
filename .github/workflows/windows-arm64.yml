@@ -1,15 +1,9 @@
-# Windows ARM64 build and smoke test.
-#
-# Release packages on arm64-windows are produced on x64 runners via cross-compilation
-# (target: aarch64-pc-windows-msvc) using MSVC's ARM64 cross tools, then installed and run
-# on GitHub Actions' native windows-11-arm runner.
+# Windows ARM64 check. Rust is installed with the upstream toolchain action. The shared
+# craft-common-actions workflow pulls step-security/dtolnay-rust-toolchain, which a private
+# repository cannot use without a StepSecurity subscription.
 name: Windows ARM64
 
-# Nightly on main and on pushes to `release` (dependency and runner-image drift shows up within a
-# day, and always before a release ships), and on PRs that change the Windows packaging itself.
 on:
-  schedule:
-    - cron: "3 5 * * *"
   push:
     branches: [release]
   pull_request:
@@ -26,11 +20,13 @@ permissions:
   contents: read
 
 jobs:
-  windows-arm64:
-    # Intentionally tracked at @main (not SHA-pinned) so org-wide CI improvements, security fixes, and build optimizations propagate without PR churn across all craftapp repos.
-    uses: storytold/craft-common-actions/.github/workflows/windows-arm64.yml@main
-    with:
-      app-name: vectorcraft
-      app-dir: VectorCraft
-      install-relative-path: Programs/ArtCraft/VectorCraft
-      install-scope: perUser
+  check:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+        with:
+          toolchain: 1.100.0
+          targets: aarch64-pc-windows-msvc
+      - name: Check the app and CLI for Windows ARM64
+        run: cargo check --locked -p vectorcraft -p vectorcraft-cli --target aarch64-pc-windows-msvc

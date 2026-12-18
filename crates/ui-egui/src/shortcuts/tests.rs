@@ -2293,7 +2293,7 @@ fn a_filter_plugin_keeps_its_shortcut_when_replaced_or_reloaded() {
     assert!(plugin_open(&app, id), "the replaced filter has parameters");
     assert_eq!(item_shortcut(&app, "plugin.dialog", json!({ "id": id })).as_deref(), Some(chord));
     close_top_dialog(&mut app, false);
-    let folder = std::env::temp_dir().join(format!("vectorcraft-ui-filter-shortcut-{}", std::process::id()));
+    let folder = std::env::temp_dir().join(format!("stibnitevector-ui-filter-shortcut-{}", std::process::id()));
     std::fs::create_dir_all(&folder).unwrap();
     std::fs::write(folder.join("filter.wasm"), wasm("Reloaded", with_params)).unwrap();
     app.run("plugin.reload", json!({ "path": folder.display().to_string() })).unwrap();

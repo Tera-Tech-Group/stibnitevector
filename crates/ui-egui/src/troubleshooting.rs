@@ -15,11 +15,11 @@ pub const COPIED: &str = "Copied the troubleshooting info";
 /// The status message at launch when the last session stopped responding and was closed before it
 /// answered again.
 pub const LAST_SESSION_STOPPED: &str =
-    "The last session of VectorCraft stopped responding before it closed. Help › Copy Troubleshooting Info copies the details for a bug report";
+    "The last session of StibniteVector stopped responding before it closed. Help › Copy Troubleshooting Info copies the details for a bug report";
 
 /// The status message at launch when the crash log has entries that no earlier launch reported.
 pub const EARLIER_SESSION_ERROR: &str =
-    "An earlier session of VectorCraft recorded an internal error in its crash log. Help › Copy Troubleshooting Info copies it for a bug report";
+    "An earlier session of StibniteVector recorded an internal error in its crash log. Help › Copy Troubleshooting Info copies it for a bug report";
 
 /// The key of the frame's temporary data that the status bar sets when it drew
 /// [`EARLIER_SESSION_ERROR`].

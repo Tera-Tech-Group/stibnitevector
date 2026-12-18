@@ -34,7 +34,7 @@ pub enum Extension {
 }
 
 /// The `NSError` domain of the errors the extensions give Quick Look.
-pub const ERROR_DOMAIN: &str = "ai.storyteller.vectorcraft.quicklook";
+pub const ERROR_DOMAIN: &str = "studio.norite.stibnitevector.quicklook";
 
 #[link(name = "Foundation", kind = "framework")]
 // SAFETY: The system exports NSExtensionMain with this C ABI.

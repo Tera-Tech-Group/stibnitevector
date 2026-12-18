@@ -289,7 +289,7 @@ fn save_as_takes_on_path_format_and_options() {
     let svg = s.execute("file.formatOptions", &json!({"format": "svg"})).unwrap();
     assert_eq!(svg["options"]["outlineText"]["value"], false, "another format shows its defaults");
     let ids: Vec<&str> = o["saveFormats"].as_array().unwrap().iter().map(|f| f["id"].as_str().unwrap()).collect();
-    assert_eq!(ids, ["vectorcraft", "template", "pdf", "svg", "svgz", "ai", "eps"]);
+    assert_eq!(ids, ["stibnitevector", "template", "pdf", "svg", "svgz", "ai", "eps"]);
     // SVGZ is gzip-compressed SVG and reopens as SVGZ.
     let svgz = path(&d, "doc.svgz");
     s.execute("file.saveAs", &json!({"path": svgz})).unwrap();
@@ -313,7 +313,7 @@ fn a_new_document_offers_the_native_options_used_last() {
     let opts = json!({"preview": true, "embedProfiles": false, "pdfCompatible": true, "separateArtboards": true, "range": "1"});
     s.execute("file.saveAs", &json!({"path": path(&d, "a.vectorcraft"), "options": opts})).unwrap();
     s.execute("file.new", &json!({"width": 100, "height": 100})).unwrap();
-    let o = s.execute("file.formatOptions", &json!({"format": "vectorcraft"})).unwrap();
+    let o = s.execute("file.formatOptions", &json!({"format": "stibnitevector"})).unwrap();
     let value = |k: &str| o["options"][k]["value"].clone();
     assert_eq!((value("preview"), value("embedProfiles"), value("pdfCompatible")), (json!(true), json!(false), json!(true)));
     assert_eq!(
@@ -349,7 +349,7 @@ fn save_a_copy_keeps_the_path_title_and_modified_state() {
     s.execute("file.saveCopy", &json!({"path": copy})).unwrap();
     assert!(std::fs::read_to_string(&copy).unwrap().starts_with("<?xml"));
     let st = s.doc().unwrap();
-    assert_eq!((st.path.as_deref(), st.format, st.title()), (Some(native.as_str()), "vectorcraft", "poster.vectorcraft".to_string()));
+    assert_eq!((st.path.as_deref(), st.format, st.title()), (Some(native.as_str()), "stibnitevector", "poster.vectorcraft".to_string()));
     assert!(st.is_dirty(), "a copy leaves the document modified");
     let _ = std::fs::remove_dir_all(d);
 }
@@ -416,7 +416,7 @@ fn templates_suggest_a_name_in_the_templates_folder_and_open_untitled() {
     // With no preference the folder is under the user's home (where there is one).
     s.prefs.templates_folder.clear();
     if let Some(f) = crate::cmd::fileio::templates_folder(&s.prefs) {
-        assert!(f.ends_with("VectorCraft Templates"), "{f}");
+        assert!(f.ends_with("StibniteVector Templates"), "{f}");
     }
     let _ = std::fs::remove_dir_all(d);
 }
@@ -425,7 +425,7 @@ fn templates_suggest_a_name_in_the_templates_folder_and_open_untitled() {
 fn old_file(legacy: bool) -> Vec<u8> {
     let text = String::from_utf8(vectorcraft_format::save(&vectorcraft_doc::Document::new(50.0, 50.0), false)).unwrap();
     let text = if legacy {
-        text.replacen("\"format\":\"vectorcraft\"", "\"format\":\"drawcraft\"", 1)
+        text.replacen("\"format\":\"stibnitevector\"", "\"format\":\"drawcraft\"", 1)
     } else {
         text.replacen(&format!("\"version\":{}", vectorcraft_format::VERSION), "\"version\":1", 1)
     };
@@ -521,7 +521,7 @@ fn save_plans_suggest_names_and_folders() {
     s.execute("file.info", &json!({"title": "Map"})).unwrap();
     let plan = |s: &Session, mode, p: Value| save_plan(s, mode, &p).unwrap();
     let p = plan(&s, SaveMode::Save, json!({}));
-    assert_eq!((p.path, p.name.as_str(), p.format.id, p.folder), (None, "Map.vectorcraft", "vectorcraft", None));
+    assert_eq!((p.path, p.name.as_str(), p.format.id, p.folder), (None, "Map.vectorcraft", "stibnitevector", None));
     assert_eq!(plan(&s, SaveMode::Copy, json!({"format": "pdf"})).name, "Map copy.pdf");
     assert_eq!(plan(&s, SaveMode::Template, json!({"format": "svg"})).format.id, "template", "a template is native or .ait");
     // A native template by default; .ait when the format, else the path, names it.
@@ -581,7 +581,7 @@ fn a_pdf_opened_in_part_is_not_saved_back_over_the_whole_file() {
     // One page of it: Save asks for a name instead of dropping the other page.
     s.execute("document.open", &json!({"path": pdf, "pages": "1"})).unwrap();
     let st = s.doc().unwrap();
-    assert_eq!((st.path.as_deref(), st.format), (None, "vectorcraft"));
+    assert_eq!((st.path.as_deref(), st.format), (None, "stibnitevector"));
     assert!(s.execute("document.save", &json!({})).unwrap().get("dataBase64").is_some());
     let _ = std::fs::remove_dir_all(d);
 }
@@ -901,7 +901,7 @@ fn eps_save_bounds_large_page_preview_without_cropping_vector_or_editing_data() 
 #[test]
 fn units_and_ruler_guides_survive_save_and_reopen() {
     let d = dir("units-guides");
-    for ext in ["vectorcraft", "pdf", "ai", "eps"] {
+    for ext in ["stibnitevector", "pdf", "ai", "eps"] {
         let mut s = Session::new();
         s.execute("file.new", &json!({"width": 200, "height": 100, "units": "Millimeters"})).unwrap();
         s.execute("guide.add", &json!({"vertical": true, "pos": 50})).unwrap();
@@ -936,9 +936,9 @@ fn svg_keeps_units_and_guides_only_with_preserve_editing() {
             }
             s.execute(command, &params).unwrap();
             let text = std::fs::read_to_string(&p).unwrap();
-            let kept = text.contains("units=\"centimeters\"") && text.contains("<vectorcraft:guide orientation=\"vertical\"");
+            let kept = text.contains("units=\"centimeters\"") && text.contains("<stibnitevector:guide orientation=\"vertical\"");
             assert_eq!(kept, preserve, "{command}, preserve {preserve}: {text}");
-            assert_eq!(text.contains("vectorcraft:settings"), preserve, "{command}, preserve {preserve}");
+            assert_eq!(text.contains("stibnitevector:settings"), preserve, "{command}, preserve {preserve}");
         }
     }
     // No separate option writes them without Preserve Editing: the same call succeeds without it.
@@ -1092,7 +1092,7 @@ fn a_save_that_ends_during_an_interaction_records_no_undo_step() {
 #[test]
 fn a_guide_hidden_or_locked_on_its_own_survives_save_and_reopen() {
     let d = dir("guide-flags");
-    for ext in ["vectorcraft", "pdf", "ai", "eps"] {
+    for ext in ["stibnitevector", "pdf", "ai", "eps"] {
         let mut s = Session::new();
         s.execute("file.new", &json!({"width": 200, "height": 100})).unwrap();
         for pos in [10, 20, 30] {

@@ -59,31 +59,21 @@ pub fn credits() -> Credits {
     Credits::new(contributors, models, TOTAL_COMMITS)
 }
 
-/// The URL of the community Discord, or empty when the command gives none.
-pub(crate) fn discord_url(app: &mut VectorcraftApp) -> String {
-    let reply = app.session.execute("help.discord", &serde_json::json!({})).unwrap_or_default();
-    reply["url"].as_str().unwrap_or_default().to_string()
-}
-
 /// The About tab's contents.
 pub fn about_info(app: &mut VectorcraftApp) -> AboutInfo {
-    let discord = discord_url(app);
     let links = crate::community::link_urls(app).map(|(label, url)| AboutLink::new(tl!(label), url));
     let mut built_with =
-        tl!("Part of ArtCraft. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono (OFL). Icons: Lucide (ISC) + VectorCraft.").to_string();
+        tl!("Part of Norite. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono (OFL). Icons: Lucide (ISC) + StibniteVector.")
+            .to_string();
     // The GPU the window renders with, for bug reports (Preferences › Performance picks it).
     if let Some(adapter) = &app.graphics_adapter {
         built_with.push('\n');
         built_with.push_str(&crate::i18n::fmt(tl!("Graphics: {adapter}"), &[("adapter", adapter.as_str())]));
     }
-    let mut info = AboutInfo::new(crate::os_window::name(), tl!("Open-source vector illustration in pure Rust."), crate::os_window::version())
+    AboutInfo::new(crate::os_window::name(), tl!("Vector illustration from the Norite Suite."), crate::os_window::version())
         .links(links)
         .built_with(built_with)
-        .icon(crate::brand::image());
-    if !discord.is_empty() {
-        info = info.community(AboutLink::new(tl!("Join our Discord"), discord));
-    }
-    info
+        .icon(crate::brand::image())
 }
 
 /// Help › About: opens the dialog on the window's host unless it is open. Before the window's first

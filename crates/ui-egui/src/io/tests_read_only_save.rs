@@ -231,7 +231,7 @@ fn readonly_automation_continuation_keeps_the_prefix_and_never_opens_a_panel() {
 #[test]
 fn readonly_background_completion_resumes_the_original_uid_without_repeating_save() {
     for streamed in [false, true] {
-        let format = if streamed { "vectorcraft" } else { "svg" };
+        let format = if streamed { "stibnitevector" } else { "svg" };
         let (mut app, files) = app(format, ErrorKind::ReadOnlyFilesystem);
         let original = files.lock().unwrap().original.clone();
         let uid = app.session.doc().unwrap().uid;
@@ -340,7 +340,7 @@ fn readonly_changed_format_in_the_document_portal_asks_for_its_options_before_wr
 #[test]
 fn readonly_typed_save_checks_sidecars_before_writing_and_after_retry() {
     for in_background in [false, true] {
-        let (mut app, files) = app("vectorcraft", ErrorKind::PermissionDenied);
+        let (mut app, files) = app("stibnitevector", ErrorKind::PermissionDenied);
         app.run("artboard.new", json!({"x": 100, "y": 0, "width": 40, "height": 40, "name": "B"})).unwrap();
         app.session.doc_mut().unwrap().save_options.insert("separateArtboards".into(), json!(true));
         let before = state(&app);

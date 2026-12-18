@@ -14,7 +14,7 @@ use vectorcraft_tools::Cursor;
 /// `cursor-` so the catalog and the app's icon set never hold the same name. Registered beside
 /// the app's icon set in the host build.
 pub static CURSOR_ICONS: AppIcons = AppIcons::new(
-    "vectorcraft-cursors",
+    "stibnitevector-cursors",
     None,
     &[
         ("cursor-anchor-point", include_bytes!("../../../assets/cursors/cursor-anchor-point.svg")),

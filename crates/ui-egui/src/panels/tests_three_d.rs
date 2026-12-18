@@ -595,7 +595,7 @@ fn a_mixed_selection_still_lists_the_first_effects_own_custom_bevel() {
 #[test]
 fn an_own_custom_bevel_named_like_a_file_bevel_gets_its_own_label() {
     use crate::dialogs::revolve::bevel_options;
-    let dir = std::env::temp_dir().join(format!("vectorcraft-ui-bevels-own-label-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("stibnitevector-ui-bevels-own-label-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     let mut app = app();

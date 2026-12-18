@@ -268,7 +268,7 @@ fn spawn_merge(map: Arc<BuilderMap>, touched: Touched, gap: f64, inputs: Vec<Mer
     let gate = testing::take();
     #[cfg(test)]
     let tell = background_finished().tell();
-    let spawned = std::thread::Builder::new().name("vectorcraft-shape-builder-merge".into()).spawn(move || {
+    let spawned = std::thread::Builder::new().name("stibnitevector-shape-builder-merge".into()).spawn(move || {
         // The sender goes first, so the count comes after the result or the merge's failure.
         #[cfg(test)]
         let (_tell, tx) = (tell, tx);

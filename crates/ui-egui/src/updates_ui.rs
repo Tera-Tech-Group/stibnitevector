@@ -123,8 +123,8 @@ pub(crate) fn check(app: &mut VectorcraftApp) -> Result<Value, String> {
                 // One notice is enough: a second Check while it is open shows nothing new.
                 if !h.is_open::<HostedAlert>() {
                     h.open(HostedAlert::new(Alert::new(
-                        tl!("VectorCraft Updates").to_string(),
-                        tl!("VectorCraft Nightly's updates come from ArtCraft Launcher.").to_string(),
+                        tl!("StibniteVector Updates").to_string(),
+                        tl!("StibniteVector Nightly's updates come from Norite Launcher.").to_string(),
                     )));
                 }
             });
@@ -145,7 +145,7 @@ pub(crate) fn check(app: &mut VectorcraftApp) -> Result<Value, String> {
     #[cfg(target_arch = "wasm32")]
     dialogs.with(|h| {
         h.open(HostedAlert::new(Alert::new(
-            tl!("VectorCraft Updates").to_string(),
+            tl!("StibniteVector Updates").to_string(),
             tl!("Update check is not supported in the web browser.").to_string(),
         )));
     });
@@ -306,7 +306,7 @@ mod tests {
     /// The folder that holds `name`'s update records.
     #[cfg(not(target_arch = "wasm32"))]
     fn update_root(name: &str) -> std::path::PathBuf {
-        std::env::temp_dir().join(format!("vectorcraft-updates-{}-{name}", std::process::id()))
+        std::env::temp_dir().join(format!("stibnitevector-updates-{}-{name}", std::process::id()))
     }
 
     /// An updater that reads its records and the launcher's pins only under [`update_root`].
@@ -332,8 +332,8 @@ mod tests {
         craft::update::Release {
             tag: "v99.0.0".into(),
             version: craft::update::parse_version("99.0.0"),
-            name: "VectorCraft 99.0.0".into(),
-            html_url: "https://github.com/storytold/vectorcraft/releases/tag/v99.0.0".into(),
+            name: "StibniteVector 99.0.0".into(),
+            html_url: "https://github.com/Tera-Tech-Group/stibnitevector/releases/tag/v99.0.0".into(),
             ..Default::default()
         }
     }
@@ -344,9 +344,9 @@ mod tests {
         use craft::update::{Arch, Asset, Os, PackageKind, Platform, pick_asset};
 
         let mut release = release_99();
-        let universal = "vectorcraft-99.0.0-macos-universal.dmg";
-        let intel = "vectorcraft-99.0.0-macos-x86_64.dmg";
-        let silicon = "vectorcraft-99.0.0-macos-aarch64.dmg";
+        let universal = "stibnitevector-99.0.0-macos-universal.dmg";
+        let intel = "stibnitevector-99.0.0-macos-x86_64.dmg";
+        let silicon = "stibnitevector-99.0.0-macos-aarch64.dmg";
         release.assets = [universal, intel, silicon].map(|name| Asset { name: name.into(), ..Default::default() }).into();
         let stems: Vec<_> = crate::UPDATE_APP.stems().collect();
         for (arch, expected) in [(Arch::X64, intel), (Arch::Arm64, silicon)] {
@@ -677,7 +677,7 @@ mod tests {
         assert_eq!(opened, 0, "a nightly opens no update dialog on its own");
         // Asked to check, it says who manages its updates instead of asking about a release.
         check(&mut app).unwrap();
-        assert!(app.dialogs().unwrap().with(|h| h.is_open::<HostedAlert>()), "the check names ArtCraft Launcher");
+        assert!(app.dialogs().unwrap().with(|h| h.is_open::<HostedAlert>()), "the check names Norite Launcher");
     }
 
     #[test]

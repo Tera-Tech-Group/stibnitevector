@@ -101,7 +101,7 @@ fn check_program(program: &Path, folder_id: &str, packaged: bool) -> Result<(), 
     let path = program.display();
     let ids = File::open(program).and_then(|file| program_ids(file, 1024 * 1024)).map_err(|e| format!("{path}: {e}"))?;
     if ids.is_empty() {
-        return Err(format!("{path} has no font folder id (built before the font folder, or not a VectorCraft program)"));
+        return Err(format!("{path} has no font folder id (built before the font folder, or not a StibniteVector program)"));
     }
     for (id, has_tag) in ids {
         if id == list::EMBEDDED_ID {
@@ -292,7 +292,7 @@ mod tests {
     fn only_programs_built_for_the_folder_allow_its_files_to_be_installed() {
         let base = tempfile::tempdir().unwrap();
         let dest = base.path().join("fonts");
-        let program = base.path().join("vectorcraft");
+        let program = base.path().join("stibnitevector");
         let marker = list::ID_MARKER;
         let reference = base.path().join("reference");
         write(&root(), None, &reference, &[], Some(false), false).unwrap();
@@ -327,7 +327,7 @@ mod tests {
         let root = root();
         let base = tempfile::tempdir().unwrap();
         let dest = base.path().join("fonts");
-        let program = base.path().join("vectorcraft");
+        let program = base.path().join("stibnitevector");
         let id = reference_id(&root, base.path());
         let marked_id = format!("{}{id}", list::ID_MARKER);
         std::fs::write(&program, &marked_id).unwrap();
@@ -349,7 +349,7 @@ mod tests {
         let root = root();
         let base = tempfile::tempdir().unwrap();
         let dest = base.path().join("fonts");
-        let program = base.path().join("vectorcraft");
+        let program = base.path().join("stibnitevector");
         let id = reference_id(&root, base.path());
         std::fs::write(&program, format!("{}{id}:{}", list::ID_MARKER, list::PACKAGED_ID_TAG)).unwrap();
         write(&root, None, &dest, &[&program], Some(false), true).unwrap();

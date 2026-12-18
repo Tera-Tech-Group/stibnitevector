@@ -230,7 +230,7 @@ fn build_catalogs(web: bool, embedded: &[craft::ui::fonts::EmbeddedFace], served
     let offered = offered_codes(web, &configured_face_scripts(false, embedded, served));
     let (i18n, problems) = I18n::from_sources(sources(CATALOGS, unpack), &offered);
     for problem in problems {
-        log::warn!("vectorcraft: interface language catalog: {problem}");
+        log::warn!("stibnitevector: interface language catalog: {problem}");
     }
     i18n
 }
@@ -338,8 +338,8 @@ pub fn system_lang() -> Lang {
         return Lang::EN;
     }
     *SYSTEM.get_or_init(|| {
-        // `VECTORCRAFT_LOCALE` (a `:` list) overrides everything, also handy for screenshots.
-        let forced = std::env::var("VECTORCRAFT_LOCALE")
+        // `STIBNITEVECTOR_LOCALE` (a `:` list) overrides everything, also handy for screenshots.
+        let forced = std::env::var("STIBNITEVECTOR_LOCALE")
             .ok()
             .and_then(|list| list.split(':').filter(|tag| !is_c_locale(tag)).find_map(|tag| i18n().match_tag(tag)));
         forced.unwrap_or_else(|| i18n().system_lang())

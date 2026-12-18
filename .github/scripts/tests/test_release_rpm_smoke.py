@@ -37,7 +37,7 @@ class SmokeLifecycleTests(unittest.TestCase):
             return self.app
 
         self.launch = self.start_patch(smoke.subprocess, "Popen", side_effect=launch)
-        self.start_patch(smoke.subprocess, "check_output", return_value="vectorcraft-cli 0.25.0\n")
+        self.start_patch(smoke.subprocess, "check_output", return_value="stibnitevector-cli 0.25.0\n")
         self.connect = self.start_patch(smoke.socket, "create_connection", return_value=self.channel)
         self.start_patch(smoke.time, "sleep")
 
@@ -62,7 +62,7 @@ class SmokeLifecycleTests(unittest.TestCase):
         self.assertEqual(report["result"]["documents"][0]["title"], "original-smoke.svg")
         requests = [json.loads(call.args[0]) for call in self.stream.write.call_args_list]
         self.assertEqual(requests[0]["method"], "auth")
-        self.assertEqual(requests[0]["params"]["token"], self.launch.call_args.kwargs["env"]["VECTORCRAFT_CONTROL_TOKEN"])
+        self.assertEqual(requests[0]["params"]["token"], self.launch.call_args.kwargs["env"]["STIBNITEVECTOR_CONTROL_TOKEN"])
         self.assert_cleaned_up()
 
     def test_missing_runtime_dependency_prevents_launch(self):
@@ -130,7 +130,7 @@ class SmokeLifecycleTests(unittest.TestCase):
         self.assert_cleaned_up()
 
     def test_unresponsive_child_is_killed_after_termination_timeout(self):
-        self.app.wait.side_effect = [subprocess.TimeoutExpired("vectorcraft", 10), 0]
+        self.app.wait.side_effect = [subprocess.TimeoutExpired("stibnitevector", 10), 0]
         smoke.run_smoke(self.results)
         self.app.kill.assert_called_once()
         self.assert_cleaned_up()

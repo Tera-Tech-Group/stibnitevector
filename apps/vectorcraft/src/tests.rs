@@ -326,7 +326,7 @@ fn windows_editor_busy_paste_reports_the_error_without_inserting() {
         },
     );
     assert_eq!(reported.as_deref(), Some(craft::platform::clipboard::ClipboardError::Busy.to_string().as_str()));
-    assert_eq!(ctx.data_mut(|data| data.remove_temp::<String>(egui::Id::unique("vectorcraft.clipboard.key_error"))), reported);
+    assert_eq!(ctx.data_mut(|data| data.remove_temp::<String>(egui::Id::unique("stibnitevector.clipboard.key_error"))), reported);
     assert!(raw.events.is_empty());
 }
 
@@ -827,7 +827,7 @@ fn desktop_titlebar_opt_in_keeps_caption_overrides_on_tiling_desktops() {
         true,
         |key| (key == "appTitleBar").then_some(serde_json::Value::Bool(true)),
         |key| match key {
-            "VECTORCRAFT_CAPTION_STYLE" => Some("breeze".into()),
+            "STIBNITEVECTOR_CAPTION_STYLE" => Some("breeze".into()),
             "CRAFT_CAPTION_STYLE" => Some("windows".into()),
             "CRAFT_CAPTION_LAYOUT" => Some("close:maximize,minimize".into()),
             _ => None,
@@ -844,7 +844,7 @@ fn desktop_titlebar_opt_in_keeps_caption_overrides_on_tiling_desktops() {
 #[cfg(target_os = "linux")]
 #[test]
 fn saved_titlebar_layout_survives_focus_and_follows_desktop_without_an_override() {
-    const CHILD: &str = "VECTORCRAFT_TITLEBAR_LAYOUT_CHILD";
+    const CHILD: &str = "STIBNITEVECTOR_TITLEBAR_LAYOUT_CHILD";
     if std::env::var_os(CHILD).is_none() {
         let config = tempfile::tempdir().unwrap();
         std::fs::create_dir(config.path().join("gtk-3.0")).unwrap();
@@ -852,7 +852,7 @@ fn saved_titlebar_layout_survives_focus_and_follows_desktop_without_an_override(
             .args(["--exact", "tests::saved_titlebar_layout_survives_focus_and_follows_desktop_without_an_override", "--nocapture"])
             .env(CHILD, "1")
             .env("XDG_CONFIG_HOME", config.path())
-            .env_remove("VECTORCRAFT_CAPTION_LAYOUT")
+            .env_remove("STIBNITEVECTOR_CAPTION_LAYOUT")
             .env_remove("CRAFT_CAPTION_LAYOUT")
             .output()
             .unwrap();
@@ -883,8 +883,8 @@ fn saved_titlebar_layout_survives_focus_and_follows_desktop_without_an_override(
     ] {
         std::fs::write(&settings, format!("[Settings]\ngtk-decoration-layout={initial}\n")).unwrap();
         let read_env = |key: &str| match key {
-            "VECTORCRAFT_CAPTION_STYLE" => Some("breeze".into()),
-            "VECTORCRAFT_CAPTION_LAYOUT" => app.map(str::to_owned),
+            "STIBNITEVECTOR_CAPTION_STYLE" => Some("breeze".into()),
+            "STIBNITEVECTOR_CAPTION_LAYOUT" => app.map(str::to_owned),
             "CRAFT_CAPTION_LAYOUT" => shared.map(str::to_owned),
             _ => None,
         };
@@ -973,7 +973,7 @@ fn help_links_open_through_the_main_windows_link_opener() {
 
     app.open_link("help.discord");
     frames.idle(2, |ui| app.tick(ui.ctx()));
-    assert_eq!(*opened.lock().unwrap(), ["https://discord.gg/artcraft"], "the opener gets the link once");
+    assert_eq!(*opened.lock().unwrap(), ["https://norite.studio/stibnitevector"], "the opener gets the link once");
     assert!(frames.opened().is_empty(), "the integration is not asked to open it too");
 }
 
@@ -1041,7 +1041,7 @@ fn shortcut_overrides_from_an_earlier_version_load() {
 /// plug-ins it loads; with no choice up they open at once.
 #[test]
 fn command_line_files_wait_for_the_choice_about_a_stopped_plug_in() {
-    let temp = tempfile::Builder::new().prefix("vectorcraft-held-files-").tempdir().unwrap();
+    let temp = tempfile::Builder::new().prefix("stibnitevector-held-files-").tempdir().unwrap();
     let file = temp.path().join("a.svg");
     std::fs::write(&file, r#"<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"/>"#).unwrap();
     let files = vec![file.to_string_lossy().into_owned()];
@@ -1117,7 +1117,7 @@ fn a_saved_ui_state_survives_a_config_toml_round_trip() {
     app.ui.image_trace_preview = false;
     app.ui.last_folders.insert("open".to_string(), std::env::temp_dir());
     workspaces::save_as(&mut app.ui, "Mine").unwrap();
-    let temp = tempfile::Builder::new().prefix("vectorcraft-config-toml-").tempdir().unwrap();
+    let temp = tempfile::Builder::new().prefix("stibnitevector-config-toml-").tempdir().unwrap();
     let wanted = from_app(&app);
     let (mut store, _) = SettingsStore::<AppSettings>::open_at(temp.path());
     store.set(wanted.clone());
@@ -1154,15 +1154,15 @@ fn the_macos_bundle_opens_every_readable_format() {
     assert!(!plist.contains("<key>NSDocumentClass</key>"), "not an NSDocument app: AppKit would refuse the files");
     let types = plist.matches("<key>CFBundleTypeName</key>").count();
     assert!(types > 1 && plist.matches("<key>LSHandlerRank</key>").count() == types, "every document type has a rank");
-    assert_eq!(plist.matches("<string>Owner</string>").count(), 2, "only VectorCraft documents and templates are owned");
+    assert_eq!(plist.matches("<string>Owner</string>").count(), 2, "only StibniteVector documents and templates are owned");
 }
 
 /// The MIME types a Linux desktop gives each extension in `OPEN_EXTS` but `UNASSOCIATED_EXTS`
-/// (one row per type): shared-mime-info's, or one that `ai.storyteller.vectorcraft.mime.xml`
+/// (one row per type): shared-mime-info's, or one that `studio.norite.stibnitevector.mime.xml`
 /// declares.
 const LINUX_TYPES: &[(&str, &str)] = &[
-    ("vectorcraft", "application/x-vectorcraft"),
-    ("drawcraft", "application/x-vectorcraft"),
+    ("stibnitevector", "application/x-stibnitevector"),
+    ("drawcraft", "application/x-stibnitevector"),
     ("svg", "image/svg+xml"),
     ("svgz", "image/svg+xml-compressed"),
     ("pdf", "application/pdf"),
@@ -1176,7 +1176,7 @@ const LINUX_TYPES: &[(&str, &str)] = &[
     ("tif", "image/tiff"),
     ("tiff", "image/tiff"),
     ("bmp", "image/bmp"),
-    ("vctemplate", "application/x-vectorcraft-template"),
+    ("vctemplate", "application/x-stibnitevector-template"),
     ("dxf", "image/vnd.dxf"),
     ("emf", "image/emf"),
     ("wmf", "image/wmf"),
@@ -1243,7 +1243,7 @@ fn the_freebsd_aarch64_desktop_entry_does_not_list_dwg_types() {
     assert!(command.contains(" \"$LINUX/$APP_ID.desktop\" "), "the aarch64 branch doesn't read the Linux desktop entry: {command}");
     assert!(command.contains(">\"$STAGE/share/applications/$APP_ID.desktop\""), "the aarch64 branch doesn't write the staged desktop entry");
     // Applies each `-e 's#<type>;##'` expression to the desktop entry, as sed does.
-    let desktop = include_str!("../../../packaging/linux/ai.storyteller.vectorcraft.desktop");
+    let desktop = include_str!("../../../packaging/linux/studio.norite.stibnitevector.desktop");
     let staged =
         command.split("-e 's#").skip(1).filter_map(|e| e.split_once("##'")).fold(desktop.to_owned(), |text, (from, _)| text.replace(from, ""));
     let types = |text: &str| -> Vec<String> {
@@ -1264,8 +1264,8 @@ fn the_freebsd_aarch64_desktop_entry_does_not_list_dwg_types() {
 /// have.
 #[test]
 fn the_linux_desktop_entry_opens_every_readable_format() {
-    let desktop = include_str!("../../../packaging/linux/ai.storyteller.vectorcraft.desktop");
-    let mime = include_str!("../../../packaging/linux/ai.storyteller.vectorcraft.mime.xml");
+    let desktop = include_str!("../../../packaging/linux/studio.norite.stibnitevector.desktop");
+    let mime = include_str!("../../../packaging/linux/studio.norite.stibnitevector.mime.xml");
     let listed: Vec<&str> =
         desktop.lines().find_map(|l| l.strip_prefix("MimeType=")).unwrap_or_default().split(';').filter(|t| !t.is_empty()).collect();
     // Each type the MIME package declares, with the extensions of its globs and its `<magic>`

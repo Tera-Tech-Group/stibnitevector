@@ -128,9 +128,9 @@ pub const GROUPS: &[Group] = &[
     Group::Targets(&[(
         Targets::All,
         &[
-            "vectorcraft",
+            "stibnitevector",
             "vectorcraft-web",
-            "vectorcraft-cli",
+            "stibnitevector-cli",
             "vectorcraft-mcp",
             "xtask",
             "vectorcraft-eps",
@@ -401,7 +401,7 @@ fn tree_packages(tree: &str) -> impl Iterator<Item = (&str, String)> {
 /// without it (the MCP server and the CLI, the web app, the thumbnail handler or xtask alone) is
 /// not checked, and Cargo can build shared packages again for it: the CLI, say, does not turn on the
 /// features the panels' own dependencies do.
-const NARROWEST: &str = "vectorcraft";
+const NARROWEST: &str = "stibnitevector";
 
 /// The target the gate builds for. [`narrowed_differences`] compares its trees, so the check gives the
 /// same answer on every developer's machine: some packages are built for one platform only.
@@ -819,7 +819,7 @@ mod tests {
         let doctests = |name: &str| ws.iter().find(|m| m.name == name).map(|m| m.doctests);
         assert_eq!(doctests("vectorcraft-thumbnail-handler"), Some(false));
         assert_eq!(doctests("vectorcraft-color"), Some(true));
-        assert_eq!(doctests("vectorcraft-cli"), Some(true));
+        assert_eq!(doctests("stibnitevector-cli"), Some(true));
     }
 
     #[test]

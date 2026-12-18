@@ -166,7 +166,7 @@ fn keyboard_shortcuts_import_reads_both_kinds_of_set() {
     let files: BTreeMap<&str, Vec<u8>> = BTreeMap::from([
         (
             "/sets/Mine.json",
-            serde_json::to_vec(&json!({"format": "vectorcraft-shortcuts", "version": 1, "set": "Mine", "overrides": {"tool:pen": "Shift+9"}}))
+            serde_json::to_vec(&json!({"format": "stibnitevector-shortcuts", "version": 1, "set": "Mine", "overrides": {"tool:pen": "Shift+9"}}))
                 .unwrap(),
         ),
         ("/sets/Text.json", b"\xEF\xBB\xBF  /Menus { /Acme\\ Undo { /Key 1 } }".to_vec()),

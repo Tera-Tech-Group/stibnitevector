@@ -310,7 +310,7 @@ fn textures_styles_apply_their_texture_effects_and_keep_their_params_through_sav
         let want: Vec<(String, Value)> = g.appearance.effects.iter().map(|e| (e.id.clone(), e.params.clone())).collect();
         assert_eq!(fx, &want, "{} applies the library's params", g.name);
     }
-    let b64 = run(&mut s, "document.serialize", json!({"format": "vectorcraft"}))["dataBase64"].as_str().unwrap().to_string();
+    let b64 = run(&mut s, "document.serialize", json!({"format": "stibnitevector"}))["dataBase64"].as_str().unwrap().to_string();
     run(&mut s, "document.open", json!({"name": "textures.vectorcraft", "dataBase64": b64}));
     assert_eq!(effects(&s), applied, "the params survive a save and open");
     for g in &lib.styles {

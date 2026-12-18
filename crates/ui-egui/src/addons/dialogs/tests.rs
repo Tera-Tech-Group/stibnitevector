@@ -490,7 +490,7 @@ fn an_add_on_preview_keeps_an_edit_made_outside_the_dialog() {
 
 #[test]
 fn an_add_on_preview_keeps_a_file_placed_outside_the_dialog() {
-    let dir = std::env::temp_dir().join(format!("vectorcraft-addon-place-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("stibnitevector-addon-place-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let path = dir.join("placed.vectorcraft");
     std::fs::write(&path, vectorcraft_format::save_file(&vectorcraft_doc::Document::new(80.0, 40.0))).unwrap();

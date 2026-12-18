@@ -1285,7 +1285,7 @@ fn other_documents_brushes_load_and_unreadable_files_are_errors() {
     let dir = folder("bad");
     std::fs::create_dir_all(&dir).unwrap();
     let bad = dir.join("Broken.vectorcraft");
-    std::fs::write(&bad, b"{\"format\": \"vectorcraft\", \"doc\": 7").unwrap();
+    std::fs::write(&bad, b"{\"format\": \"stibnitevector\", \"doc\": 7").unwrap();
     assert!(s.execute("brush.loadLibrary", &json!({"path": bad.to_string_lossy()})).is_err());
     // A damaged file in the user folder isn't listed.
     s.brush_libraries.set_user_dir(Some(dir.to_string_lossy().to_string()));

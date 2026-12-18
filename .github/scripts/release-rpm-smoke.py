@@ -22,7 +22,7 @@ def run_smoke(results):
         if capability not in requirements.splitlines():
             raise RuntimeError(f"Missing RPM requirement: {capability}")
 
-    version = subprocess.check_output(["vectorcraft-cli", "--version"], text=True)
+    version = subprocess.check_output(["stibnitevector-cli", "--version"], text=True)
     (results / "cli-version.txt").write_text(version)
     # Original fixture authored for this package smoke test; no external artwork.
     fixture = results / "original-smoke.svg"
@@ -30,11 +30,11 @@ def run_smoke(results):
                        '<rect x="20" y="20" width="160" height="100" rx="12" fill="#2463eb"/>'
                        '<circle cx="100" cy="70" r="30" fill="#ffcc33"/></svg>')
     token = secrets.token_hex(32)
-    with tempfile.TemporaryDirectory(prefix="vectorcraft-runtime-") as runtime, (results / "gui.log").open("w") as log:
-        env = dict(os.environ, VECTORCRAFT_NO_PREFS="1", XDG_RUNTIME_DIR=runtime,
-                   VECTORCRAFT_CONTROL_TOKEN=token)
+    with tempfile.TemporaryDirectory(prefix="stibnitevector-runtime-") as runtime, (results / "gui.log").open("w") as log:
+        env = dict(os.environ, STIBNITEVECTOR_NO_PREFS="1", XDG_RUNTIME_DIR=runtime,
+                   STIBNITEVECTOR_CONTROL_TOKEN=token)
         app = subprocess.Popen([
-            "vectorcraft", "--control", "32180", "--automation-read-root", str(results),
+            "stibnitevector", "--control", "32180", "--automation-read-root", str(results),
             "--automation-write-root", str(results), str(fixture),
         ], stdout=log, stderr=subprocess.STDOUT, env=env)
         try:

@@ -75,13 +75,13 @@ impl eframe::App for App {
         #[cfg(windows)]
         {
             vectorcraft_ui_egui::sysclip::clear_shortcut_offers(ctx);
-            if let Some(error) = ctx.data_mut(|data| data.remove_temp::<String>(egui::Id::unique("vectorcraft.clipboard.cut_error"))) {
+            if let Some(error) = ctx.data_mut(|data| data.remove_temp::<String>(egui::Id::unique("stibnitevector.clipboard.cut_error"))) {
                 self.app.status(vectorcraft_ui_egui::i18n::fmt(
                     vectorcraft_ui_egui::i18n::t("Couldn't cut to the clipboard: {error}"),
                     &[("error", &error)],
                 ));
             }
-            if let Some(error) = ctx.data_mut(|data| data.remove_temp::<String>(egui::Id::unique("vectorcraft.clipboard.key_error"))) {
+            if let Some(error) = ctx.data_mut(|data| data.remove_temp::<String>(egui::Id::unique("stibnitevector.clipboard.key_error"))) {
                 self.app.status(format!("Couldn't paste from the clipboard: {error}"));
             }
         }
@@ -208,9 +208,9 @@ impl App {
             // eframe can't give a window a new device: the user saves and starts again.
             self.graphics_lost = self.app.graphics_lost(&why);
             self.app.status(if self.graphics_lost {
-                "The graphics device was lost: unsaved changes are kept for Data Recovery. Save your documents and restart VectorCraft"
+                "The graphics device was lost: unsaved changes are kept for Data Recovery. Save your documents and restart StibniteVector"
             } else {
-                "The graphics device was lost: save your documents and restart VectorCraft"
+                "The graphics device was lost: save your documents and restart StibniteVector"
             });
         }
         if self.graphics_lost && ctx.input(|i| i.viewport().close_requested()) {
@@ -344,7 +344,7 @@ pub(crate) fn open_or_hold(app: &mut VectorcraftApp, files: Vec<String>) -> Vec<
 pub(crate) fn open_files(app: &mut VectorcraftApp, files: Vec<String>) {
     for f in files {
         if let Err(e) = vectorcraft_ui_egui::io::open_reporting(app, &f) {
-            eprintln!("vectorcraft: {f}: {e}");
+            eprintln!("stibnitevector: {f}: {e}");
         }
     }
 }

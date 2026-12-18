@@ -128,7 +128,7 @@ fn send(method: &str, params: Value) -> Pin<Box<dyn Future<Output = Value>>> {
     let dispatch = req.dispatch.clone();
     let sent = TX.with(|t| t.borrow().as_ref().is_some_and(|tx| tx.send(req).is_ok()));
     if !sent {
-        return Box::pin(async { json!({"ok": false, "error": "VectorCraft is not running yet"}) });
+        return Box::pin(async { json!({"ok": false, "error": "StibniteVector is not running yet"}) });
     }
     repaint();
     let mut waiting = Waiting { reply: rx, dispatch, answered: false };
@@ -159,9 +159,9 @@ fn set_fn(obj: &js_sys::Object, name: &str, f: JsValue) -> Result<(), JsValue> {
 /// `ui.inspect`).
 pub fn install() -> Result<(), JsValue> {
     let request: Request = Rc::new(|method, params| send(&method, params));
-    Rc::new(PageApi::new("vectorcraft", Methods::default(), request)).install()?;
+    Rc::new(PageApi::new("stibnitevector", Methods::default(), request)).install()?;
     let window = web_sys::window().ok_or("no window")?;
-    let obj: js_sys::Object = js_sys::Reflect::get(&window, &"vectorcraft".into())?.unchecked_into();
+    let obj: js_sys::Object = js_sys::Reflect::get(&window, &"stibnitevector".into())?.unchecked_into();
     set_fn(
         &obj,
         "inspect",

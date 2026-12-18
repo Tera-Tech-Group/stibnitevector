@@ -4,7 +4,7 @@
 //! preferences (`prefs_path` in `main.rs`). Each start moves the previous log to
 //! `vectorcraft.1.log` (and that one to `.2`). A start while another instance still writes
 //! `vectorcraft.log` writes `vectorcraft-<pid>.log` instead and leaves the others alone. Runs
-//! without preferences (`VECTORCRAFT_NO_PREFS`) log to standard error only.
+//! without preferences (`STIBNITEVECTOR_NO_PREFS`) log to standard error only.
 //!
 //! A panic on any thread is logged as an error, `VectorCraft internal error: <message> (at
 //! <file>:<line>, thread <name>)`, and once the log file is attached its backtrace is appended to
@@ -34,7 +34,7 @@ pub const NAMES: LogNames = LogNames::new("vectorcraft");
 static INSTALLED: OnceLock<&'static AppLogger> = OnceLock::new();
 
 /// The name panics are logged under: `VectorCraft internal error: …`.
-const APP: &str = "VectorCraft";
+const APP: &str = "StibniteVector";
 
 /// Install the logger and the panic hook that logs each panic; `None` when another logger was
 /// installed first. Call [`attach`] once the settings directory is known, or

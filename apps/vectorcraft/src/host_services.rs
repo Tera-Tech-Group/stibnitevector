@@ -74,7 +74,7 @@ struct WindowsClipboardFocus;
 #[cfg(any(windows, test))]
 impl egui::plugin::Plugin for WindowsClipboardFocus {
     fn debug_name(&self) -> &'static str {
-        "VectorCraft clipboard focus"
+        "StibniteVector clipboard focus"
     }
 
     fn on_end_pass(&mut self, ui: &mut egui::Ui) {
@@ -102,7 +102,7 @@ fn record_clipboard_focus(ctx: &egui::Context) {
         None
     };
     ctx.data_mut(|data| {
-        let targets = data.get_temp_mut_or_default::<EditorTargets>(egui::Id::unique("vectorcraft.clipboard.editor_targets"));
+        let targets = data.get_temp_mut_or_default::<EditorTargets>(egui::Id::unique("stibnitevector.clipboard.editor_targets"));
         let entry = targets.entry(viewport).or_default();
         if entry.0 != target {
             entry.0 = target;
@@ -110,14 +110,14 @@ fn record_clipboard_focus(ctx: &egui::Context) {
         }
     });
     ctx.data_mut(|data| {
-        data.get_temp_mut_or_default::<TextFocus>(egui::Id::unique("vectorcraft.clipboard.text_focus")).insert(viewport, typing);
+        data.get_temp_mut_or_default::<TextFocus>(egui::Id::unique("stibnitevector.clipboard.text_focus")).insert(viewport, typing);
     });
 }
 
 #[cfg(any(windows, test))]
 pub(crate) fn clipboard_input_typing(ctx: &egui::Context, raw: &egui::RawInput) -> bool {
     ctx.data_mut(|data| {
-        let focus = data.get_temp_mut_or_default::<TextFocus>(egui::Id::unique("vectorcraft.clipboard.text_focus"));
+        let focus = data.get_temp_mut_or_default::<TextFocus>(egui::Id::unique("stibnitevector.clipboard.text_focus"));
         focus.retain(|viewport, _| raw.viewports.contains_key(viewport));
         raw.focused && focus.get(&raw.viewport_id).copied().unwrap_or_default()
     })
@@ -126,9 +126,9 @@ pub(crate) fn clipboard_input_typing(ctx: &egui::Context, raw: &egui::RawInput) 
 #[cfg(windows)]
 pub(crate) fn forget_clipboard_focus(ctx: &egui::Context, viewport: egui::ViewportId) {
     ctx.data_mut(|data| {
-        data.get_temp_mut_or_default::<TextFocus>(egui::Id::unique("vectorcraft.clipboard.text_focus")).remove(&viewport);
+        data.get_temp_mut_or_default::<TextFocus>(egui::Id::unique("stibnitevector.clipboard.text_focus")).remove(&viewport);
         let entry =
-            data.get_temp_mut_or_default::<EditorTargets>(egui::Id::unique("vectorcraft.clipboard.editor_targets")).entry(viewport).or_default();
+            data.get_temp_mut_or_default::<EditorTargets>(egui::Id::unique("stibnitevector.clipboard.editor_targets")).entry(viewport).or_default();
         entry.0 = None;
         entry.1 = entry.1.wrapping_add(1);
     });
@@ -157,7 +157,7 @@ pub(crate) struct EditorPastes {
 impl EditorPastes {
     fn target(ctx: &egui::Context, viewport: egui::ViewportId) -> (Option<(egui::Id, egui::Id)>, u64) {
         ctx.data_mut(|data| {
-            data.get_temp_mut_or_default::<EditorTargets>(egui::Id::unique("vectorcraft.clipboard.editor_targets"))
+            data.get_temp_mut_or_default::<EditorTargets>(egui::Id::unique("stibnitevector.clipboard.editor_targets"))
                 .get(&viewport)
                 .copied()
                 .unwrap_or_default()
@@ -218,7 +218,7 @@ impl EditorPastes {
 
 #[cfg(any(windows, test))]
 pub(crate) fn clipboard_key_error(ctx: &egui::Context, error: &str) {
-    ctx.data_mut(|data| data.insert_temp(egui::Id::unique("vectorcraft.clipboard.key_error"), error.to_owned()));
+    ctx.data_mut(|data| data.insert_temp(egui::Id::unique("stibnitevector.clipboard.key_error"), error.to_owned()));
     ctx.request_repaint_of(egui::ViewportId::ROOT);
 }
 
@@ -226,7 +226,7 @@ pub(crate) fn clipboard_key_error(ctx: &egui::Context, error: &str) {
 #[cfg(any(windows, test))]
 pub(crate) fn editor_cut_publication<T>(ctx: &egui::Context, result: &std::io::Result<T>) -> bool {
     if let Err(error) = result {
-        ctx.data_mut(|data| data.insert_temp(egui::Id::unique("vectorcraft.clipboard.cut_error"), error.to_string()));
+        ctx.data_mut(|data| data.insert_temp(egui::Id::unique("stibnitevector.clipboard.cut_error"), error.to_string()));
         ctx.request_repaint_of(egui::ViewportId::ROOT);
     }
     if result.is_ok() {
@@ -796,9 +796,9 @@ fn link_command(url: &str) -> Result<std::process::Command, String> {
 #[cfg(all(test, not(any(target_os = "macos", windows))))]
 #[test]
 fn xdg_open_gets_the_link_alone_and_never_an_option() {
-    let c = link_command("https://discord.gg/artcraft").unwrap();
+    let c = link_command("https://norite.studio/stibnitevector").unwrap();
     assert_eq!(c.get_program(), "xdg-open");
-    assert_eq!(c.get_args().collect::<Vec<_>>(), ["https://discord.gg/artcraft"], "xdg-open refuses a `--` before the URL");
+    assert_eq!(c.get_args().collect::<Vec<_>>(), ["https://norite.studio/stibnitevector"], "xdg-open refuses a `--` before the URL");
     assert!(link_command("--help").is_err(), "xdg-open would read it as an option");
 }
 
@@ -834,7 +834,7 @@ fn read_file_head(path: &str, max: usize) -> Result<Vec<u8>, String> {
 #[test]
 fn read_file_head_reads_no_more_than_it_is_asked_for() {
     use std::io::Write as _;
-    let mut f = tempfile::Builder::new().prefix("vectorcraft-read-head-").tempfile().unwrap();
+    let mut f = tempfile::Builder::new().prefix("stibnitevector-read-head-").tempfile().unwrap();
     f.write_all(b"0123456789").unwrap();
     let p = f.path().to_string_lossy();
     assert_eq!(read_file_head(&p, 4).unwrap(), b"0123");
@@ -1051,7 +1051,7 @@ pub(crate) fn windows_candidates(
 ) -> Vec<std::path::PathBuf> {
     let mut v = registered;
     for f in program_folders {
-        let p = f.join("ArtCraft").join("PhotoCraft").join("photocraft.exe");
+        let p = f.join("Norite").join("PhotoCraft").join("photocraft.exe");
         if !v.contains(&p) {
             v.push(p);
         }
@@ -1217,7 +1217,7 @@ mod open_with_tests {
     }
 
     /// #5327 review: on Windows PhotoCraft is looked for where its installer puts it: the path it
-    /// registers, then `ArtCraft\PhotoCraft` in the per-user and per-machine program folders, then
+    /// registers, then `Norite\PhotoCraft` in the per-user and per-machine program folders, then
     /// the `PATH`.
     #[test]
     fn windows_looks_where_the_photocraft_installer_puts_it() {
@@ -1259,7 +1259,7 @@ mod open_with_tests {
     #[cfg(windows)]
     #[test]
     fn a_registered_path_outside_ascii_is_read_as_stored() {
-        let key = format!(r"Software\VectorCraftTest-app-paths-{}", std::process::id());
+        let key = format!(r"Software\StibniteVectorTest-app-paths-{}", std::process::id());
         let path = r"C:\Prögram Fïles\Тест\写真\photocraft.exe";
         let reg = std::env::var_os("SystemRoot").map(std::path::PathBuf::from).unwrap_or_else(|| r"C:\Windows".into()).join(r"System32\reg.exe");
         let full = format!(r"HKCU\{key}");
@@ -1566,7 +1566,7 @@ mod editor_paste_tests {
             let mut raw = egui::RawInput::default();
             pastes.deliver(&ctx, &mut raw);
             assert!(raw.events.is_empty());
-            assert_eq!(ctx.data_mut(|data| data.remove_temp::<String>(egui::Id::unique("vectorcraft.clipboard.key_error"))), Some(expected));
+            assert_eq!(ctx.data_mut(|data| data.remove_temp::<String>(egui::Id::unique("stibnitevector.clipboard.key_error"))), Some(expected));
         }
     }
 
@@ -1597,7 +1597,7 @@ mod editor_paste_tests {
             assert_eq!(text, if success { "before  after" } else { "before selected after" });
             let published = ctx.data_mut(|data| data.remove_temp::<bool>(egui::Id::unique("clipboard.editor-copy-published"))).unwrap_or(false);
             assert_eq!(published, success, "only a successful Cut replaces earlier clipboard bookkeeping");
-            let error = ctx.data_mut(|data| data.remove_temp::<String>(egui::Id::unique("vectorcraft.clipboard.cut_error")));
+            let error = ctx.data_mut(|data| data.remove_temp::<String>(egui::Id::unique("stibnitevector.clipboard.cut_error")));
             assert_eq!(error.as_deref(), if success { None } else { Some("clipboard is busy") });
         }
         ctx.set_text_cut_publisher(None);

@@ -45,7 +45,7 @@ pub const MAX_NESTED_SVG_TEXT: u64 = 512 << 20;
 pub const MAX_DATA_URL_BYTES: u64 = 512 << 20;
 
 /// What a data URL's key starts with, the URL's number following it.
-const DATA_URL_KEY: &str = "vectorcraft-data-url-";
+const DATA_URL_KEY: &str = "stibnitevector-data-url-";
 
 /// The files an SVG's images link to.
 #[derive(Default)]
@@ -443,7 +443,7 @@ impl Files {
                 let inside = *inside.get_or_insert_with(|| depth::height(xml, MAX_ELEMENT_DEPTH).unwrap_or(MAX_ELEMENT_DEPTH));
                 Some(self.svg_file(svg, file, inside, counted, reading))
             }
-            source => Some(source.map_or_else(|| Outcome::not_read("is not an image VectorCraft reads"), Outcome::shown)),
+            source => Some(source.map_or_else(|| Outcome::not_read("is not an image StibniteVector reads"), Outcome::shown)),
         }
     }
 

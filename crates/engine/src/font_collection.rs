@@ -235,7 +235,7 @@ mod tests {
         let mut session = crate::Session::new();
         drawing(&mut session, "Poster", "regular")?;
         drawing(&mut session, "Poster", "bold")?;
-        let folder = std::env::temp_dir().join("vectorcraft-font-collection-save-as");
+        let folder = std::env::temp_dir().join("stibnitevector-font-collection-save-as");
         let source = folder.join("source.svg").to_string_lossy().into_owned();
         let state = session.active_mut().ok_or_else(|| bad(CMD, "missing drawing"))?;
         state.path = Some(folder.join("saved.vcx").to_string_lossy().into_owned());
