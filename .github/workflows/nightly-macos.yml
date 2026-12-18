@@ -2,9 +2,8 @@ name: Nightly macOS build
 
 # Builds the unsigned Apple-silicon StibniteVector Nightly (packaging/macos/nightly.sh) on a hosted
 # macOS runner and checks the archive as the Launcher unpacks it, ending with the bundle's version
-# query (packaging/macos/nightly-verify.sh --expect unsigned). No secrets and no environment: the real
-# Nightly is signed and notarized by the shared release-ref signer (craft-common-actions), which calls
-# packaging/macos/nightly-sign.sh.
+# query (packaging/macos/nightly-verify.sh --expect unsigned). No secrets and no environment.
+# Signed Nightly builds use packaging/macos/nightly-sign.sh outside this unsigned check.
 on:
   # macOS runners are shared with release builds and have a monthly minute cap: pull requests run
   # this only with the `full-ci` label, never by changed paths. `labeled` so adding it starts a run.
@@ -43,20 +42,19 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      # The release's pin (release.yml craft-fonts-ref), so the bundle's notices match a shipped build.
+      # The release's pin (release.yml CRAFT_FONTS_REF), so the bundle's notices match a shipped build.
       - name: Check out craft-fonts
-        uses: storytold/craft-common-actions/actions/checkout-craft-fonts@main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          repository: storytold/craft-fonts
           ref: 16bbfc3d451fad51971ca3f2a28c1e69e279b67c
-      - id: rust
-        uses: storytold/craft-common-actions/actions/rust-channel@main
+          path: craft-fonts
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
         with:
-          targets: aarch64-apple-darwin
-      - uses: step-security/dtolnay-rust-toolchain@8dd607977d06adf4ed49b190381e74c17a9dd25f # v1.0.0
-        with:
-          toolchain: ${{ steps.rust.outputs.toolchain }}
-          targets: ${{ steps.rust.outputs.targets }}
-          components: ${{ steps.rust.outputs.components }}
+          toolchain: 1.100.0
+          components: clippy, rustfmt
+          targets: aarch64-apple-darwin, wasm32-unknown-unknown
       # A version of the prepared Nightly form for this commit; the real one comes from the feed's
       # identity job. Only nightly.sh's input checks read it.
       - name: Prepare a Nightly identity for this commit

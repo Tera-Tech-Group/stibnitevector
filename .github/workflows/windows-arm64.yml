@@ -1,32 +1,74 @@
-# Windows ARM64 check. Rust is installed with the upstream toolchain action. The shared
-# craft-common-actions workflow pulls step-security/dtolnay-rust-toolchain, which a private
-# repository cannot use without a StepSecurity subscription.
+# Unsigned Windows ARM64 MSI and portable zip. No secrets. Rust comes from the
+# upstream toolchain action. packaging/windows/package.ps1 -Arch arm64 is supported,
+# and the package is built natively on the Windows 11 ARM hosted runner.
 name: Windows ARM64
 
 on:
+  workflow_dispatch:
+  pull_request:
   push:
     branches: [release]
-  pull_request:
-    paths:
-      - .github/workflows/windows-arm64.yml
-      - packaging/windows/**
-  workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: windows-arm64-${{ github.ref }}
   cancel-in-progress: true
 
-permissions:
-  contents: read
-
 jobs:
-  check:
-    runs-on: windows-latest
+  package:
+    runs-on: windows-11-arm
+    timeout-minutes: 180
+    env:
+      CRAFT_ALLOW_UNSIGNED: "1"
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
         with:
           toolchain: 1.100.0
-          targets: aarch64-pc-windows-msvc
-      - name: Check the app and CLI for Windows ARM64
-        run: cargo check --locked -p vectorcraft -p vectorcraft-cli --target aarch64-pc-windows-msvc
+          components: clippy, rustfmt
+          targets: aarch64-pc-windows-msvc, wasm32-unknown-unknown
+      - name: Raise the Windows commit limit
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! pwsh -NoProfile -File .github/scripts/windows-paging-file.ps1; then
+            echo "CARGO_BUILD_JOBS=1" >>"$GITHUB_ENV"
+          fi
+      - name: Install WiX
+        shell: pwsh
+        run: |
+          dotnet tool install --global wix --version 5.0.2
+          wix extension add -g WixToolset.UI.wixext/5.0.2
+          wix extension add -g WixToolset.Util.wixext/5.0.2
+      - name: Build unsigned ARM64 MSI and portable zip
+        shell: pwsh
+        run: ./packaging/windows/package.ps1 -Arch arm64
+      - name: Require exactly one MSI and one portable zip
+        id: artifacts
+        shell: pwsh
+        run: |
+          $version = (Select-String -Path Cargo.toml -Pattern '^\s*version\s*=\s*"([^"]+)"' | Select-Object -First 1).Matches.Groups[1].Value
+          if (-not $version) { throw "could not read the workspace version" }
+          $msi = Join-Path "dist/release" "stibnitevector-$version-windows-arm64.msi"
+          $zip = Join-Path "dist/release" "stibnitevector-$version-windows-arm64-portable.zip"
+          if (-not (Test-Path -LiteralPath $msi)) { throw "missing $msi" }
+          if (-not (Test-Path -LiteralPath $zip)) { throw "missing $zip" }
+          $msis = @(Get-ChildItem -LiteralPath "dist/release" -Filter "stibnitevector-*-windows-arm64.msi")
+          $zips = @(Get-ChildItem -LiteralPath "dist/release" -Filter "stibnitevector-*-windows-arm64-portable.zip")
+          if ($msis.Count -ne 1) { throw "expected exactly one MSI, found $($msis.Count)" }
+          if ($zips.Count -ne 1) { throw "expected exactly one portable zip, found $($zips.Count)" }
+          if ($msis[0].FullName -ne (Resolve-Path -LiteralPath $msi).Path) { throw "MSI path is not $msi" }
+          if ($zips[0].FullName -ne (Resolve-Path -LiteralPath $zip).Path) { throw "zip path is not $zip" }
+          "msi=$msi" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "zip=$zip" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: stibnitevector-windows-arm64
+          path: |
+            ${{ steps.artifacts.outputs.msi }}
+            ${{ steps.artifacts.outputs.zip }}
+          if-no-files-found: error
