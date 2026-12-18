@@ -538,9 +538,9 @@ mod tests {
             "HOME" => Some(root.as_os_str().to_os_string()),
             _ => None,
         };
-        assert_eq!(prefs_dir_with("windows", false, &env, installed, None), Some(appdata.join("StibniteVector")));
-        assert_eq!(prefs_dir_with("linux", false, &env, installed, None), Some(xdg.join("stibnitevector")));
-        assert_eq!(prefs_dir_with("macos", false, &env, installed, None), Some(root.join("Library/Application Support/StibniteVector")));
+        assert_eq!(prefs_dir_with("windows", false, env, installed, None), Some(appdata.join("StibniteVector")));
+        assert_eq!(prefs_dir_with("linux", false, env, installed, None), Some(xdg.join("stibnitevector")));
+        assert_eq!(prefs_dir_with("macos", false, env, installed, None), Some(root.join("Library/Application Support/StibniteVector")));
         let unchanged = [
             sentinel.join("config.toml"),
             appdata.join("VectorCraft").join("config.toml"),

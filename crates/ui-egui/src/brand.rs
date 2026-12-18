@@ -148,7 +148,7 @@ fn decode() -> ColorImage {
 pub(crate) const EMBEDDED_MARK_BYTES: usize = ICON_SVG.len() + NORITE_LOCKUP_LIGHT.len() + NORITE_LOCKUP_DARK.len();
 
 pub(crate) fn image() -> Arc<ColorImage> {
-    debug_assert!(EMBEDDED_MARK_BYTES > 0);
+    const { assert!(EMBEDDED_MARK_BYTES > 0) };
     static IMAGE: OnceLock<Arc<ColorImage>> = OnceLock::new();
     IMAGE.get_or_init(|| Arc::new(decode())).clone()
 }
