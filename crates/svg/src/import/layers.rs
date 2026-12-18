@@ -542,7 +542,7 @@ mod tests {
             (r#"<i:page xmlns:i="http://www.inkscape.org/namespaces/inkscape" width="10" height="10"/>"#, 1),
         ] {
             let svg = format!(
-                r#"<svg xmlns="http://www.w3.org/2000/svg" xmlns:vc="urn:stibnitevector:editing" width="100" height="100" transform="invalid">{metadata}<rect width="10" height="10"/></svg>"#
+                r#"<svg xmlns="http://www.w3.org/2000/svg" xmlns:vc="urn:vectorcraft:editing" width="100" height="100" transform="invalid">{metadata}<rect width="10" height="10"/></svg>"#
             );
             ROOT_MAPPINGS.set(0);
             crate::import::import(&svg, &crate::ImportOptions::default(), super::super::MAX_NODES).unwrap();

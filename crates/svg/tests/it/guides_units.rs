@@ -82,7 +82,7 @@ fn angled_guides_reopen_at_their_angles() {
 fn angled_settings_guides_follow_the_root_transform() {
     let svg = |transform: &str, guide: &str| {
         format!(
-            r#"<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" transform="{transform}"><metadata><vc:settings xmlns:vc="urn:stibnitevector:editing">{guide}</vc:settings></metadata></svg>"#
+            r#"<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" transform="{transform}"><metadata><vc:settings xmlns:vc="urn:vectorcraft:editing">{guide}</vc:settings></metadata></svg>"#
         )
     };
     let guide = r#"<vc:guide orientation="angled" position="0" angle="45"/>"#;
@@ -207,7 +207,7 @@ fn a_transformed_art_group_leaves_the_guides_in_place() {
     ] {
         let svg = format!(
             r#"<svg xmlns="http://www.w3.org/2000/svg" {root}>
-  <metadata><vc:settings xmlns:vc="urn:stibnitevector:editing"><vc:guide orientation="vertical" position="12"/></vc:settings></metadata>
+  <metadata><vc:settings xmlns:vc="urn:vectorcraft:editing"><vc:guide orientation="vertical" position="12"/></vc:settings></metadata>
   <g transform="translate(20 0)"><rect width="10" height="10"/></g>
 </svg>"#
         );
@@ -238,7 +238,7 @@ fn settings_guides_follow_the_root_viewport_mapping() {
                 for mode in ["meet", "slice"] {
                     let svg = format!(
                         r#"<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160" viewBox="{view_box}" preserveAspectRatio="{aspect} {mode}" {root_transform}>
-  <metadata><vc:settings xmlns:vc="urn:stibnitevector:editing">
+  <metadata><vc:settings xmlns:vc="urn:vectorcraft:editing">
     <vc:guide orientation="vertical" position="40"/>
     <vc:guide orientation="horizontal" position="50"/>
   </vc:settings></metadata>
@@ -285,7 +285,7 @@ fn settings_without_art_follow_the_root_transform() {
     ] {
         let svg = format!(
             r#"<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" {root}>
-  <metadata><vc:settings xmlns:vc="urn:stibnitevector:editing">
+  <metadata><vc:settings xmlns:vc="urn:vectorcraft:editing">
     <vc:guide orientation="vertical" position="12"/>
     <vc:guide orientation="horizontal" position="15"/>
   </vc:settings></metadata>
@@ -311,7 +311,7 @@ fn root_selector_cascade_does_not_take_a_child_transform() {
             let svg = format!(
                 r#"<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" {view_box} transform="translate(20 0)">
 <style>{rule}</style>
-<metadata><vc:settings xmlns:vc="urn:stibnitevector:editing"><vc:guide orientation="vertical" position="112"/></vc:settings></metadata>
+<metadata><vc:settings xmlns:vc="urn:vectorcraft:editing"><vc:guide orientation="vertical" position="112"/></vc:settings></metadata>
 <s:namedview xmlns:s="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:i="http://www.inkscape.org/namespaces/inkscape"><i:page x="112" y="15" width="10" height="10"/></s:namedview>
 <g transform="translate(100 0)"><rect x="12" y="15" width="10" height="10"/></g>
 </svg>"#
@@ -343,7 +343,7 @@ fn hidden_root_keeps_the_transform_origin() {
             let svg = |display| {
                 format!(
                     r#"<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" {view_box} display="{display}" transform="scale(2 3)" style="font-size:10px; transform-origin:{origin}">
-<metadata><vc:settings xmlns:vc="urn:stibnitevector:editing"><vc:guide orientation="vertical" position="12"/><vc:guide orientation="horizontal" position="15"/></vc:settings></metadata>
+<metadata><vc:settings xmlns:vc="urn:vectorcraft:editing"><vc:guide orientation="vertical" position="12"/><vc:guide orientation="horizontal" position="15"/></vc:settings></metadata>
 <s:namedview xmlns:s="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:i="http://www.inkscape.org/namespaces/inkscape"><i:page x="12" y="15" width="10" height="10"/></s:namedview>
 </svg>"#
                 )
@@ -364,7 +364,7 @@ fn root_percentage_origin_precedes_inferred_document_size() {
     for size in ["", r#"width="75%" height="60%""#, r#"width="100" height="100""#] {
         let svg = format!(
             r#"<svg xmlns="http://www.w3.org/2000/svg" {size} transform="scale(2)" style="transform-origin:10% 20%">
-<metadata><vc:settings xmlns:vc="urn:stibnitevector:editing"><vc:guide orientation="vertical" position="40"/><vc:guide orientation="horizontal" position="50"/></vc:settings></metadata>
+<metadata><vc:settings xmlns:vc="urn:vectorcraft:editing"><vc:guide orientation="vertical" position="40"/><vc:guide orientation="horizontal" position="50"/></vc:settings></metadata>
 <rect x="40" y="50" width="10" height="10"/>
 </svg>"#
         );
@@ -388,7 +388,7 @@ fn root_percentage_origin_precedes_inferred_document_size() {
 fn transformed_guides(transform: &str) -> (Document, Vec<String>) {
     let svg = format!(
         r#"<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" transform="{transform}">
-  <metadata><vc:settings xmlns:vc="urn:stibnitevector:editing">
+  <metadata><vc:settings xmlns:vc="urn:vectorcraft:editing">
     <vc:guide orientation="vertical" position="12"/>
     <vc:guide orientation="horizontal" position="15"/>
   </vc:settings></metadata>
@@ -426,7 +426,7 @@ fn settings_guides_keep_quarter_turns_in_nonuniform_viewports() {
             let svg = |angle: &str| {
                 format!(
                     r#"<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 100 100" preserveAspectRatio="none" transform="rotate({angle})">
-  <metadata><vc:settings xmlns:vc="urn:stibnitevector:editing">
+  <metadata><vc:settings xmlns:vc="urn:vectorcraft:editing">
     <vc:guide orientation="vertical" position="12"/>
     <vc:guide orientation="horizontal" position="15"/>
   </vc:settings></metadata>
@@ -472,13 +472,13 @@ fn written_beside_the_native_document_only_with_preserve_editing() {
     let d = doc();
     for opts in [ExportOptions::default(), ExportOptions { metadata: true, hidden_layers: true, ..ExportOptions::default() }] {
         let plain = export_full(&d, &opts, Some(b"native")).svg;
-        assert!(!plain.contains("stibnitevector:settings") && !plain.contains("stibnitevector:document"), "{plain}");
+        assert!(!plain.contains("vectorcraft:settings") && !plain.contains("vectorcraft:document"), "{plain}");
     }
     let svg = export_full(&d, &on(), Some(b"native")).svg;
-    assert!(svg.contains("stibnitevector:settings") && svg.contains("stibnitevector:document"), "{svg}");
+    assert!(svg.contains("vectorcraft:settings") && svg.contains("vectorcraft:document"), "{svg}");
     // Both sit in the one `<metadata>`, outside the markup the editing data's hash covers.
     let meta = svg.split_once("<metadata>").and_then(|(_, rest)| rest.split_once("</metadata>")).map(|(m, _)| m).unwrap_or_default();
-    assert!(meta.contains("<stibnitevector:settings") && meta.contains("<stibnitevector:document"), "{svg}");
+    assert!(meta.contains("<vectorcraft:settings") && meta.contains("<vectorcraft:document"), "{svg}");
     assert!(vectorcraft_svg::editing(&svg).is_some_and(|e| e.intact), "the settings leave the editing data intact");
 }
 
@@ -486,7 +486,7 @@ fn written_beside_the_native_document_only_with_preserve_editing() {
 #[test]
 fn settings_outside_metadata_are_ignored() {
     let svg = r#"<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
-  <g><vc:settings xmlns:vc="urn:stibnitevector:editing" units="inches"><vc:guide orientation="vertical" position="12"/></vc:settings></g>
+  <g><vc:settings xmlns:vc="urn:vectorcraft:editing" units="inches"><vc:guide orientation="vertical" position="12"/></vc:settings></g>
   <rect width="10" height="10"/>
 </svg>"#;
     let d = import(svg).unwrap();
@@ -497,11 +497,11 @@ fn settings_outside_metadata_are_ignored() {
 fn nothing_to_keep_writes_nothing() {
     let mut d = Document::new(100.0, 100.0);
     d.units = Unit::Pixels;
-    assert!(!export(&d, &on()).contains("stibnitevector:settings"));
+    assert!(!export(&d, &on()).contains("vectorcraft:settings"));
     // Other units with no guides are kept alone.
     d.units = Unit::Inches;
     let svg = export(&d, &on());
-    assert!(svg.contains("<stibnitevector:settings") && !svg.contains("stibnitevector:guide"), "{svg}");
+    assert!(svg.contains("<vectorcraft:settings") && !svg.contains("vectorcraft:guide"), "{svg}");
     assert_eq!(import(&svg).unwrap().units, Unit::Inches);
 }
 
@@ -514,7 +514,7 @@ fn pixel_settings_are_omitted_only_when_the_root_reopens_in_pixels() {
         for responsive in [false, true] {
             let svg = export(&d, &ExportOptions { units, responsive, ..on() });
             let needs_settings = !responsive && units.is_some_and(|u| u != SizeUnit::Px);
-            assert_eq!(svg.contains("stibnitevector:settings"), needs_settings, "{units:?}, responsive={responsive}: {svg}");
+            assert_eq!(svg.contains("vectorcraft:settings"), needs_settings, "{units:?}, responsive={responsive}: {svg}");
             assert_eq!(import(&svg).unwrap().units, Unit::Pixels);
         }
     }
@@ -524,7 +524,7 @@ fn pixel_settings_are_omitted_only_when_the_root_reopens_in_pixels() {
 fn damaged_settings_are_skipped() {
     let svg = r#"<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
   <metadata>
-    <vc:settings xmlns:vc="urn:stibnitevector:editing" units="parsecs">
+    <vc:settings xmlns:vc="urn:vectorcraft:editing" units="parsecs">
       <vc:guide orientation="vertical" position="NaN"/>
       <vc:guide orientation="diagonal" position="5"/>
       <vc:guide orientation="horizontal" position="1e400"/>
@@ -562,7 +562,7 @@ fn named_hidden_locked_guides_keep_their_state_and_use_the_first_duplicate_layer
 #[test]
 fn settings_guides_share_the_import_node_budget() {
     let svg = r#"<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">
-      <metadata><vc:settings xmlns:vc="urn:stibnitevector:editing">
+      <metadata><vc:settings xmlns:vc="urn:vectorcraft:editing">
         <vc:guide orientation="vertical" position="12"/>
       </vc:settings></metadata>
       <rect width="10" height="10"/>
@@ -577,7 +577,7 @@ fn settings_guides_share_the_import_node_budget() {
 fn settings_guide_cap_reports_only_actual_truncation_and_keeps_the_node_budget() {
     for count in [9_999, 10_000, 10_001] {
         let mut svg = String::from(
-            r#"<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><metadata><vc:settings xmlns:vc="urn:stibnitevector:editing">"#,
+            r#"<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><metadata><vc:settings xmlns:vc="urn:vectorcraft:editing">"#,
         );
         for i in 0..count {
             // Invalid entries must neither consume the valid-guide allowance nor trigger a warning.
@@ -620,7 +620,7 @@ fn collapsed_root_guides_are_reported() {
                     };
                     let svg = format!(
                         r#"<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" {viewport} {root}>
-<metadata><vc:settings xmlns:vc="urn:stibnitevector:editing"><vc:guide orientation="vertical" position="12"/><vc:guide orientation="horizontal" position="15"/></vc:settings></metadata></svg>"#
+<metadata><vc:settings xmlns:vc="urn:vectorcraft:editing"><vc:guide orientation="vertical" position="12"/><vc:guide orientation="horizontal" position="15"/></vc:settings></metadata></svg>"#
                     );
                     let (doc, warnings) = vectorcraft_svg::import_with_report(&svg).unwrap();
                     let guides = doc.ruler_guides();
@@ -664,7 +664,7 @@ fn root_guide_transform_important_precedence() {
                 };
                 format!(
                     r#"<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" {style}>{sheet}
-<metadata><vc:settings xmlns:vc="urn:stibnitevector:editing"><vc:guide orientation="vertical" position="12"/><vc:guide orientation="horizontal" position="15"/></vc:settings></metadata>
+<metadata><vc:settings xmlns:vc="urn:vectorcraft:editing"><vc:guide orientation="vertical" position="12"/><vc:guide orientation="horizontal" position="15"/></vc:settings></metadata>
 <rect x="12" y="15" width="5" height="5"/></svg>"#
                 )
             };
@@ -694,7 +694,7 @@ fn collapsed_root_important_transform_keeps_origin() {
                         };
                         format!(
                             r#"<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" {viewport} {style}>{sheet}
-<metadata><vc:settings xmlns:vc="urn:stibnitevector:editing"><vc:guide orientation="vertical" position="12"/><vc:guide orientation="horizontal" position="15"/></vc:settings></metadata></svg>"#
+<metadata><vc:settings xmlns:vc="urn:vectorcraft:editing"><vc:guide orientation="vertical" position="12"/><vc:guide orientation="horizontal" position="15"/></vc:settings></metadata></svg>"#
                         )
                     };
                     let expected_svg = svg("").replace("transform:translate(99 99);", "");
@@ -717,7 +717,7 @@ fn foreign_metadata_does_not_shadow_settings() {
             .map(|real| (namespace, real))
     }) {
         let svg = format!(
-            r#"<svg {namespace} xmlns:vc="urn:stibnitevector:editing" xmlns:app="urn:example" width="100" height="100">
+            r#"<svg {namespace} xmlns:vc="urn:vectorcraft:editing" xmlns:app="urn:example" width="100" height="100">
 <app:metadata><vc:settings units="inches"><vc:guide orientation="vertical" position="12"/></vc:settings></app:metadata>{real}</svg>"#
         );
         let doc = import(&svg).unwrap();
@@ -736,7 +736,7 @@ fn settings_without_svg_namespace_follow_artwork() {
     for namespace in ["", r#"xmlns="http://www.w3.org/2000/svg""#] {
         for metadata in ["metadata", "s:metadata"] {
             let svg = format!(
-                r#"<svg {namespace} xmlns:s="http://www.w3.org/2000/svg" xmlns:vc="urn:stibnitevector:editing" width="200" height="200" viewBox="0 0 100 100">
+                r#"<svg {namespace} xmlns:s="http://www.w3.org/2000/svg" xmlns:vc="urn:vectorcraft:editing" width="200" height="200" viewBox="0 0 100 100">
 <{metadata}><vc:settings units="millimeters"><vc:guide orientation="vertical" position="12"/><vc:guide orientation="horizontal" position="15"/></vc:settings></{metadata}>
 <rect x="12" y="15" width="10" height="10"/></svg>"#
             );
@@ -766,7 +766,7 @@ fn guide_direction_warning_survives_truncation() {
             let guides = r#"<vc:guide orientation="vertical" position="12"/>"#.repeat(count);
             let tail = if diagonal { r#"<vc:guide orientation="horizontal" position="15"/>"# } else { "" };
             let svg = format!(
-                r#"<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" transform="matrix(1 1 0 1 0 0)"><metadata><vc:settings xmlns:vc="urn:stibnitevector:editing">{guides}{tail}</vc:settings></metadata></svg>"#
+                r#"<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" transform="matrix(1 1 0 1 0 0)"><metadata><vc:settings xmlns:vc="urn:vectorcraft:editing">{guides}{tail}</vc:settings></metadata></svg>"#
             );
             let (doc, warnings) = vectorcraft_svg::import_with_report(&svg).unwrap();
             assert_eq!(doc.ruler_guides().len(), count.min(10_000));
@@ -788,7 +788,7 @@ fn root_probe_shares_artwork_css_and_escapes_attributes() {
     ] {
         let svg = format!(
             r#"<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" style="{style}">
-<metadata><vc:settings xmlns:vc="urn:stibnitevector:editing"><vc:guide orientation="vertical" position="12"/><vc:guide orientation="horizontal" position="15"/></vc:settings></metadata><rect x="12" y="15" width="10" height="10"/></svg>"#
+<metadata><vc:settings xmlns:vc="urn:vectorcraft:editing"><vc:guide orientation="vertical" position="12"/><vc:guide orientation="horizontal" position="15"/></vc:settings></metadata><rect x="12" y="15" width="10" height="10"/></svg>"#
         );
         let doc = import(&svg).unwrap();
         let mut bounds = None;
@@ -818,7 +818,7 @@ fn root_probe_escapes_font_names() {
         };
         let svg = format!(
             r#"<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" {attrs}>{rules}
-<metadata><vc:settings xmlns:vc="urn:stibnitevector:editing"><vc:guide orientation="vertical" position="12"/><vc:guide orientation="horizontal" position="15"/></vc:settings></metadata><rect x="12" y="15" width="10" height="10"/></svg>"#
+<metadata><vc:settings xmlns:vc="urn:vectorcraft:editing"><vc:guide orientation="vertical" position="12"/><vc:guide orientation="horizontal" position="15"/></vc:settings></metadata><rect x="12" y="15" width="10" height="10"/></svg>"#
         );
         let doc = import(&svg).unwrap();
         let guides = doc.ruler_guides();
@@ -861,7 +861,7 @@ fn saved_guides_stay_in_the_editable_canvas() {
     let twice = 2.0 * limit;
     for (transform, expected) in [("", 3), ("translate(100 100)", 2), ("scale(2)", 1), ("scale(0.5)", 4)] {
         let svg = format!(
-            r#"<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" transform="{transform}"><metadata><vc:settings xmlns:vc="urn:stibnitevector:editing">
+            r#"<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" transform="{transform}"><metadata><vc:settings xmlns:vc="urn:vectorcraft:editing">
 <vc:guide orientation="vertical" position="12"/>
 <vc:guide orientation="horizontal" position="-{limit}"/>
 <vc:guide orientation="vertical" position="{limit}"/>
@@ -898,7 +898,7 @@ fn saved_guide_restores_its_empty_sublayer() {
 #[test]
 fn root_probe_uses_the_active_import_sizing() {
     let svg = r#"<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" style="transform:scale(2);transform-origin:1in 1in">
-<metadata><vc:settings xmlns:vc="urn:stibnitevector:editing"><vc:guide orientation="vertical" position="120"/><vc:guide orientation="horizontal" position="120"/></vc:settings></metadata><rect x="120" y="120" width="10" height="10"/></svg>"#;
+<metadata><vc:settings xmlns:vc="urn:vectorcraft:editing"><vc:guide orientation="vertical" position="120"/><vc:guide orientation="horizontal" position="120"/></vc:settings></metadata><rect x="120" y="120" width="10" height="10"/></svg>"#;
     for sizing in [vectorcraft_svg::ImportSizing::Legacy, vectorcraft_svg::ImportSizing::Standard] {
         let (doc, _, _) = vectorcraft_svg::import_finding_with_sizing(svg, &Default::default(), &Default::default(), sizing).unwrap();
         let mut bounds = None;
@@ -922,7 +922,7 @@ fn discarded_guides_do_not_keep_empty_sublayers() {
     for (marker, position, retained) in [("data-vc-layer=\"sublayer\"", "12", true), ("", "12", false), ("data-vc-layer=\"sublayer\"", "1e20", false)]
     {
         let svg = format!(
-            r#"<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><metadata><vc:settings xmlns:vc="urn:stibnitevector:editing"><vc:guide orientation="vertical" position="{position}" layer="Destination"/></vc:settings></metadata><g id="Parent"><rect width="10" height="10"/><g id="Destination" {marker}/><g id="Unused" data-vc-layer="sublayer"/></g></svg>"#
+            r#"<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><metadata><vc:settings xmlns:vc="urn:vectorcraft:editing"><vc:guide orientation="vertical" position="{position}" layer="Destination"/></vc:settings></metadata><g id="Parent"><rect width="10" height="10"/><g id="Destination" {marker}/><g id="Unused" data-vc-layer="sublayer"/></g></svg>"#
         );
         let doc = import(&svg).unwrap();
         let mut destination = None;
@@ -946,7 +946,7 @@ fn saved_guides_retain_only_the_first_empty_destination() {
     for (parent_name, painted, expected_layers, budget) in [("Parent", false, 1, 5), ("Destination", false, 0, 4), ("Parent", true, 2, 7)] {
         let art = if painted { r#"<rect id="SecondArt" x="20" width="10" height="10"/>"# } else { "" };
         let svg = format!(
-            r#"<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><metadata><vc:settings xmlns:vc="urn:stibnitevector:editing"><vc:guide orientation="vertical" position="12" layer="Destination"/></vc:settings></metadata><g id="Parent" data-name="{parent_name}"><rect width="10" height="10"/><g id="First" data-name="Destination" data-vc-layer="sublayer"/><g id="Second" data-name="Destination" data-vc-layer="sublayer">{art}</g></g></svg>"#
+            r#"<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><metadata><vc:settings xmlns:vc="urn:vectorcraft:editing"><vc:guide orientation="vertical" position="12" layer="Destination"/></vc:settings></metadata><g id="Parent" data-name="{parent_name}"><rect width="10" height="10"/><g id="First" data-name="Destination" data-vc-layer="sublayer"/><g id="Second" data-name="Destination" data-vc-layer="sublayer">{art}</g></g></svg>"#
         );
         let (doc, _) = vectorcraft_svg::import_within(&svg, &Default::default(), budget).unwrap();
         let guides = doc.ruler_guides();
@@ -978,7 +978,7 @@ fn saved_guides_prefer_a_destination_that_survives_depth_normalization() {
         nested.push_str("</g>");
         nested.push_str(&"</g>".repeat(depth));
         let svg = format!(
-            r#"<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><metadata><vc:settings xmlns:vc="urn:stibnitevector:editing"><vc:guide orientation="vertical" position="12" layer="Destination"/></vc:settings></metadata><g id="Parent"><rect width="10" height="10"/>{nested}<g id="Second" data-name="Destination" data-vc-layer="sublayer"/></g></svg>"#
+            r#"<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><metadata><vc:settings xmlns:vc="urn:vectorcraft:editing"><vc:guide orientation="vertical" position="12" layer="Destination"/></vc:settings></metadata><g id="Parent"><rect width="10" height="10"/>{nested}<g id="Second" data-name="Destination" data-vc-layer="sublayer"/></g></svg>"#
         );
         let wanted = ["First", "Second"].map(str::to_string).into_iter().collect();
         let (doc, _, found) = vectorcraft_svg::import_finding(&svg, &Default::default(), &wanted).unwrap();
@@ -1003,7 +1003,7 @@ fn saved_guide_destination_obeys_depth_validation() {
     for count in [vectorcraft_doc::MAX_DEPTH - 3, vectorcraft_doc::MAX_DEPTH - 2, vectorcraft_doc::MAX_DEPTH - 1, vectorcraft_doc::MAX_DEPTH + 4] {
         for painted in [false, true] {
             let mut svg = String::from(
-                r#"<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><metadata><vc:settings xmlns:vc="urn:stibnitevector:editing"><vc:guide orientation="vertical" position="12" layer="Destination" name="Boundary guide" hidden="true" locked="true"/></vc:settings></metadata><g id="Parent">"#,
+                r#"<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><metadata><vc:settings xmlns:vc="urn:vectorcraft:editing"><vc:guide orientation="vertical" position="12" layer="Destination" name="Boundary guide" hidden="true" locked="true"/></vc:settings></metadata><g id="Parent">"#,
             );
             for i in 0..count {
                 svg.push_str(&format!(r#"<g id="Layer{i}" data-vc-layer="sublayer">"#));
@@ -1074,7 +1074,7 @@ fn saved_guides_follow_folded_destination_wrappers() {
         (r#"<g filter="url(#Blur)"><g style="mix-blend-mode:multiply">"#, "</g></g>", false),
     ] {
         let svg = format!(
-            r#"<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><defs><clipPath id="Clip"><rect width="50" height="50"/></clipPath><mask id="Mask"><rect width="50" height="50" fill="white"/></mask><filter id="Blur"><feGaussianBlur stdDeviation="2"/></filter><filter id="UserBlur" filterUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><feGaussianBlur stdDeviation="2"/></filter></defs><metadata><vc:settings xmlns:vc="urn:stibnitevector:editing"><vc:guide orientation="vertical" position="12" layer="Destination"/></vc:settings></metadata><g id="Parent"><rect width="10" height="10"/>{open}<g id="First" data-name="Destination" data-vc-layer="sublayer"/>{close}<g id="Second" data-name="Destination" data-vc-layer="sublayer"/></g></svg>"#
+            r#"<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><defs><clipPath id="Clip"><rect width="50" height="50"/></clipPath><mask id="Mask"><rect width="50" height="50" fill="white"/></mask><filter id="Blur"><feGaussianBlur stdDeviation="2"/></filter><filter id="UserBlur" filterUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><feGaussianBlur stdDeviation="2"/></filter></defs><metadata><vc:settings xmlns:vc="urn:vectorcraft:editing"><vc:guide orientation="vertical" position="12" layer="Destination"/></vc:settings></metadata><g id="Parent"><rect width="10" height="10"/>{open}<g id="First" data-name="Destination" data-vc-layer="sublayer"/>{close}<g id="Second" data-name="Destination" data-vc-layer="sublayer"/></g></svg>"#
         );
         let wanted = ["First", "Second"].map(str::to_string).into_iter().collect();
         let (doc, _, found) = vectorcraft_svg::import_finding(&svg, &Default::default(), &wanted).unwrap();
@@ -1105,7 +1105,7 @@ fn saved_guides_skip_destinations_hidden_by_filter_regions() {
                 let end_wrapper = if on_wrapper { "</g>" } else { "" };
                 let own_filter = if on_wrapper { "" } else { filter };
                 let svg = format!(
-                    r#"<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><defs><filter id="Blur" filterUnits="userSpaceOnUse" x="{}" y="{}" width="{}" height="{}"><feGaussianBlur stdDeviation="2"/></filter></defs><metadata><vc:settings xmlns:vc="urn:stibnitevector:editing"><vc:guide orientation="vertical" position="12" layer="Destination"/></vc:settings></metadata><g id="Parent">{open}{wrapper}<g id="First" data-name="Destination" data-vc-layer="sublayer" {own_filter}><rect width="20" height="20"/></g>{end_wrapper}{close}<g id="Second" data-name="Destination" data-vc-layer="sublayer"/></g></svg>"#,
+                    r#"<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><defs><filter id="Blur" filterUnits="userSpaceOnUse" x="{}" y="{}" width="{}" height="{}"><feGaussianBlur stdDeviation="2"/></filter></defs><metadata><vc:settings xmlns:vc="urn:vectorcraft:editing"><vc:guide orientation="vertical" position="12" layer="Destination"/></vc:settings></metadata><g id="Parent">{open}{wrapper}<g id="First" data-name="Destination" data-vc-layer="sublayer" {own_filter}><rect width="20" height="20"/></g>{end_wrapper}{close}<g id="Second" data-name="Destination" data-vc-layer="sublayer"/></g></svg>"#,
                     values[0], values[1], values[2], values[3]
                 );
                 let wanted = ["First", "Second"].map(str::to_string).into_iter().collect();
@@ -1138,7 +1138,7 @@ fn saved_guides_ignore_discarded_children_at_depth_limit() {
         nested.push_str(&format!(r#"<g id="First" data-name="Destination" data-vc-layer="sublayer">{empty}</g>"#));
         nested.push_str(&"</g>".repeat(depth));
         let svg = format!(
-            r#"<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><metadata><vc:settings xmlns:vc="urn:stibnitevector:editing"><vc:guide orientation="vertical" position="12" layer="Destination"/></vc:settings></metadata><g id="Parent"><rect width="10" height="10"/>{nested}<g id="Second" data-name="Destination" data-vc-layer="sublayer"/></g></svg>"#
+            r#"<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><metadata><vc:settings xmlns:vc="urn:vectorcraft:editing"><vc:guide orientation="vertical" position="12" layer="Destination"/></vc:settings></metadata><g id="Parent"><rect width="10" height="10"/>{nested}<g id="Second" data-name="Destination" data-vc-layer="sublayer"/></g></svg>"#
         );
         let doc = vectorcraft_svg::import(&svg).unwrap();
         let guides = doc.ruler_guides();
@@ -1157,7 +1157,7 @@ fn saved_guides_ignore_discarded_children_at_depth_limit() {
 fn saved_guides_count_layer_depth_after_wrapper_folding() {
     let depth = vectorcraft_doc::MAX_DEPTH - 4;
     let mut svg = String::from(
-        r#"<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><metadata><vc:settings xmlns:vc="urn:stibnitevector:editing"><vc:guide orientation="vertical" position="12" layer="Destination"/></vc:settings></metadata><g id="Parent"><rect width="10" height="10"/>"#,
+        r#"<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><metadata><vc:settings xmlns:vc="urn:vectorcraft:editing"><vc:guide orientation="vertical" position="12" layer="Destination"/></vc:settings></metadata><g id="Parent"><rect width="10" height="10"/>"#,
     );
     for i in 0..depth {
         svg.push_str(&format!(r#"<g id="Nested{i}" data-vc-layer="sublayer">"#));

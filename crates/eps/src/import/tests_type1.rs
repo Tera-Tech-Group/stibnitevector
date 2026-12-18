@@ -290,7 +290,7 @@ fn kept_type1_glyphs_survive_saving_and_go_when_the_text_is_edited() {
     };
     let (glyphs, id) = carried(&s);
     assert_eq!(glyphs, [true, true]);
-    let native = s.execute("document.serialize", &json!({"format": "stibnitevector"})).unwrap()["dataBase64"].as_str().unwrap().to_string();
+    let native = s.execute("document.serialize", &json!({"format": "vectorcraft"})).unwrap()["dataBase64"].as_str().unwrap().to_string();
     s.execute("document.open", &json!({"name": "kept.vectorcraft", "dataBase64": native})).unwrap();
     assert_eq!(carried(&s).0, [true, true], "saved and opened again");
     let id = carried(&s).1.or(id).unwrap();

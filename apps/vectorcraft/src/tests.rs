@@ -1161,7 +1161,7 @@ fn the_macos_bundle_opens_every_readable_format() {
 /// (one row per type): shared-mime-info's, or one that `studio.norite.stibnitevector.mime.xml`
 /// declares.
 const LINUX_TYPES: &[(&str, &str)] = &[
-    ("stibnitevector", "application/x-stibnitevector"),
+    ("vectorcraft", "application/x-stibnitevector"),
     ("drawcraft", "application/x-stibnitevector"),
     ("svg", "image/svg+xml"),
     ("svgz", "image/svg+xml-compressed"),

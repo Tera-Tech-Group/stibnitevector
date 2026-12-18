@@ -31,7 +31,7 @@ fn readonly_error_is_typed_and_other_writers_keep_their_error() {
 #[test]
 fn readonly_sidecar_leaves_every_save_destination_unchanged() {
     let dir = vectorcraft_testkit::TempDir::new("save-readonly-sidecar");
-    for format in ["stibnitevector", "eps"] {
+    for format in ["vectorcraft", "eps"] {
         let mut session = Session::new();
         session.execute("file.new", &json!({"width": 40, "height": 40, "artboards": 2})).unwrap();
         let path = dir.join(format!("Poster.{format}")).to_string_lossy().into_owned();

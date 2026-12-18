@@ -975,7 +975,7 @@ fn a_save_without_a_recognized_extension_records_its_resolved_format() {
     app.run("file.saveAs", json!({"path": path, "svg": {"decimals": 3}})).unwrap();
     app.run(STOP_RECORDING, json!({})).unwrap();
     let steps = recorded_steps(&app);
-    assert_eq!(steps[0].params["format"], json!("stibnitevector"), "{}", steps[0].params);
+    assert_eq!(steps[0].params["format"], json!("vectorcraft"), "{}", steps[0].params);
     assert_eq!(steps[0].params["path"], json!(path));
     let written = std::fs::read(&path).unwrap();
     std::fs::remove_file(&path).unwrap();
@@ -1000,7 +1000,7 @@ fn an_in_place_save_plays_on_a_document_saved_in_another_format() {
     app.run("file.new", json!({"width": 200, "height": 100})).unwrap();
     app.run("file.saveAs", json!({"path": original})).unwrap();
     app.run(START_RECORDING, json!({})).unwrap();
-    app.run("file.save", json!({"path": original, "format": "stibnitevector", "options": {"version": 3}})).unwrap();
+    app.run("file.save", json!({"path": original, "format": "vectorcraft", "options": {"version": 3}})).unwrap();
     app.run(STOP_RECORDING, json!({})).unwrap();
     let before = std::fs::read(&original).unwrap();
     app.run("file.new", json!({"width": 200, "height": 100})).unwrap();
@@ -1112,7 +1112,7 @@ fn a_save_to_its_own_file_in_another_format_keeps_the_path() {
     app.run("file.new", json!({"width": 200, "height": 100})).unwrap();
     app.run("file.saveAs", json!({"path": poster})).unwrap();
     app.run(START_RECORDING, json!({})).unwrap();
-    app.run("file.save", json!({"path": poster, "format": "stibnitevector"})).unwrap();
+    app.run("file.save", json!({"path": poster, "format": "vectorcraft"})).unwrap();
     app.run("file.save", json!({"path": poster, "format": "svg"})).unwrap();
     app.run(STOP_RECORDING, json!({})).unwrap();
     let steps = recorded_steps(&app);
@@ -1136,7 +1136,7 @@ fn a_save_to_its_own_file_resolves_the_extension_before_removing_the_path() {
     app.run(STOP_RECORDING, json!({})).unwrap();
     let steps = recorded_steps(&app);
     assert_eq!(steps[0].params["path"], json!(poster));
-    assert_eq!(steps[0].params["format"], json!("stibnitevector"));
+    assert_eq!(steps[0].params["format"], json!("vectorcraft"));
     let _ = std::fs::remove_dir_all(&dir);
 }
 

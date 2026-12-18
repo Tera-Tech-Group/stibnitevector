@@ -191,7 +191,7 @@ fn dynamic_text_is_saved_only_when_on_and_reads_back() {
     let mut s = session();
     let id = on_line(&mut s, "Saved");
     let data =
-        |s: &mut Session| s.execute("document.serialize", &json!({"format": "stibnitevector"})).unwrap()["dataBase64"].as_str().unwrap().to_string();
+        |s: &mut Session| s.execute("document.serialize", &json!({"format": "vectorcraft"})).unwrap()["dataBase64"].as_str().unwrap().to_string();
     let off = data(&mut s);
     s.execute("type.dynamicText", &json!({"on": true})).unwrap();
     let f = fit(&s, id);

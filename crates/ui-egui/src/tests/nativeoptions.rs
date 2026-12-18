@@ -82,7 +82,7 @@ fn save_as_native_asks_for_its_options_and_writes_every_artboard() {
     let f = open[0].fields.clone().unwrap();
     assert_eq!(
         (&f["format"], &f["separateArtboards"], &f["embedProfiles"], &f["pdfCompatible"]),
-        (&json!("stibnitevector"), &json!(false), &json!(true), &json!(true))
+        (&json!("vectorcraft"), &json!(false), &json!(true), &json!(true))
     );
     assert!(written.borrow().is_empty(), "nothing is written before OK");
     answer(&mut app, &[("separateArtboards", json!(true)), ("all", json!("false")), ("range", json!("9"))], true);

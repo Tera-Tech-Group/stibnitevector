@@ -8,17 +8,17 @@
   <name>StibniteVector</name>
   <summary>Draw and edit vector illustrations, SVG and PDF</summary>
   <summary xml:lang="ru">Рисование и редактирование векторных иллюстраций, SVG и PDF</summary>
-  <developer id="ai.storyteller">
+  <developer id="studio.norite">
     <name>Norite</name>
   </developer>
   <description>
     <p>
-      StibniteVector is an open-source vector illustration app. Draw with pen, shape and brush tools,
+      StibniteVector is a vector illustration app from the Norite Suite. Draw with pen, shape and brush tools,
       style art with fills, strokes, gradients and live effects, lay out artboards and type, and
       open and save SVG and PDF.
     </p>
     <p xml:lang="ru">
-      StibniteVector — открытое приложение для векторной иллюстрации. Рисуйте пером, фигурами
+      StibniteVector — приложение для векторной иллюстрации из набора Norite. Рисуйте пером, фигурами
       и кистями, оформляйте графику заливками, обводками, градиентами и динамическими
       эффектами, размещайте монтажные области и текст, открывайте и сохраняйте SVG и PDF.
     </p>
@@ -26,7 +26,7 @@
   <launchable type="desktop-id">studio.norite.stibnitevector.desktop</launchable>
   <icon type="stock">studio.norite.stibnitevector</icon>
   <!-- Only url types known to appstream 0.15 (Ubuntu 22.04, where CI validates): no vcs-browser. -->
-  <url type="homepage">https://norite.studio/apps/vectorcraft</url>
+  <url type="homepage">https://norite.studio/stibnitevector</url>
   <url type="bugtracker">https://github.com/Tera-Tech-Group/stibnitevector/issues</url>
   <url type="help">https://github.com/Tera-Tech-Group/stibnitevector</url>
   <url type="contact">https://norite.studio/stibnitevector</url>
@@ -49,16 +49,9 @@
     <keyword>bezier</keyword>
     <keyword xml:lang="ru">безье</keyword>
   </keywords>
-  <screenshots>
-    <screenshot type="default">
-      <caption>Editing the Neon Drive poster with a live glow effect in the Appearance panel</caption>
-      <caption xml:lang="ru">Редактирование постера Neon Drive с динамическим эффектом свечения на панели «Оформление»</caption>
-      <image>https://raw.githubusercontent.com/storytold/stibnitevector/main/docs/images/shot-1-neon.png</image>
-    </screenshot>
-  </screenshots>
   <branding>
-    <color type="primary" scheme_preference="light">#9fd0ff</color>
-    <color type="primary" scheme_preference="dark">#1f64ba</color>
+    <color type="primary" scheme_preference="light">#4B4F58</color>
+    <color type="primary" scheme_preference="dark">#A9B4C4</color>
   </branding>
   <requires>
     <display_length compare="ge">760</display_length>

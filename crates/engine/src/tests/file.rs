@@ -51,7 +51,7 @@ fn batch_rolls_back_on_error() {
 fn serialize_and_reopen() {
     let mut s = session();
     s.execute("shape.ellipse", &json!({"x": 10, "y": 10, "width": 80, "height": 40})).unwrap();
-    let b64 = s.execute("document.serialize", &json!({"format": "stibnitevector"})).unwrap()["dataBase64"].as_str().unwrap().to_string();
+    let b64 = s.execute("document.serialize", &json!({"format": "vectorcraft"})).unwrap()["dataBase64"].as_str().unwrap().to_string();
     let svg = s.execute("document.serialize", &json!({"format": "svg"})).unwrap()["text"].as_str().unwrap().to_string();
     assert!(svg.contains("<svg"));
     s.execute("document.open", &json!({"name": "copy.vectorcraft", "dataBase64": b64})).unwrap();

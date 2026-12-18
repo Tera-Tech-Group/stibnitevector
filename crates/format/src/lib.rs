@@ -1117,7 +1117,7 @@ mod tests {
     #[test]
     fn files_from_before_the_rename_still_open() {
         let d = Document::new(100.0, 50.0);
-        let legacy = String::from_utf8(save(&d, false)).unwrap().replacen("\"format\":\"stibnitevector\"", "\"format\":\"drawcraft\"", 1);
+        let legacy = String::from_utf8(save(&d, false)).unwrap().replacen("\"format\":\"vectorcraft\"", "\"format\":\"drawcraft\"", 1);
         assert!(legacy.contains("\"drawcraft\""));
         assert!(sniff(legacy.as_bytes()));
         assert_eq!(load(legacy.as_bytes()).unwrap().artboards[0].rect, d.artboards[0].rect);
@@ -1142,14 +1142,14 @@ mod tests {
         let plain = save(&d, false);
         assert!(preview_checked(&plain).unwrap().is_none(), "no preview is no error");
         let text = String::from_utf8(save_with(&d, &SaveOptions { preview: Some(small.clone()), ..SaveOptions::default() }).unwrap()).unwrap();
-        let legacy = text.replacen("\"format\":\"stibnitevector\"", "\"format\":\"drawcraft\"", 1);
+        let legacy = text.replacen("\"format\":\"vectorcraft\"", "\"format\":\"drawcraft\"", 1);
         assert_eq!(preview_checked(legacy.as_bytes()).unwrap(), Some(small.clone()), "the former name");
         let newer = text.replacen(&format!("\"version\":{VERSION}"), "\"version\":99", 1);
         assert!(matches!(preview_checked(newer.as_bytes()), Err(FormatError::TooNew(99))));
         assert!(preview(newer.as_bytes()).is_some(), "the unchecked read doesn't look");
-        let other = text.replacen("\"format\":\"stibnitevector\"", "\"format\":\"other\"", 1);
+        let other = text.replacen("\"format\":\"vectorcraft\"", "\"format\":\"other\"", 1);
         assert!(matches!(preview_checked(other.as_bytes()), Err(FormatError::NotVectorcraft(_))));
-        for junk in [&b""[..], b"{", b"\x1f\x8b\x08garbage", b"{\"format\":\"stibnitevector\"}", b"[1,2]"] {
+        for junk in [&b""[..], b"{", b"\x1f\x8b\x08garbage", b"{\"format\":\"vectorcraft\"}", b"[1,2]"] {
             assert!(preview_checked(junk).is_err(), "{junk:?}");
         }
         // A cut file.
@@ -1162,12 +1162,12 @@ mod tests {
     #[test]
     fn checked_preview_accepts_native_array_envelopes_without_a_preview() {
         let document = serde_json::to_value(Document::new(10.0, 10.0)).unwrap();
-        let file = serde_json::json!(["stibnitevector", 3, document, {}, {}]);
+        let file = serde_json::json!(["vectorcraft", 3, document, {}, {}]);
         let bytes = serde_json::to_vec(&file).unwrap();
         assert!(load(&bytes).is_ok());
         assert_eq!(preview_checked(&bytes).unwrap(), None);
 
-        let newer = serde_json::json!(["stibnitevector", 99, document]);
+        let newer = serde_json::json!(["vectorcraft", 99, document]);
         let bytes = serde_json::to_vec(&newer).unwrap();
         assert!(matches!(preview_checked(&bytes), Err(FormatError::TooNew(99))));
     }
@@ -1401,7 +1401,7 @@ mod tests {
         assert_eq!(load_info(&current).unwrap().1, FileInfo { version: VERSION, legacy: false, pdf_compatible: false, has_preview: false });
         assert!(!load_info(&current).unwrap().1.is_old());
         let text = String::from_utf8(current).unwrap();
-        let legacy = text.replacen("\"format\":\"stibnitevector\"", "\"format\":\"drawcraft\"", 1);
+        let legacy = text.replacen("\"format\":\"vectorcraft\"", "\"format\":\"drawcraft\"", 1);
         assert!(load_info(legacy.as_bytes()).unwrap().1.is_old());
         let v1 = text.replacen(&format!("\"version\":{VERSION}"), "\"version\":1", 1);
         assert_eq!(load_info(v1.as_bytes()).unwrap().1, FileInfo { version: 1, legacy: false, pdf_compatible: false, has_preview: false });
@@ -1428,7 +1428,7 @@ mod tests {
         assert!(at(b"\"document\"") < at(b"\"preview\""));
         assert!(load_info(&moved).unwrap().1.has_preview);
         // A null preview, or one that isn't an image, is none, as `preview_checked` reads it.
-        let with = |preview: &str| format!(r#"{{"format":"stibnitevector","version":{VERSION},"document":{{}},"preview":{preview}}}"#);
+        let with = |preview: &str| format!(r#"{{"format":"vectorcraft","version":{VERSION},"document":{{}},"preview":{preview}}}"#);
         for (preview, image) in [
             ("null", false),
             ("{}", false),
@@ -1451,8 +1451,8 @@ mod tests {
         // `vectorcraft` with its second `c` written as a JSON escape.
         let escaped = [br#"{"format":"vector\"#.as_slice(), br#"u0063raft","version":4,"document":{}}"#].concat();
         assert!(sniff(&escaped));
-        assert!(!sniff(br#"{"format":"other","generator":"stibnitevector"}"#));
-        assert!(!sniff(br#"{"names":["stibnitevector"],"format":"svg"}"#));
+        assert!(!sniff(br#"{"format":"other","generator":"vectorcraft"}"#));
+        assert!(!sniff(br#"{"names":["vectorcraft"],"format":"svg"}"#));
     }
 
     /// Every layout VectorCraft has written puts `format` first: the version 1 and 2 files from
@@ -1585,24 +1585,24 @@ mod tests {
             Some(r#"not a StibniteVector file: invalid type: string "x", expected struct File at line 1 column 3"#)
         );
         assert!(
-            message(r#"{"format":"stibnitevector","version":4}"#).is_some_and(|m| m.starts_with("not a StibniteVector file: missing field `document`"))
+            message(r#"{"format":"vectorcraft","version":4}"#).is_some_and(|m| m.starts_with("not a StibniteVector file: missing field `document`"))
         );
         let v: serde_json::Value = serde_json::from_slice(&save(&Document::new(10.0, 10.0), false)).unwrap();
         let doc = v["document"].to_string();
         let file = |format: &str, version: u32| format!(r#"{{"format":"{format}","version":{version},"document":{doc}}}"#);
         assert_eq!(message(&file("svg", 4)).as_deref(), Some("not a StibniteVector file: format is `svg`"));
         assert_eq!(
-            message(&file("stibnitevector", 9)).as_deref(),
+            message(&file("vectorcraft", 9)).as_deref(),
             Some(format!("file version 9 is newer than this StibniteVector supports ({VERSION})").as_str())
         );
         // A document that does not read is reported first, as before.
         assert!(
-            message(r#"{"format":"stibnitevector","version":9,"document":7}"#).is_some_and(|m| m.starts_with("not a StibniteVector file: invalid type"))
+            message(r#"{"format":"vectorcraft","version":9,"document":7}"#).is_some_and(|m| m.starts_with("not a StibniteVector file: invalid type"))
         );
-        for json in [format!(r#"["stibnitevector",3,{doc},{{}},{{}}]"#), format!(r#"["stibnitevector",3,{doc}]"#)] {
+        for json in [format!(r#"["vectorcraft",3,{doc},{{}},{{}}]"#), format!(r#"["vectorcraft",3,{doc}]"#)] {
             assert_eq!(load(json.as_bytes()).map(|d| d.artboards.len()).ok(), Some(1), "{json}");
         }
-        assert!(load(format!(r#"["stibnitevector",3,{{}},{doc},{{}}]"#).as_bytes()).is_err());
+        assert!(load(format!(r#"["vectorcraft",3,{{}},{doc},{{}}]"#).as_bytes()).is_err());
     }
     use craft_geom::{Affine, Rect, shapes};
     use vectorcraft_doc::{Appearance, ImageObject, Node, NodeKind};

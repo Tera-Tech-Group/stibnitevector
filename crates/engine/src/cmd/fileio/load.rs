@@ -50,7 +50,7 @@ impl Loaded {
     /// one that an SVG, PDF, `.ai` or EPS file carries, `restored`), which keeps the grid it was
     /// saved with.
     pub(crate) fn with_grid_prefs(mut self, prefs: &Prefs) -> Self {
-        if !self.restored && !matches!(self.format.id, "stibnitevector" | "template") {
+        if !self.restored && !matches!(self.format.id, "vectorcraft" | "template") {
             self.doc.grid = prefs.grid();
         }
         self
@@ -66,7 +66,7 @@ impl Loaded {
     pub(crate) fn with_unit_prefs(mut self, prefs: &Prefs) -> Self {
         let records_units = self.restored
             || self.doc.units_from_file
-            || matches!(self.format.id, "stibnitevector" | "template" | "svg" | "svgz" | "dxf")
+            || matches!(self.format.id, "vectorcraft" | "template" | "svg" | "svgz" | "dxf")
             || super::reads_as_dwg(self.format.id);
         if !records_units {
             self.doc.units = crate::units::pref_unit(&prefs.units_general);
@@ -125,7 +125,7 @@ pub fn detect(name: &str, bytes: &[u8]) -> Option<&'static Format> {
     }
     if vectorcraft_format::sniff(bytes) {
         // A template keeps its meaning from the extension, like .ait.
-        return by_name.filter(|f| f.id == "template").or_else(|| format("stibnitevector"));
+        return by_name.filter(|f| f.id == "template").or_else(|| format("vectorcraft"));
     }
     if vectorcraft_svg::is_svgz(bytes) {
         return format("svgz");
@@ -541,7 +541,7 @@ pub fn load_with(name: &str, bytes: &[u8], opts: &LoadOptions) -> Result<Loaded>
                 Ok((r.document, r.warnings))
             })?
         }
-        "stibnitevector" | "template" => {
+        "vectorcraft" | "template" => {
             let (mut d, info, mut warnings) = decode_native_file(bytes)?;
             warnings.extend(vectorcraft_text::FontDb::global().bind_document_file_fonts(&mut d));
             native_pdf_compatible = Some(info.pdf_compatible);
@@ -807,7 +807,7 @@ pub fn load_with(name: &str, bytes: &[u8], opts: &LoadOptions) -> Result<Loaded>
     doc.metadata.title = doc.metadata.title.or_else(|| held.and_then(imported_title));
     // Imports are named after the file; a native document keeps its own title (the tab shows the
     // file name once it has a path).
-    if !matches!(format.id, "stibnitevector" | "template") || doc.title.is_empty() {
+    if !matches!(format.id, "vectorcraft" | "template") || doc.title.is_empty() {
         doc.title = title;
     }
     warnings.extend(doc.images.values().filter_map(|b| size_note(&b.bytes)));

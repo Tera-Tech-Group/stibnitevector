@@ -367,7 +367,7 @@ fn the_dialogs_own_rows_and_settings_get_no_unused_option_notes() {
         json!({"format": "pdf", "marks": {"trim": true}, "suffix": "-print"}),
         json!({"format": "eps"}),
         json!({"format": "ai"}),
-        json!({"format": "stibnitevector"}),
+        json!({"format": "vectorcraft"}),
     ]
     .into_iter()
     .map(|mut r| {

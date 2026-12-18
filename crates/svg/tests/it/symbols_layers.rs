@@ -1979,7 +1979,7 @@ fn editing_data_reads_physical_root_size_independently_of_native_units() {
         for dimension in ["width", "height"] {
             let svg = format!(
                 r#"<svg xmlns="http://www.w3.org/2000/svg" {dimension}="{size}">
-                <metadata><vc:document xmlns:vc="urn:stibnitevector:editing">bmF0aXZl</vc:document></metadata></svg>"#
+                <metadata><vc:document xmlns:vc="urn:vectorcraft:editing">bmF0aXZl</vc:document></metadata></svg>"#
             );
             let read = editing(&svg).unwrap();
             assert_eq!(read.physical_size, matches!(size, "1pt" | "1pc" | "1in" | "1mm" | "1cm"), "{svg}");

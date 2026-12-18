@@ -54,7 +54,7 @@ fn convert_compresses_native_files_on_request() {
     assert!(!plain_bytes.starts_with(b"\x1f\x8b"));
 
     let expected = info(&plain);
-    for (extension, name) in [("stibnitevector", "compress"), ("drawcraft", "compress-legacy")] {
+    for (extension, name) in [("vectorcraft", "compress"), ("drawcraft", "compress-legacy")] {
         let output = tmp(&format!("{name}.{extension}"));
         ok(&["convert", &svg, &output, "--compress"]);
         let bytes = std::fs::read(&output).unwrap();
@@ -317,7 +317,7 @@ fn convert_warns_about_an_unused_option_only_when_one_was_given() {
         let w = out["warnings"].as_array().unwrap_or_else(|| panic!("{out}"));
         w.iter().filter_map(Value::as_str).filter(|w| w.contains("was not used")).map(str::to_string).collect()
     };
-    for ext in ["png", "jpg", "pdf", "ai", "eps", "psd", "dxf", "svg", "txt", "stibnitevector", "vctemplate"] {
+    for ext in ["png", "jpg", "pdf", "ai", "eps", "psd", "dxf", "svg", "txt", "vectorcraft", "vctemplate"] {
         let path = tmp(&format!("unused-option.{ext}"));
         let out: Value = serde_json::from_str(ok(&["convert", &svg, &path]).trim()).unwrap();
         assert!(unused(&out).is_empty(), "{ext}: {out}");

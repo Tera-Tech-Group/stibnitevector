@@ -76,7 +76,7 @@ fn native_io(doc: &Document) -> Result<(), String> {
     ] {
         let mut session = vectorcraft_engine::Session::new();
         session.add_document(doc.clone(), None);
-        let mut params = json!({"format":"stibnitevector","modified":null});
+        let mut params = json!({"format":"vectorcraft","modified":null});
         if let Some(value) = preview {
             params["preview"] = json!(value);
             params["compress"] = json!(value);

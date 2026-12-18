@@ -31,7 +31,7 @@ const ASSET_EXT: &[&str] = &[
     "ase",
     "aco",
     "abr",
-    "stibnitevector",
+    "vectorcraft",
     "drawcraft",
     "mp4",
     "wav",

@@ -678,7 +678,7 @@ fn a_file_read_off_the_ui_thread_opens_as_one_read_at_once() {
     assert_eq!((st.path.as_deref(), st.doc.artboards[0].rect.width()), (Some("/art/Poster.vectorcraft"), 120.0));
     assert_eq!(app.ui.recent_files.first().map(String::as_str), Some("/art/Poster.vectorcraft"));
     // A file that can't be read: reported, nothing opened, not a recent file.
-    start(&mut app, "/art/Broken.vectorcraft", b"{\"format\":\"stibnitevector\"".to_vec());
+    start(&mut app, "/art/Broken.vectorcraft", b"{\"format\":\"vectorcraft\"".to_vec());
     open_ready(&mut app);
     assert_eq!(app.session.documents().len(), before + 1);
     assert!(app.ui.status.starts_with("Couldn't open Broken.vectorcraft"), "{}", app.ui.status);

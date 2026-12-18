@@ -827,7 +827,7 @@ fn arb_svg_attr() -> impl Strategy<Value = String> {
         "stroke",
         "stop-color",
         "mask-type",
-        "data-stibnitevector-mask",
+        "data-vectorcraft-mask",
         "href",
         "baseline-shift",
         "word-spacing",

@@ -7,7 +7,7 @@ use std::process::Command;
 
 pub fn run(root: &Path) -> Result<(), String> {
     let mut cargo = Command::new(std::env::var("CARGO").unwrap_or_else(|_| "cargo".into()));
-    cargo.current_dir(root).args(["build", "--release", "-p", "stibnitevector", "-p", "stibnitevector-cli"]);
+    cargo.current_dir(root).args(["build", "--release", "-p", "vectorcraft", "-p", "vectorcraft-cli"]);
     if cfg!(target_os = "macos") {
         cargo.args(["-p", "vectorcraft-ql"]);
     }

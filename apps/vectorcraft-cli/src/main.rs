@@ -513,7 +513,7 @@ fn convert(args: &[String]) -> Result<(), String> {
     }
     let [input, output] = <[String; 2]>::try_from(files).map_err(|_| "convert needs IN and OUT")?;
     let format = vectorcraft_engine::cmd::fileio::format_for_name(&output);
-    if compress && !format.is_some_and(|f| f.id == "stibnitevector") {
+    if compress && !format.is_some_and(|f| f.id == "vectorcraft") {
         return Err("--compress requires native StibniteVector output (.vectorcraft or .drawcraft)".into());
     }
     let template = is_template(&output);

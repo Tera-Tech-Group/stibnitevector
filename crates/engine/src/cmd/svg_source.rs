@@ -1730,7 +1730,7 @@ mod tests {
         let original = session.execute(QUERY, &json!({})).unwrap();
         let draft = original["source"].as_str().unwrap().replacen("id=\"C\"", "id=\"D\"", 1);
         assert_eq!(apply_source(&mut session, &original, draft)["changed"], 1);
-        let saved = session.execute("document.serialize", &json!({"format": "stibnitevector"})).unwrap();
+        let saved = session.execute("document.serialize", &json!({"format": "vectorcraft"})).unwrap();
 
         let mut reopened = Session::new();
         reopened.execute("document.open", &json!({"name": "identity.vectorcraft", "dataBase64": saved["dataBase64"]})).unwrap();
@@ -1755,7 +1755,7 @@ mod tests {
         let new_path = add_named_path(&mut reopened, "C-2", None);
         let projected = reopened.execute(QUERY, &json!({})).unwrap();
         assert!(marked_element(projected["source"].as_str().unwrap(), new_path).contains("id=\"C-2\""));
-        let saved = reopened.execute("document.serialize", &json!({"format": "stibnitevector"})).unwrap();
+        let saved = reopened.execute("document.serialize", &json!({"format": "vectorcraft"})).unwrap();
         reopened.execute("document.open", &json!({"name": "after-delete.vectorcraft", "dataBase64": saved["dataBase64"]})).unwrap();
         assert!(reopened.doc().unwrap().doc.node(retained).is_none());
         assert!(reopened.doc().unwrap().doc.svg_source_id(retained, "C").is_none(), "retained IDs for removed nodes are omitted when saving");

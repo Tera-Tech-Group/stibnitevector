@@ -1469,7 +1469,7 @@ mod tests {
         let path = Some("/out/sel.vectorcraft".into());
         let params = json!({ "exportSelection": true });
         let reply = with_trim_inner_lobes(true, || {
-            export_with_crop(&mut app, Some("stibnitevector"), path, &params, |st, cmd, text| {
+            export_with_crop(&mut app, Some("vectorcraft"), path, &params, |st, cmd, text| {
                 note_lobe_fallback();
                 note_lobe_fallback();
                 fileio::selection_doc(st, cmd, text)

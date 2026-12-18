@@ -1810,7 +1810,7 @@ fn losing_question(path: &str, what: &str) -> (String, String) {
 fn asks_options(mode: SaveMode, f: &Format) -> bool {
     !f.options.is_empty()
         && match f.id {
-            "stibnitevector" => mode == SaveMode::SaveAs,
+            "vectorcraft" => mode == SaveMode::SaveAs,
             "ai" => matches!(mode, SaveMode::SaveAs | SaveMode::Copy),
             "template" | "ait" => false,
             _ => true,

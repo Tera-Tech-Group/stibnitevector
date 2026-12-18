@@ -210,7 +210,7 @@ fn export_formats_and_reopen() {
     let svg = tmp("e2e.svg");
     let pdf = tmp("e2e.pdf");
     let png = tmp("e2e.png");
-    m.tool("export", json!({"format": "stibnitevector", "path": dc}));
+    m.tool("export", json!({"format": "vectorcraft", "path": dc}));
     m.tool("export", json!({"path": svg}));
     m.tool("export", json!({"path": png, "scale": 0.25}));
     m.run("document.export", json!({"format": "pdf", "path": pdf}));

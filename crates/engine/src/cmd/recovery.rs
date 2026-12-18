@@ -1210,7 +1210,7 @@ pub fn jobs(s: &mut Session, store: &Arc<dyn RecoveryStore>) -> Result<(Vec<Reco
     let mut taken: Vec<String> =
         copies_in(&store.list().map_err(EngineError::Other)?).into_iter().filter(|(a, _)| *a == area).map(|(_, f)| f).collect();
     taken.extend(s.documents().iter().filter_map(|d| d.recovery.as_ref()).map(|c| c.file.clone()));
-    let native = fileio::format("stibnitevector").ok_or_else(|| EngineError::Other("no native format".into()))?;
+    let native = fileio::format("vectorcraft").ok_or_else(|| EngineError::Other("no native format".into()))?;
     let saved = store.now();
     let mut out = vec![];
     for st in s.documents().iter().filter(|st| skip_reason(s, st).is_none()) {
@@ -1245,12 +1245,12 @@ pub fn jobs(s: &mut Session, store: &Arc<dyn RecoveryStore>) -> Result<(Vec<Reco
             title: title.clone(),
             path: st.path.clone(),
             format: st.format.to_string(),
-            native_pdf_compatible: if matches!(st.format, "stibnitevector" | "template") {
+            native_pdf_compatible: if matches!(st.format, "vectorcraft" | "template") {
                 st.save_options.get("pdfCompatible").and_then(Value::as_bool)
             } else {
                 None
             },
-            native_preview: if matches!(st.format, "stibnitevector" | "template") {
+            native_preview: if matches!(st.format, "vectorcraft" | "template") {
                 st.save_options.get("preview").and_then(Value::as_bool)
             } else {
                 None
@@ -1610,7 +1610,7 @@ fn restore_one(s: &mut Session, store: &Arc<dyn RecoveryStore>, file: &str) -> R
     st.import_losses = meta.import_losses.clone();
     st.opened_text_as = meta.text_as.unwrap_or_default();
     st.opened_from_pdf_content = meta.from_pdf_content;
-    st.format = SAVE_FORMATS.iter().copied().find(|f| *f == meta.format).unwrap_or("stibnitevector");
+    st.format = SAVE_FORMATS.iter().copied().find(|f| *f == meta.format).unwrap_or("vectorcraft");
     if meta.svg_open_standard_sizing {
         st.svg_open_sizing = vectorcraft_svg::ImportSizing::Standard;
     }

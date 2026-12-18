@@ -335,7 +335,7 @@ impl Writer<'_> {
         if let Some(p) = self.foreign_ns.get(ns) {
             return p.clone();
         }
-        const OURS: [&str; 5] = ["svg", "xlink", "rdf", "dc", "stibnitevector"];
+        const OURS: [&str; 5] = ["svg", "xlink", "rdf", "dc", "vectorcraft"];
         let base = if wanted.to_ascii_lowercase().starts_with("xml") { "ns" } else { wanted };
         let taken = |p: &str| OURS.contains(&p) || self.foreign_ns.values().any(|q| q == p);
         let mut prefix = base.to_string();
@@ -469,7 +469,7 @@ impl Writer<'_> {
             line(
                 2,
                 &format!(
-                    "<stibnitevector:document xmlns:stibnitevector=\"{EDITING_NS}\" hash=\"{hash}\"><![CDATA[{}]]></stibnitevector:document>",
+                    "<vectorcraft:document xmlns:vectorcraft=\"{EDITING_NS}\" hash=\"{hash}\"><![CDATA[{}]]></vectorcraft:document>",
                     base64_encode(bytes)
                 ),
             );
@@ -502,7 +502,7 @@ impl Writer<'_> {
             return vec![];
         }
         let units = doc.units.key();
-        let open = format!("<stibnitevector:settings xmlns:stibnitevector=\"{EDITING_NS}\" units=\"{units}\"");
+        let open = format!("<vectorcraft:settings xmlns:vectorcraft=\"{EDITING_NS}\" units=\"{units}\"");
         if guides.is_empty() {
             return vec![(2, format!("{open}/>"))];
         }
@@ -513,15 +513,15 @@ impl Writer<'_> {
                 let Some(line) = g.mapped(self.xf) else { continue };
                 let pos = self.num(line.pos);
                 match line.slant() {
-                    Some(angle) => format!("<stibnitevector:guide orientation=\"angled\" position=\"{pos}\" angle=\"{angle}\""),
+                    Some(angle) => format!("<vectorcraft:guide orientation=\"angled\" position=\"{pos}\" angle=\"{angle}\""),
                     None => {
-                        format!("<stibnitevector:guide orientation=\"{}\" position=\"{pos}\"", if line.vertical { "vertical" } else { "horizontal" })
+                        format!("<vectorcraft:guide orientation=\"{}\" position=\"{pos}\"", if line.vertical { "vertical" } else { "horizontal" })
                     }
                 }
             } else {
                 let at = self.xf * Point::new(g.pos, g.pos);
                 let pos = self.num(if g.vertical { at.x } else { at.y });
-                format!("<stibnitevector:guide orientation=\"{}\" position=\"{pos}\"", if g.vertical { "vertical" } else { "horizontal" })
+                format!("<vectorcraft:guide orientation=\"{}\" position=\"{pos}\"", if g.vertical { "vertical" } else { "horizontal" })
             };
             if g.artboard.is_some() && keep_artboard {
                 s.push_str(" artboard=\"true\"");
@@ -542,7 +542,7 @@ impl Writer<'_> {
             s.push_str("/>");
             lines.push((3, s));
         }
-        lines.push((2, "</stibnitevector:settings>".into()));
+        lines.push((2, "</vectorcraft:settings>".into()));
         lines
     }
 

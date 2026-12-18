@@ -984,7 +984,7 @@ fn converted_or_recovered(app: &mut VectorcraftApp, path: &str, recovered: bool)
     app.run("shape.rectangle", json!({"x": 0, "y": 0, "width": 10, "height": 10})).unwrap();
     let st = app.session.active_mut().unwrap();
     st.path = Some(path.into());
-    st.format = "stibnitevector";
+    st.format = "vectorcraft";
     st.converted = !recovered;
     st.recovered = recovered;
 }

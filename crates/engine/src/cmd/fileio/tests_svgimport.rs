@@ -113,7 +113,7 @@ fn pathless_standard_svg_save_as_keeps_geometry_on_reopen() {
     assert_eq!(rect.width(), 72.0);
     assert!(state.path.is_none() && state.save_options.is_empty(), "Open leaves the untitled document's native Save options alone");
     let native = session.execute("document.save", &json!({})).unwrap();
-    assert_eq!(native["format"], "stibnitevector", "{native}");
+    assert_eq!(native["format"], "vectorcraft", "{native}");
     let path = folder.file("saved.svg");
     session.execute("file.saveAs", &json!({"path": path, "svg": {"decimals": 2}})).unwrap();
     let mut reopened = Session::new();

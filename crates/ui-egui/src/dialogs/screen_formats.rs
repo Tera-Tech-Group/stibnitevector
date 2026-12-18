@@ -51,7 +51,7 @@ pub(crate) const FORMATS: [(&str, &str, Option<u8>, bool); 14] = [
     ("PDF Print", "pdf", None, true),
     ("EPS", "eps", None, false),
     ("AI", "ai", None, false),
-    ("StibniteVector", "stibnitevector", None, false),
+    ("StibniteVector", "vectorcraft", None, false),
 ];
 /// The printer's marks a PDF Print row writes: trim marks, registration targets, colour bars and
 /// page information.

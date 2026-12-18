@@ -382,7 +382,7 @@ fn load_into(
         return Ok(Loaded { name, format, art: Art::Dcs(Box::new(a)), natural, warnings, link: Some(link), board: None });
     }
     // A VectorCraft document: placed linked from its file, else as an editable copy.
-    if matches!(format.id, "stibnitevector" | "template") {
+    if matches!(format.id, "vectorcraft" | "template") {
         let page = page as u32;
         if let Some(path) = src.path.filter(|_| bool_or(p, "link", true)) {
             let s = document::source(src.name, &src.bytes, Some(path), page, !crop, PageBox::Crop, cmd)?;

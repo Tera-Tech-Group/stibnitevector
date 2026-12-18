@@ -131,7 +131,7 @@ fn svg_source_direct_save_status_preserves_a_newer_message() {
     let mut app = VectorcraftApp::new(Default::default(), Default::default());
     let before = app.ui.status_sets;
     app.status("Recording limit reached");
-    let reply = serde_json::json!({"path":"drawing.vectorcraft","format":"stibnitevector","bytes":1});
+    let reply = serde_json::json!({"path":"drawing.vectorcraft","format":"vectorcraft","bytes":1});
     app.report_command_reply_status("document.save", &Value::Null, &reply, before, false);
     assert_eq!(app.ui.status, "Recording limit reached");
 }
@@ -140,7 +140,7 @@ fn svg_source_direct_save_status_preserves_a_newer_message() {
 #[test]
 fn svg_source_direct_save_status_shows_the_reply_warning() {
     let mut app = VectorcraftApp::new(Default::default(), Default::default());
-    let mut reply = serde_json::json!({"path":"drawing.vectorcraft","format":"stibnitevector","bytes":1,"warning":"Preview warning"});
+    let mut reply = serde_json::json!({"path":"drawing.vectorcraft","format":"vectorcraft","bytes":1,"warning":"Preview warning"});
     let before = app.ui.status_sets;
     app.report_command_reply_status("document.save", &Value::Null, &reply, before, false);
     assert_eq!(app.ui.status, "Preview warning");

@@ -97,7 +97,7 @@ fn save_as_uses_the_scripts_extension_before_following_a_link() {
 
 #[test]
 fn a_save_rejects_directory_sidecars_before_replacing_the_main_file() {
-    for (format, options) in [("stibnitevector", json!({"separateArtboards": true})), ("eps", json!({"useArtboards": true}))] {
+    for (format, options) in [("vectorcraft", json!({"separateArtboards": true})), ("eps", json!({"useArtboards": true}))] {
         let base = folder(&format!("save-directory-{format}"));
         let mut s = session(&base);
         let dir = data_folder(&mut s, &base);
@@ -381,7 +381,7 @@ fn save_as_selects_the_format_before_resolving_a_link() {
     std::fs::write(dir.join("target.svg"), "original").unwrap();
     std::os::unix::fs::symlink(dir.join("target.svg"), &link).unwrap();
     logged(&mut s, &base, &format!("Folder.userData; app.activeDocument.saveAs(new File({}));", quoted(&link)));
-    assert_eq!(s.active().unwrap().format, "stibnitevector");
+    assert_eq!(s.active().unwrap().format, "vectorcraft");
     assert!(dir.join("target.svg").is_file());
     let _ = std::fs::remove_dir_all(base);
 }
@@ -615,7 +615,7 @@ fn a_multi_file_save_refuses_a_directory_before_replacing_the_primary_file() {
     let dir = data_folder(&mut s, &base);
     s.execute("file.new", &json!({"width": 100, "height": 100, "artboards": 2})).unwrap();
     let path = dir.join("drawing.vectorcraft");
-    let saved = s.execute("file.saveAs", &json!({"path": path.to_string_lossy(), "format": "stibnitevector", "separateArtboards": true})).unwrap();
+    let saved = s.execute("file.saveAs", &json!({"path": path.to_string_lossy(), "format": "vectorcraft", "separateArtboards": true})).unwrap();
     let files = saved["files"].as_array().unwrap();
     assert!(files.len() > 1, "{saved}");
     let primary = std::fs::read(&path).unwrap();
@@ -1734,7 +1734,7 @@ fn pdf_open_options_reject_other_detected_formats() {
     let dir = data_folder(&mut s, &base);
     s.execute("file.new", &json!({"width": 100, "height": 50})).unwrap();
     let native = dir.join("native.pdf");
-    s.execute("file.saveAs", &json!({"path": native.to_string_lossy(), "format": "stibnitevector"})).unwrap();
+    s.execute("file.saveAs", &json!({"path": native.to_string_lossy(), "format": "vectorcraft"})).unwrap();
     let svg = dir.join("drawing.pdf");
     std::fs::write(&svg, b"<svg xmlns='http://www.w3.org/2000/svg' width='100' height='50'/>").unwrap();
     let count = s.documents().len();
@@ -1761,7 +1761,7 @@ fn script_document_open_treats_undefined_pdf_options_as_omitted() {
     let mut s = session(&base);
     let dir = data_folder(&mut s, &base);
     s.execute("file.new", &json!({})).unwrap();
-    for extension in ["svg", "stibnitevector"] {
+    for extension in ["svg", "vectorcraft"] {
         let file = dir.join(format!("drawing.{extension}"));
         s.execute("file.saveAs", &json!({"path": file.to_string_lossy()})).unwrap();
         for options in ["page: undefined", "cropTo: undefined", "page: undefined, cropTo: undefined"] {

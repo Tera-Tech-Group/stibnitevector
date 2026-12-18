@@ -139,7 +139,7 @@ fn a_formats_rows_and_routing() {
         ("ai", false, &["aiVersion", "separateArtboards"], &["precision"]),
         ("ai", true, &["aiVersion", "transparentImages", "hiddenObjects", "outlineText"], &["editingData"]),
         ("ait", false, &["pdfCompatible"], &["aiVersion"]),
-        ("stibnitevector", false, &["version", "compress"], &["precision"]),
+        ("vectorcraft", false, &["version", "compress"], &["precision"]),
         ("template", false, &["version", "compress"], &["precision"]),
         ("eps", false, &["useArtboards", "all", "range", "previewFormat", "level"], &["selectedOnly", "precision"]),
     ];
@@ -358,8 +358,8 @@ fn web_save_as_names_the_file_and_picks_the_format() {
     let (mut app, written) = web();
     save_as(&mut app, "file.saveAs");
     let d = dialog(&mut app);
-    assert_eq!((d.text("path"), d.text("format")), (Some("Untitled-1.vectorcraft"), Some("stibnitevector")));
-    assert_eq!(heading(true, "file.saveAs", false, "stibnitevector"), "Save As");
+    assert_eq!((d.text("path"), d.text("format")), (Some("Untitled-1.vectorcraft"), Some("vectorcraft")));
+    assert_eq!(heading(true, "file.saveAs", false, "vectorcraft"), "Save As");
     assert!(d.contains("version"));
     frame(&mut app);
     set(&mut app, "format", json!("pdf"));
@@ -574,7 +574,7 @@ fn a_suggested_name_in_another_format_is_checked_again() {
     page_takes(&mut app, &page, "taken.svg", index);
     let taken = app.session.documents().iter().find(|st| st.path.as_deref() == Some("taken.svg")).unwrap().uid;
     app.session.document_mut(taken).unwrap().path = Some("figure-2.vectorcraft".into());
-    set(&mut app, "format", json!("stibnitevector"));
+    set(&mut app, "format", json!("vectorcraft"));
     frame(&mut app);
     assert_eq!(dialog(&mut app).text("path"), Some("figure-2.vectorcraft"), "the name follows the format");
     ok(&mut app);
@@ -597,7 +597,7 @@ fn a_suggested_name_a_longer_extension_pushes_past_the_limit_is_refitted() {
     frame(&mut app);
     let suggested = dialog(&mut app).text("path").unwrap().to_string();
     assert_eq!(suggested.chars().count(), 255);
-    set(&mut app, "format", json!("stibnitevector"));
+    set(&mut app, "format", json!("vectorcraft"));
     frame(&mut app);
     assert!(dialog(&mut app).text("path").unwrap().chars().count() > 255, "the extension made it longer");
     ok(&mut app);
@@ -650,7 +650,7 @@ fn an_in_place_web_save_checks_separate_native_artboard_filenames_before_writing
     app.session.document_mut(owner).unwrap().path = Some("drafts/figure-Back.vectorcraft".into());
     let st = app.session.doc_mut().unwrap();
     st.path = Some("figure.vectorcraft".into());
-    st.format = "stibnitevector";
+    st.format = "vectorcraft";
     let params = json!({"options": {"separateArtboards": true}});
     let result = app.run("file.save", params.clone());
     assert!(written.borrow().is_empty(), "the master file must not be written before checking its siblings");
@@ -673,7 +673,7 @@ fn an_automatic_host_save_checks_companions_of_other_open_documents() {
     let owner = app.session.active_index().unwrap();
     let st = app.session.doc_mut().unwrap();
     st.path = Some("figure.vectorcraft".into());
-    st.format = "stibnitevector";
+    st.format = "vectorcraft";
     app.run("artboard.new", json!({"x": 200, "y": 0, "width": 100, "height": 80, "name": "Back-Detail"})).unwrap();
     for _ in 0..2 {
         written.borrow_mut().clear();
@@ -684,7 +684,7 @@ fn an_automatic_host_save_checks_companions_of_other_open_documents() {
     host_opens(&mut app, &page, "other.svg", HOSTED_SVG);
     let st = app.session.doc_mut().unwrap();
     st.path = Some("figure-Back.vectorcraft".into());
-    st.format = "stibnitevector";
+    st.format = "vectorcraft";
     app.run("artboard.new", json!({"x": 200, "y": 0, "width": 100, "height": 80, "name": "Detail"})).unwrap();
     written.borrow_mut().clear();
     let result = app.run("file.save", params.clone());
@@ -727,7 +727,7 @@ fn a_browser_download_accepts_a_companion_name_longer_than_the_host_limit() {
     app.services.page_inbox = Some(crate::services::Inbox::default());
     let st = app.session.doc_mut().unwrap();
     st.path = Some("figure.vectorcraft".into());
-    st.format = "stibnitevector";
+    st.format = "vectorcraft";
     let board = "é".repeat(245);
     app.run("artboard.new", json!({"x": 200, "y": 0, "width": 100, "height": 80, "name": board})).unwrap();
     let params = json!({"options": {"separateArtboards": true}});
