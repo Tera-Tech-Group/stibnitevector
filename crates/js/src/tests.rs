@@ -694,7 +694,8 @@ fn invalid_assignment_targets() {
 
 #[test]
 fn preprocessor_lines_are_read_as_directives() {
-    let src = "#target stibnitevector\n  #include \"lib/a.jsxinc\"\n//@includepath \"~/x;~/y\"\n#strict on\n#unknown x\nvar a = 1;\n#targetengine main";
+    let src =
+        "#target stibnitevector\n  #include \"lib/a.jsxinc\"\n//@includepath \"~/x;~/y\"\n#strict on\n#unknown x\nvar a = 1;\n#targetengine main";
     let p = parse(src, &with_preprocessor()).unwrap();
     let names: Vec<(&str, u32, &str)> = p.directives.iter().map(|d| (d.name.as_str(), d.line, d.value.as_str())).collect();
     assert_eq!(

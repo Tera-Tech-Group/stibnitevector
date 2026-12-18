@@ -209,7 +209,9 @@ impl Backend for Window {
                         "the StibniteVector window: `{method}` cancelled; the app may still finish what it was asked, which can't be stopped from here"
                     ));
                 }
-                Err(format!("lost the connection to the StibniteVector window ({e}); `{method}` may or may not have run: inspect state before retrying"))
+                Err(format!(
+                    "lost the connection to the StibniteVector window ({e}); `{method}` may or may not have run: inspect state before retrying"
+                ))
             }
         }
     }

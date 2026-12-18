@@ -400,7 +400,11 @@ fn a_save_notes_the_ai_options_its_file_does_not_read() {
 fn a_save_notes_an_option_beside_the_path_that_only_another_save_format_takes() {
     let (mut s, notes) = (with_art(), unused);
     let r = s.execute("file.saveCopy", &json!({"format": "vectorcraft", "marks": {"trim": true}, "svg": {"minify": true}})).unwrap();
-    assert_eq!(notes(&r), ["`marks` was not used: StibniteVector files don't read it", "`svg` was not used: StibniteVector files don't read it"], "{r}");
+    assert_eq!(
+        notes(&r),
+        ["`marks` was not used: StibniteVector files don't read it", "`svg` was not used: StibniteVector files don't read it"],
+        "{r}"
+    );
 }
 
 /// The `.ai` options a save's file doesn't read keep the values the document's last save in that

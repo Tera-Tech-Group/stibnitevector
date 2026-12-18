@@ -110,7 +110,9 @@ impl Backend for Remote {
             Err(_) if cancellable && vectorcraft_engine::cancel::is_cancelled() => Err(format!(
                 "StibniteVector app at {addr}: `{method}` cancelled; the app may still finish what it was asked, which can't be stopped from here"
             )),
-            Err(e) => Err(format!("StibniteVector app at {addr}: `{method}` failed: {e}; operation may have completed; inspect state before retrying")),
+            Err(e) => {
+                Err(format!("StibniteVector app at {addr}: `{method}` failed: {e}; operation may have completed; inspect state before retrying"))
+            }
         }
     }
 
