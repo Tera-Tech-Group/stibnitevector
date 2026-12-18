@@ -1,0 +1,78 @@
+{
+  "id": "stibnitevector",
+  "name": "StibniteVector",
+  "upgradeCode": "18A7197A-DFE4-42F7-9591-F51221DEFDF4",
+  "sources": [
+    "stibnitevector.wxs"
+  ],
+  "icon": "assets/app-icon/stibnitevector.ico",
+  "localization": [
+    "stibnitevector.en-us.wxl"
+  ],
+  "extensions": [
+    "UI",
+    "Util"
+  ],
+  "payloads": [
+    "stibnitevector-cli.exe",
+    "stibnitevector.exe",
+    "vectorcraft_thumbnail_handler.dll"
+  ],
+  "registry": [
+    [
+      "-1",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\stibnitevector.exe",
+      "",
+      "[#VectorcraftExe]"
+    ],
+    [
+      "-1",
+      "Software\\StibniteVector",
+      "InstallDir",
+      "[INSTALLFOLDER]"
+    ],
+    [
+      "-1",
+      "Software\\StibniteVector",
+      "DesktopShortcut",
+      "#1"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\CLSID\\{1971F5DA-D761-4655-AB25-6B3825BD1748}",
+      "",
+      "StibniteVector document thumbnail handler"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\CLSID\\{1971F5DA-D761-4655-AB25-6B3825BD1748}\\InprocServer32",
+      "",
+      "[#ThumbnailHandlerDll]"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\CLSID\\{1971F5DA-D761-4655-AB25-6B3825BD1748}\\InprocServer32",
+      "ThreadingModel",
+      "Apartment"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.vectorcraft\\ShellEx\\{e357fccd-a995-4576-b01f-234630154e96}",
+      "",
+      "{1971F5DA-D761-4655-AB25-6B3825BD1748}"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.drawcraft\\ShellEx\\{e357fccd-a995-4576-b01f-234630154e96}",
+      "",
+      "{1971F5DA-D761-4655-AB25-6B3825BD1748}"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.vctemplate\\ShellEx\\{e357fccd-a995-4576-b01f-234630154e96}",
+      "",
+      "{1971F5DA-D761-4655-AB25-6B3825BD1748}"
+    ]
+  ],
+  "mode": "dualScope"
+}

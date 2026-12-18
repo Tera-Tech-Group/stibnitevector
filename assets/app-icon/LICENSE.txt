@@ -1,0 +1,8 @@
+StibniteVector app icon (stibnitevector.svg and every file derived from it in this directory,
+including the hicolor theme, .ico and .icns).
+
+The StibniteVector name and icon are trademarks of Norite. They are NOT open source and are not
+covered by the MIT OR Apache-2.0 license of the source code. See docs/brand/LICENSE-brand.txt.
+
+The icon is the approved Norite brand kit glyph: a lead-gray badge (#4B4F58) and a Bone
+(#F2EEE6) path glyph. Nightly files are the same artwork with a deeper badge.
