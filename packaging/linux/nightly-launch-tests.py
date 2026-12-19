@@ -18,7 +18,7 @@ LAUNCHER = HERE / "nightly-launch.sh"
 # The plain tar's entrypoint is craft-common-actions' template rendered for this app; these are its bytes.
 TAR_LAUNCHER = HERE / "nightly-tar-launch.sh"
 TAR_PROFILE = "studio.norite.stibnitevector.nightly"
-TAR_LAUNCHER_SHA256 = "bf00f60a1644c1fd0ce440f4c992cd009f812e539c729a4b63638b1b8aed0c01"
+TAR_LAUNCHER_SHA256 = "28f7131cd52002e604197eb9a9ed51842b5910ec7d6c8865a8bd004d87f4346f"
 
 RECORDER = """#!/bin/sh
 printf 'config=<%s>\n' "${STIBNITEVECTOR_CONFIG_DIR:-}"

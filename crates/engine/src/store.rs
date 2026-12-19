@@ -1643,7 +1643,10 @@ impl Session {
             // The file grants nothing. A new grant replaces it with a signed file that holds that
             // grant alone; removing one takes its entry out and leaves the rest unsigned.
             (Trust::Unsigned, Some(_)) => {
-                log::warn!("replacing the stored plug-in grants {}: StibniteVector didn't write them for this folder", dir.join(GRANTS_FILE).display());
+                log::warn!(
+                    "replacing the stored plug-in grants {}: StibniteVector didn't write them for this folder",
+                    dir.join(GRANTS_FILE).display()
+                );
                 file.grants.clear();
                 file.other.clear();
             }

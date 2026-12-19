@@ -25,7 +25,8 @@ pub fn run(root: &Path) -> Result<(), String> {
     let cli = app.join("MacOS/stibnitevector-cli");
     std::fs::copy(target.join("release/stibnitevector"), &gui).map_err(|e| format!("copy app: {e}"))?;
     std::fs::copy(target.join("release/stibnitevector-cli"), &cli).map_err(|e| format!("copy cli: {e}"))?;
-    std::fs::copy(root.join("assets/app-icon/stibnitevector.icns"), app.join("Resources/StibniteVector.icns")).map_err(|e| format!("copy icon: {e}"))?;
+    std::fs::copy(root.join("assets/app-icon/stibnitevector.icns"), app.join("Resources/StibniteVector.icns"))
+        .map_err(|e| format!("copy icon: {e}"))?;
     crate::font_folder::write_from_env(root, &app.join("Resources/fonts"), &[&gui, &cli], false).map_err(|e| format!("font folder: {e}"))?;
     let sha = std::env::var("VECTORCRAFT_BUILD_SHA").unwrap_or_else(|_| "unknown".into());
     std::fs::write(app.join("Info.plist"), info_plist(env!("CARGO_PKG_VERSION"), &sha)).map_err(|e| e.to_string())?;

@@ -513,8 +513,10 @@ mod tests {
 
     #[test]
     fn the_folder_is_found_where_the_packages_put_it() {
-        let root =
-            temp_folder("find", &[("app/bin/stibnitevector", b"x"), ("app/share/stibnitevector/fonts/b/B.ttf", b"x"), ("other/fonts/readme.txt", b"x")]);
+        let root = temp_folder(
+            "find",
+            &[("app/bin/stibnitevector", b"x"), ("app/share/stibnitevector/fonts/b/B.ttf", b"x"), ("other/fonts/readme.txt", b"x")],
+        );
         // The first listed file is missing; the folder is still found by the second.
         let files = [("a/A.ttf", 1), ("b/B.ttf", 1)];
         // A `fonts` folder without the listed files is passed over.

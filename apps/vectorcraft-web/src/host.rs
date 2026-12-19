@@ -100,9 +100,8 @@ mod bridge {
             let bridge = self.clone();
             self.host().listen(move |message| match message {
                 Message::Open { name, data } => bridge.open(name.as_deref(), &data),
-                Message::AttachPdf { name, .. } => {
-                    bridge.refuse(&format!("stibnitevector:attach-pdf {name}: StibniteVector opens a PDF with stibnitevector:open; it attaches no pages"))
-                }
+                Message::AttachPdf { name, .. } => bridge
+                    .refuse(&format!("stibnitevector:attach-pdf {name}: StibniteVector opens a PDF with stibnitevector:open; it attaches no pages")),
                 // `host` (what the host supports) changes nothing. VectorCraft takes no host fonts,
                 // and the contract lets such an app ignore `fonts`. It hands nothing off and
                 // sends no save ids, so no `saved` or `handoff-done` answers anything.
