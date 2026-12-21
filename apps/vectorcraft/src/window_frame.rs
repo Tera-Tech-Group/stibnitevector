@@ -58,7 +58,7 @@ fn opted_into_tiling_frame(backend: Backend, decision: &Decision, read_env: impl
     let mut frame = decide(Os::Linux, Runtime::Native, backend, &decision.desktop, WindowKind::Main, TitleBarPref::Integrated, Some("app")).frame;
     if let Frame::Integrated(captions) = &mut frame {
         captions.layout = LayoutWatch::new(decision).layout().clone();
-        let app = Prefix::new("VECTORCRAFT");
+        let app = Prefix::new("STIBNITEVECTOR");
         let shared = Prefix::default();
         let env = |app: String, shared: String| read_env(&app).or_else(|| read_env(&shared));
         if let Some(family) = env(app.caption_style_var(), shared.caption_style_var()).as_deref().and_then(CaptionFamily::parse) {
@@ -72,7 +72,7 @@ fn opted_into_tiling_frame(backend: Backend, decision: &Decision, read_env: impl
 }
 
 fn caption_layout(read_env: impl Fn(&str) -> Option<String>) -> Option<Layout> {
-    read_env(&Prefix::new("VECTORCRAFT").caption_layout_var())
+    read_env(&Prefix::new("STIBNITEVECTOR").caption_layout_var())
         .or_else(|| read_env(&Prefix::default().caption_layout_var()))
         .as_deref()
         .map(Layout::parse)

@@ -688,7 +688,7 @@ fn control_channel(control: &automation_args::ControlArg, nightly: bool) -> Resu
         }
         return Ok((None, None));
     }
-    let options = ControlOptions::resolve(control.options(), &EnvNames::for_app("VECTORCRAFT")).map_err(|e| e.to_string())?;
+    let options = ControlOptions::resolve(control.options(), &EnvNames::for_app("STIBNITEVECTOR")).map_err(|e| e.to_string())?;
     let port = options.port;
     // Read before the window opens: a token file that can't be read keeps the app from starting
     // rather than leaving the channel open without one.
@@ -925,7 +925,7 @@ fn main() -> std::process::ExitCode {
         cfg!(any(target_os = "linux", target_os = "freebsd", target_os = "openbsd", target_os = "netbsd", target_os = "dragonfly")),
         engine_pref,
         |key| std::env::var(key).ok(),
-        |pref| decide_for(Prefix::new("VECTORCRAFT"), shell_info.backend, pref),
+        |pref| decide_for(Prefix::new("STIBNITEVECTOR"), shell_info.backend, pref),
     );
     let titlebar_from_env = decision.overridden.is_some();
     let custom_titlebar = matches!(decision.frame, craft::window::policy::Frame::Integrated(_));
