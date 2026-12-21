@@ -54,8 +54,9 @@ fn build_theme() -> Arc<ThemeDef> {
     use palette::{BONE, INK, PAPER, RULE, SLATE, STIBNITE_BADGE, STIBNITE_TINT, STONE};
 
     let light: Pins = [
-        (T::AccentSolid, STIBNITE_BADGE),
-        (T::AccentStrong, STIBNITE_BADGE),
+        (T::AccentIndicator, STIBNITE_BADGE),
+        (T::AccentFill, STIBNITE_BADGE),
+        (T::AccentFillPressed, STIBNITE_BADGE),
         (T::AccentSoft, Rgba::rgb(0xE4, 0xE6, 0xEA)),
         (T::AccentText, Rgba::rgb(0x2E, 0x32, 0x38)),
         (T::LineBorder, RULE),
@@ -73,15 +74,16 @@ fn build_theme() -> Arc<ThemeDef> {
         (T::TextNormal, INK),
         (T::TextMuted, STONE),
         (T::TextFaint, Rgba::rgb(0x5E, 0x59, 0x52)),
-        (T::TextOnAccent, BONE),
-        (T::TextOnStrong, BONE),
+        (T::TextOnAccentFill, BONE),
+        (T::TextOnPrimary, BONE),
     ]
     .into_iter()
     .collect();
 
     let dark: Pins = [
-        (T::AccentSolid, STIBNITE_TINT),
-        (T::AccentStrong, STIBNITE_BADGE),
+        (T::AccentIndicator, STIBNITE_TINT),
+        (T::AccentFill, STIBNITE_TINT),
+        (T::AccentFillPressed, STIBNITE_BADGE),
         (T::AccentSoft, Rgba::rgb(0x2A, 0x2E, 0x34)),
         (T::AccentText, STIBNITE_TINT),
         (T::LineBorder, Rgba::rgb(0x3C, 0x3C, 0x40)),
@@ -99,8 +101,8 @@ fn build_theme() -> Arc<ThemeDef> {
         (T::TextNormal, BONE),
         (T::TextMuted, Rgba::rgb(0xB9, 0xB4, 0xAA)),
         (T::TextFaint, Rgba::rgb(0x9E, 0x99, 0x90)),
-        (T::TextOnAccent, INK),
-        (T::TextOnStrong, BONE),
+        (T::TextOnAccentFill, INK),
+        (T::TextOnPrimary, BONE),
     ]
     .into_iter()
     .collect();
@@ -111,6 +113,9 @@ fn build_theme() -> Arc<ThemeDef> {
         id,
         name: "Norite StibniteVector".to_owned(),
         version: 1,
+        based_on: None,
+        author: None,
+        description: None,
         seeds: Seeds {
             neutral: SLATE,
             accent: STIBNITE_BADGE,
@@ -128,6 +133,7 @@ fn build_theme() -> Arc<ThemeDef> {
         high_contrast: ModePins { light: Pins::default(), dark: high_contrast_dark },
         contrast_intent: ContrastIntent::Standard,
         icon_pack: None,
+        app_icons: None,
         apps: BTreeMap::new(),
     })
 }
@@ -179,12 +185,12 @@ mod tests {
         assert_eq!(light.tokens.color.surface.background, palette::BONE);
         assert_eq!(light.tokens.color.surface.panel, palette::PAPER);
         assert_eq!(light.tokens.color.text.normal, palette::INK);
-        assert_eq!(light.tokens.color.accent.solid, palette::STIBNITE_BADGE);
+        assert_eq!(light.tokens.color.accent.fill, palette::STIBNITE_BADGE);
 
         let dark = resolve(&def, appearance(Mode::Dark), None);
         assert_eq!(dark.tokens.color.surface.background, palette::INK);
         assert_eq!(dark.tokens.color.surface.panel, palette::SLATE);
         assert_eq!(dark.tokens.color.text.normal, palette::BONE);
-        assert_eq!(dark.tokens.color.accent.solid, palette::STIBNITE_TINT);
+        assert_eq!(dark.tokens.color.accent.fill, palette::STIBNITE_TINT);
     }
 }
