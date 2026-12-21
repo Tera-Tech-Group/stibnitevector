@@ -12077,7 +12077,7 @@ file-filter	StibniteVector Template	قالب StibniteVector
 	StibniteVector Uncoated CMYK (FOGRA52)	StibniteVector Uncoated CMYK (FOGRA52)
 	StibniteVector Updates	تحديثات StibniteVector
 	StibniteVector {release} and later (version {n})	StibniteVector {release} والإصدارات الأحدث (الإصدار {n})
-@msg	StibniteVector's Fonts folder isn't set here: the desktop app and stibnitevector-cli set it	مجلد الخطوط في StibniteVector غير معيّن هنا: يعيّنه تطبيق سطح المكتب وvectorcraft-cli
+@msg	StibniteVector's Fonts folder isn't set here: the desktop app and stibnitevector-cli set it	مجلد الخطوط في StibniteVector غير معيّن هنا: يعيّنه تطبيق سطح المكتب وstibnitevector-cli
 	Vectors	المتجهات
 	Version	الإصدار
 @msg	version {0} files can't be compressed: only version {COMPRESSED_SINCE} and later open compressed files	لا يمكن ضغط ملفات الإصدار {0}: لا تفتح الملفات المضغوطة إلا الإصدارات {COMPRESSED_SINCE} والأحدث

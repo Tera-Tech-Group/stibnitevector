@@ -7,7 +7,7 @@
 //! <https://ai-scripting.docsforadobe.dev/jsobjref/CharacterAttributes/> and
 //! <https://ai-scripting.docsforadobe.dev/jsobjref/TextFonts/> describe them.
 //!
-//! VectorCraft's own rules, which the help pages do not state:
+//! StibniteVector's own rules, which the help pages do not state:
 //! - A layer's or group's `textFrames` list the type directly in it, topmost first. Their `add()`,
 //!   `pointText`, `areaText` and `pathText` put the new type on top of its contents, and a hidden
 //!   or locked layer or group throws.

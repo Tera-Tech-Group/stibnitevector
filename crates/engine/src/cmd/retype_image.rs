@@ -4,7 +4,7 @@
 //! each letter becomes a shape for Retype's matcher, with a tolerance, as an outlined glyph does. A
 //! letter matches only a glyph of a font the app has; no model is used and nothing is learned.
 //! Setting an image's text as new type above it, the trace settings, the grouping rules and the
-//! default tolerance are VectorCraft's own.
+//! default tolerance are StibniteVector's own.
 
 use kurbo::{Affine, BezPath, Rect, Shape};
 use serde_json::Value;

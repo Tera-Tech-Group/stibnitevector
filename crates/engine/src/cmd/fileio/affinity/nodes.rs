@@ -75,7 +75,7 @@ impl Builder {
         }
     }
 
-    /// `n` with its colour and gradient overlays baked into its paint and pixels (VectorCraft has
+    /// `n` with its colour and gradient overlays baked into its paint and pixels (StibniteVector has
     /// no overlay effect).
     fn overlaid<'n>(&mut self, n: &'n af::Node) -> std::borrow::Cow<'n, af::Node> {
         // Each kind of message once, however often it is heard.
@@ -93,7 +93,7 @@ impl Builder {
         out
     }
 
-    /// One Affinity node (and its subtree) as VectorCraft art; `to_doc` maps document pixels to
+    /// One Affinity node (and its subtree) as StibniteVector art; `to_doc` maps document pixels to
     /// points. `layer_level`: the node is directly in a spread or a layer, so a layer stays a layer.
     pub(super) fn node(
         &mut self,
@@ -107,7 +107,7 @@ impl Builder {
             self.warn("objects nested too deeply (left out)");
             return None;
         }
-        // VectorCraft documents stay within `MAX_COORD` of the origin (renderers and exports rely
+        // StibniteVector documents stay within `MAX_COORD` of the origin (renderers and exports rely
         // on it): objects reaching beyond it are left out.
         if let Some(b) = af::kind_bounds(&n.kind) {
             let r = to_doc.transform_rect_bbox(rect_of(b));
@@ -164,7 +164,7 @@ impl Builder {
                     p.appearance = appearance.into();
                     p
                 } else {
-                    // A shape clips its children: VectorCraft's clipping path keeps its paint, its
+                    // A shape clips its children: StibniteVector's clipping path keeps its paint, its
                     // fill behind the clipped art and its stroke over it, as Affinity draws it.
                     let mut clip = Node::new(self.doc.alloc_id(), NodeKind::Path { path: data, rule, live: None, clipping: true, guide: false });
                     clip.appearance = appearance.into();
@@ -305,7 +305,7 @@ mod tests {
         }
     }
 
-    /// A blend mode VectorCraft has keeps it; one it lacks imports as Normal with one warning.
+    /// A blend mode StibniteVector has keeps it; one it lacks imports as Normal with one warning.
     #[test]
     fn blend_modes_map_or_import_as_normal_with_a_warning() {
         let group = || NodeKind::Group { children: vec![], clip: false };

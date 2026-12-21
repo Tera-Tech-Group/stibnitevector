@@ -17,7 +17,7 @@ use super::{file_path, guarded, ns_error};
 use vectorcraft_quicklook::{Result, finder_preview};
 
 define_class!(
-    /// `NSExtensionPrincipalClass` of `VectorCraftPreview.appex`.
+    /// `NSExtensionPrincipalClass` of `StibniteVectorPreview.appex`.
     // SAFETY: The listed class and ancestor match the framework hierarchy.
     #[unsafe(super(QLPreviewProvider, NSObject))]
     #[name = "VCPreviewProvider"]

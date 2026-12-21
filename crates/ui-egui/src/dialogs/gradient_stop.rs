@@ -725,7 +725,7 @@ fn percent_field(ui: &mut Ui, label: String, value: f64) -> Option<f64> {
     field.inner?.edit.events.landed().copied().flatten()
 }
 
-/// The most height the Swatches view's tiles take before they scroll, in points: VectorCraft's own value.
+/// The most height the Swatches view's tiles take before they scroll, in points: StibniteVector's own value.
 const SWATCHES_ROOM: f32 = 240.0;
 
 /// The Swatches view's width and the popover's estimated width before it has been drawn.

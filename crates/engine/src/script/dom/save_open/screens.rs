@@ -18,7 +18,7 @@
 //! With PNG8 transparency enabled, `matte: false` preserves transparency without a white background. SVG raster images are
 //! embedded; `RasterImageLocation.LINK` returns an error.
 //!
-//! VectorCraft's own rules, which the reference pages do not state:
+//! StibniteVector's own rules, which the reference pages do not state:
 //! - `exportFolder` is a `Folder`, or a `File` read as the folder at its path. The files go into
 //!   that folder, without sub-folders, each named `<fileNamePrefix><name><suffix>.<extension>` as
 //!   `document.exportForScreens` names them (`@2x` after a raster file of twice the size), with

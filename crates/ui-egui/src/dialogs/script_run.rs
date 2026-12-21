@@ -1052,7 +1052,7 @@ fn choose(app: &mut VectorcraftApp) {
 }
 
 /// How long the print question's Print button takes no click after the dialog is first drawn, in
-/// seconds: VectorCraft's own value, so a click or key meant for what was there before does not
+/// seconds: StibniteVector's own value, so a click or key meant for what was there before does not
 /// send a job.
 pub(crate) const PRINT_ENABLE_DELAY_SECS: f64 = 1.0;
 

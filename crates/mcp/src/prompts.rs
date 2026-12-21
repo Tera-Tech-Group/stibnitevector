@@ -1,6 +1,6 @@
 //! MCP prompts (`prompts/list`, `prompts/get`) and `completion/complete`.
 //!
-//! A prompt is a reusable VectorCraft workflow: `prompts/get` hands the model one templated user
+//! A prompt is a reusable StibniteVector workflow: `prompts/get` hands the model one templated user
 //! message, so a client can offer "make a poster" the way it offers a slash command. Every prompt's
 //! arguments double as completion sources, and the resource templates in [`crate::resources`] share
 //! the same [`Live`] catalogues, so `completion/complete` can suggest real command ids, effect ids,

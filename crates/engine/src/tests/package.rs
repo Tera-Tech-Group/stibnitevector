@@ -844,7 +844,7 @@ fn poster_with_placed_document(dir: &Folder) -> Session {
 }
 
 /// Every link must point to a packaged copy, including links inside a linked
-/// VectorCraft file. Validate after original assets have been removed.
+/// StibniteVector file. Validate after original assets have been removed.
 fn verify_portable_nested_package(folder: &std::path::Path) {
     let main = folder.join("poster.vectorcraft");
     let part = folder.join("Links/part.vectorcraft");

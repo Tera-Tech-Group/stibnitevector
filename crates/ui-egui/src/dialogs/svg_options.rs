@@ -382,7 +382,7 @@ pub(crate) fn encode_page<'a>(
 
 /// `file.export.svg.browser {svg?, exportSelection?}` (SVG Options' Show in Browser): the SVG file
 /// that the SVG options `svg` write for one page ([`encode_page`]), written with its linked images
-/// to a new folder inside `VectorCraft SVG Preview` in the system's temporary folder and opened in
+/// to a new folder inside `StibniteVector SVG Preview` in the system's temporary folder and opened in
 /// the default browser (desktop) → `{path, warnings}`. Nothing is written to the chosen
 /// destination, and the document, its path and the remembered choices are left as they were.
 /// When the export has warnings, the status bar shows them as [`io::report_saved`] shows a save's

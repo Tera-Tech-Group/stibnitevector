@@ -1,4 +1,4 @@
-//! VectorCraft's egui frontend: menus, tools, panels and dialogs over `vectorcraft-engine`.
+//! StibniteVector's egui frontend: menus, tools, panels and dialogs over `vectorcraft-engine`.
 //!
 //! The UI is thin: every action goes through [`VectorcraftApp::run`], which dispatches UI commands
 //! (view/window) here and everything else to the engine. The same entry point serves menus,
@@ -7,7 +7,7 @@
 #![doc(test(attr(forbid(unsafe_code))))]
 
 /// StibniteVector as craft-update knows it. Releases come from this repository, never from
-/// VectorCraft, and the accent is the Norite lead-gray badge.
+/// StibniteVector, and the accent is the Norite lead-gray badge.
 #[cfg(not(target_arch = "wasm32"))]
 pub const UPDATE_APP: craft::update::app::App = craft::update::app::App {
     id: "stibnitevector",
@@ -35,6 +35,7 @@ pub mod addons;
 /// the ArtCraft Launcher's switch (desktop).
 #[cfg(not(target_arch = "wasm32"))]
 pub mod agents;
+pub mod autosave;
 pub mod background;
 mod brand;
 pub mod canvas;
@@ -232,12 +233,12 @@ pub struct VectorcraftApp {
     /// A URL to open through egui in the next frame's tick.
     pending_url: Option<String>,
     /// `STIBNITEVECTOR_TITLEBAR` chose this window's frame (Linux and the BSDs), so Preferences › User
-    /// Interface › System Title Bar and VectorCraft Title Bar on Every Desktop do not apply while
+    /// Interface › System Title Bar and StibniteVector Title Bar on Every Desktop do not apply while
     /// it is set. `false` unless the host sets it.
     pub titlebar_from_env: bool,
     /// Linux and the BSDs: `STIBNITEVECTOR_TITLEBAR` is unset and the desktop would draw the window's
     /// frame on this session with Preferences › User Interface › System Title Bar on or off while
-    /// VectorCraft Title Bar on Every Desktop is off, so the dialog says so under System Title Bar.
+    /// StibniteVector Title Bar on Every Desktop is off, so the dialog says so under System Title Bar.
     /// Set by the desktop app from the frame decision when it opens the window; `false` elsewhere.
     pub desktop_keeps_frame: bool,
     /// The graphics adapter the window renders with ("name (backend)"), as the host reports it:
@@ -285,6 +286,8 @@ pub struct VectorcraftApp {
     /// Language packs: the Preferences page's and the missing-pack bar's state ([`language_packs`]). The web has none.
     #[cfg(not(target_arch = "wasm32"))]
     pub(crate) language_packs: language_packs::Runtime,
+    /// Save Changes to File Automatically's timer ([`autosave`]).
+    pub autosave: autosave::Timer,
     /// Data Recovery's timer and startup question ([`recovery`]).
     pub recovery: recovery::Timer,
     /// The Close, Close All or Quit in progress, which asks about each unsaved document in turn.
@@ -366,6 +369,8 @@ pub struct VectorcraftApp {
     pub(crate) para_style_preview: dialogs::char_style_options::Preview,
     /// The Justification dialog, while it is open.
     pub(crate) justification: Option<dialogs::justification::Open>,
+    /// The Warichu Settings dialog, while it is open.
+    pub(crate) warichu: Option<dialogs::warichu::Open>,
     /// The Bullets and Numbering dialog's live preview.
     pub(crate) bullets_preview: Option<dialogs::bullets_numbering::Preview>,
     /// The paste that waits for the answer to its colour profile question.

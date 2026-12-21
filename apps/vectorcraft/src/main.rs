@@ -647,7 +647,7 @@ fn prepare_launch() -> Option<Vec<std::ffi::OsString>> {
 }
 
 /// Agents in the open window (`vectorcraft_ui_egui::agents`): while the person lets agents use
-/// VectorCraft (“Let AI agents use this window”, or with the `AI-MCP` flag the ArtCraft Launcher's switch), the window serves agents on loopback and publishes the connection in its
+/// StibniteVector (“Let AI agents use this window”, or with the `AI-MCP` flag the ArtCraft Launcher's switch), the window serves agents on loopback and publishes the connection in its
 /// settings folder, where `vectorcraft-cli mcp` finds it. A connection file a crashed run left is
 /// removed first. With `--control` (`control_port`, served by `launched`) that channel serves the
 /// whole run and the link stays off. A nightly and a run without preferences have no link.
@@ -789,7 +789,7 @@ fn main() -> std::process::ExitCode {
     // Before desktop services, so every start-up warning is recorded (`logging`).
     let logger = logging::install();
     log_startup(nightly);
-    // Files opened from the file manager while VectorCraft runs open in its window (#4892). Before
+    // Files opened from the file manager while StibniteVector runs open in its window (#4892). Before
     // the log file is attached: a launch that hands its files over leaves the running app's log be.
     #[cfg(not(target_os = "macos"))]
     // A launch that sets the presentation runs as its own app: a running app keeps its own surface.
@@ -801,6 +801,8 @@ fn main() -> std::process::ExitCode {
     }
     #[cfg(target_os = "macos")]
     let _ = new_instance;
+    // Before any clipboard: every system clipboard of the process names StibniteVector's own copy alike.
+    vectorcraft_ui_egui::sysclip::register_formats();
     // Before the first render: the cores the process may run on.
     #[cfg(windows)]
     windows_cores::install();
@@ -809,7 +811,7 @@ fn main() -> std::process::ExitCode {
     system_fonts::install();
     #[cfg(target_os = "macos")]
     mac_fonts::install();
-    // VectorCraft's own Fonts folder, which text.addFontFiles copies fonts into.
+    // StibniteVector's own Fonts folder, which text.addFontFiles copies fonts into.
     prefs_dir::install_fonts();
     // Language packs: installs and index fetches run on their own threads, so the window keeps
     // working while a pack downloads.

@@ -2,7 +2,7 @@
 //! guidelines, groups, curves, rectangles, ellipses, arcs and polygons with uniform fills and
 //! outlines, bitmaps, artistic text as point type and paragraph text as area type, their hidden
 //! and locked states, fill rules and uniform transparency that
-//! `craft-cdr` reads, mapped to editable VectorCraft art. Pages become
+//! `craft-cdr` reads, mapped to editable StibniteVector art. Pages become
 //! artboards side by side; layers of the same name on different pages become one layer where the
 //! pages stack them in the same order. What the
 //! reader leaves out is listed in the warnings, one line for each kind ([`note`]). `.cmx` exchange
@@ -89,7 +89,7 @@ fn cmx_note(w: Warning) -> &'static str {
 }
 
 /// The page size used when neither the page nor the document settings give one: US Letter,
-/// VectorCraft's own choice.
+/// StibniteVector's own choice.
 const FALLBACK_PAGE: (f64, f64) = (612.0, 792.0);
 /// The layer that holds guidelines at angles other than horizontal and vertical, as guide paths.
 const GUIDES_LAYER: &str = "Guides";
@@ -107,7 +107,7 @@ const PAGE_GAP: f64 = 36.0;
 const MAX_MASTER_COPIES: usize = 1 << 23;
 /// The most guides and guide paths made, the master page's copied onto every page included.
 const MAX_GUIDES: usize = 100_000;
-/// The most layers made from the master page's and the pages' layers: VectorCraft's own limit.
+/// The most layers made from the master page's and the pages' layers: StibniteVector's own limit.
 const MAX_LAYERS: usize = 10_000;
 
 /// Is `bytes` a `.cdr` drawing this importer reads?

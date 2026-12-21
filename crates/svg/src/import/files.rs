@@ -125,7 +125,7 @@ enum Decoded {
     Raster(RasterKind, Bytes),
     /// SVG text (unpacked when it was SVGZ), read where it is shown ([`Files::svg`]).
     Svg(Arc<str>),
-    /// Not an image VectorCraft reads, or left out.
+    /// Not an image StibniteVector reads, or left out.
     Nothing,
 }
 

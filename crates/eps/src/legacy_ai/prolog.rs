@@ -28,7 +28,7 @@ pub(super) fn fonts(s: &mut String, fonts: &[(String, bool)]) {
 /// read from its program when its layers are asked for ([`crate::import_with`]).
 pub(crate) const PROCSET: &str = "StibniteVector_Legacy 1 0";
 
-/// The prolog: a procedure set of this writer's own (`VectorCraft_Legacy 1 0`), in a dictionary
+/// The prolog: a procedure set of this writer's own (`StibniteVector_Legacy 1 0`), in a dictionary
 /// (`VCLegacy`) the setup begins and the trailer ends (§1.2: the prolog holds definitions only,
 /// the setup activates them, the trailer deactivates them). It gives each operator the script
 /// uses its meaning in PostScript, so that the file prints and previews as a PostScript program,

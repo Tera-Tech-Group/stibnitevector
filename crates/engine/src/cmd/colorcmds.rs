@@ -2170,7 +2170,7 @@ fn new_art_enclosing(s: &Session) -> Vec<Level> {
     ids.into_iter().filter_map(|a| st.doc.node(a)).map(|a| Level::of(a, Part::Doc(a.id))).collect()
 }
 
-/// The display sRGB VectorCraft draws at the center of the selection's bounds with the selected
+/// The display sRGB StibniteVector draws at the center of the selection's bounds with the selected
 /// objects hidden: the average of a small square rendered as the canvas renders it (over nothing,
 /// with the paper left out as the canvas puts it under the art afterwards, the on-screen Appearance
 /// of Black, no proof, no template layers or guides), with its alpha. With `hide`, that object (a

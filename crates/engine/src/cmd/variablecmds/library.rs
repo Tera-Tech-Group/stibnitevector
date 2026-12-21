@@ -622,7 +622,7 @@ pub(crate) fn give_svg_library(doc: &mut Document, lib: Library, found: &HashMap
 }
 
 /// How the warning about variables that aren't text names the kind of one: Visibility, Linked File
-/// or Graph Data for a `trait` VectorCraft reads, Unknown for a variable without a `trait`, and any
+/// or Graph Data for a `trait` StibniteVector reads, Unknown for a variable without a `trait`, and any
 /// other `trait` as the file writes it, in backticks, each backtick in it doubled, so that a `trait`
 /// such as `Unknown` or `a (1), b` reads as one kind the file names.
 fn left_out_kind(kind: VariableKind, trait_name: Option<&str>) -> String {

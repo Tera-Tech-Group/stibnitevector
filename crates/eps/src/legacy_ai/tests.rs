@@ -509,7 +509,7 @@ fn as_printed(doc: &Document, o: &LegacyAiOptions) -> Document {
     d
 }
 
-/// The legacy `.ai` `bytes` run as a PostScript program (VectorCraft's PostScript reader, with the
+/// The legacy `.ai` `bytes` run as a PostScript program (StibniteVector's PostScript reader, with the
 /// file's prolog) draws as `doc`, written with options `o` (its first artboard the file's), prints
 /// ([`as_printed`]): the same art in the same places, in the same colours. Both are drawn in the
 /// color mode the program's page opens in, since a CMYK document draws its colors as inks.
@@ -1402,7 +1402,7 @@ fn radials() -> Document {
 
 /// Every radial gradient instance has its highlight `Bh` (§3.5.5): `0 0 0 0 Bh` when it is at the
 /// center (§3.5.6), on fills, strokes, in groups, compound paths and clipping groups, and an
-/// off-center one within the gradient's circle. Linear instances have none. VectorCraft reads
+/// off-center one within the gradient's circle. Linear instances have none. StibniteVector reads
 /// back one linear and at least seven radial gradients, each with its stops, and the circle, the
 /// square and the off-center square in their place.
 #[test]
@@ -3399,7 +3399,7 @@ fn review6_baked_frame_preserves_lock() {
 }
 
 /// A legacy file with a colorized image mask that another app wrote (its program isn't
-/// VectorCraft's, so its layers are checked against the page it prints) comes in from its layers:
+/// StibniteVector's, so its layers are checked against the page it prints) comes in from its layers:
 /// the page's image mask is a plain image, which the check draws as smoothly as the layers'
 /// black-and-white colorized image, though the canvas keeps that one's pixels hard.
 #[test]

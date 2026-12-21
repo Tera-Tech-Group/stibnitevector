@@ -381,7 +381,7 @@ const fn reader(id: &'static str, label: &'static str, extensions: &'static [&'s
     Format { id, label, extensions, mime, read: true, write: false, raster, options: &[] }
 }
 
-/// Every format VectorCraft reads or writes. Append-only: new formats go at the end.
+/// Every format StibniteVector reads or writes. Append-only: new formats go at the end.
 pub const FORMATS: &[Format] = &[
     Format {
         id: "vectorcraft",
@@ -691,7 +691,7 @@ pub const OPEN_EXTS: &[&str] = &[
 /// `.epsf`, `.ps`, Targa, PCX, Pixar, JPEG 2000, HEIC/HEIF, JPEG XL, `.cdr` or `.cmx` type, nor one for the `.pns`, `.dib`, `.rle` and `.jpe`
 /// names of PNG, BMP and JPEG files, or the JFIF names `.jfif`, `.jfi` and `.jif` of JPEG files
 /// (File › Open and Place still read them all). On Linux the desktop entry's EPS and JPEG types
-/// (shared-mime-info's) also cover `.epsf` and `.jpe`, so file managers offer VectorCraft for them.
+/// (shared-mime-info's) also cover `.epsf` and `.jpe`, so file managers offer StibniteVector for them.
 /// The packaging declares no type for PICT pictures, CGM files or layered raster `.pcraft` documents
 /// either.
 pub const UNASSOCIATED_EXTS: &[&str] = &[

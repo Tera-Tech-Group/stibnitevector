@@ -58,7 +58,7 @@ fn old_placement_file(dir: &Path, platform: Option<&Path>) -> Option<PathBuf> {
 
 /// [`placement_store`] for the preferences folder `dir`, or in memory without one. A store with no
 /// saved windows takes the ones in `old`, the file an earlier build kept them in, when there is one
-/// (a case-sensitive volume, where `vectorcraft` and `VectorCraft` are two folders).
+/// (a case-sensitive volume, where `vectorcraft` and `StibniteVector` are two folders).
 fn placement_store_in(dir: Option<PathBuf>, old: Option<PathBuf>) -> Store {
     let Some(dir) = dir else { return Store::in_memory() };
     let mut store = Store::at(&dir.join(PLACEMENT_FILE));
@@ -324,7 +324,7 @@ mod tests {
 
     use super::*;
 
-    /// One VectorCraft window: its store over the folder and its app, as loaded from it.
+    /// One StibniteVector window: its store over the folder and its app, as loaded from it.
     struct Window {
         store: SettingsStore<AppSettings>,
         app: VectorcraftApp,
@@ -1118,7 +1118,7 @@ mod tests {
     }
 
     /// Only the platform's own settings folder looks for an earlier build's placement, beside it in
-    /// `vectorcraft`; a portable or `STIBNITEVECTOR_CONFIG_DIR` folder does not, even one named `VectorCraft`.
+    /// `vectorcraft`; a portable or `STIBNITEVECTOR_CONFIG_DIR` folder does not, even one named `StibniteVector`.
     #[test]
     fn only_the_platform_folder_looks_for_the_old_placement() {
         let platform = Path::new("/home/Application Support/StibniteVector");

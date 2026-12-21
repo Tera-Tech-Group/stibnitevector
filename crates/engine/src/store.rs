@@ -266,7 +266,7 @@ pub(crate) fn read_capped_plain(path: &Path, max: u64) -> Result<Vec<u8>, String
 /// `path` opened for reading, without following a link there. A pipe put in its place does not hold
 /// the open up.
 #[cfg(unix)]
-fn open_no_link(path: &Path) -> std::io::Result<std::fs::File> {
+pub(crate) fn open_no_link(path: &Path) -> std::io::Result<std::fs::File> {
     use std::os::unix::fs::OpenOptionsExt;
     let flags = rustix::fs::OFlags::NOFOLLOW | rustix::fs::OFlags::NONBLOCK;
     std::fs::OpenOptions::new().read(true).custom_flags(flags.bits() as i32).open(path)
@@ -274,14 +274,14 @@ fn open_no_link(path: &Path) -> std::io::Result<std::fs::File> {
 
 /// `path` opened for reading; a link or junction there is opened itself, not its target.
 #[cfg(windows)]
-fn open_no_link(path: &Path) -> std::io::Result<std::fs::File> {
+pub(crate) fn open_no_link(path: &Path) -> std::io::Result<std::fs::File> {
     use std::os::windows::fs::OpenOptionsExt;
     const FILE_FLAG_OPEN_REPARSE_POINT: u32 = 0x0020_0000;
     std::fs::OpenOptions::new().read(true).custom_flags(FILE_FLAG_OPEN_REPARSE_POINT).open(path)
 }
 
 #[cfg(not(any(unix, windows)))]
-fn open_no_link(path: &Path) -> std::io::Result<std::fs::File> {
+pub(crate) fn open_no_link(path: &Path) -> std::io::Result<std::fs::File> {
     std::fs::File::open(path)
 }
 
@@ -1554,7 +1554,7 @@ impl Session {
     /// generation ([`put_grants`]). A signed file left empty is removed after raising the generation
     /// ([`take_signed_grants`]). The generation is never lowered: when the file can't be written or
     /// removed after the raise, the file in place grants nothing and its plug-ins ask again. A file
-    /// VectorCraft didn't write for this folder ([`Trust::Unsigned`]) grants nothing: a grant replaces it with a file that holds that grant alone, and removing one
+    /// StibniteVector didn't write for this folder ([`Trust::Unsigned`]) grants nothing: a grant replaces it with a file that holds that grant alone, and removing one
     /// raises the generation ([`raise_generation`]), then takes out the entry for `id` and leaves the
     /// rest unsigned. Removing a grant when there is no file, or when the file grants nothing
     /// (unsigned, too large or not a list) and has no entry to take out, also raises the generation
@@ -2362,7 +2362,7 @@ struct GrantsFile {
     grants: BTreeMap<String, vectorcraft_plugins::permissions::Grant>,
     /// The entries it can't use (a permission it doesn't know, an invalid id), as they were.
     other: Vec<serde_json::Value>,
-    /// Whether VectorCraft wrote the grants for this folder.
+    /// Whether StibniteVector wrote the grants for this folder.
     trust: Trust,
     /// Whether there is a grants file: `false` when there is none, and the file is then empty and
     /// [`Trust::Signed`].
@@ -2376,7 +2376,7 @@ impl GrantsFile {
     }
 }
 
-/// Whether a grants file was written by VectorCraft for its folder ([`grant_keys`]).
+/// Whether a grants file was written by StibniteVector for its folder ([`grant_keys`]).
 #[derive(Default, Clone, Copy, PartialEq, Eq, Debug)]
 enum Trust {
     /// There is no file, or it is at the generation kept for its folder and carries the MAC of that
@@ -2410,7 +2410,7 @@ struct SignedGrants {
 }
 
 /// Tests: a grants file for the plug-in store `dir` that holds `grants` (a JSON list, written as it
-/// is) at the generation kept for `dir`, with their MAC made with the key in use, as VectorCraft
+/// is) at the generation kept for `dir`, with their MAC made with the key in use, as StibniteVector
 /// writes one.
 #[cfg(test)]
 pub(crate) fn signed_grants_file(dir: &Path, grants: &str) -> Vec<u8> {
@@ -2638,7 +2638,7 @@ fn read_grants(dir: &Path) -> Result<GrantsFile, GrantsError> {
 }
 
 /// The grants kept in the plug-in store `dir` that this version can use, by plug-in id: none when
-/// there is no grants file, when VectorCraft didn't write it for `dir` or that can't be checked
+/// there is no grants file, when StibniteVector didn't write it for `dir` or that can't be checked
 /// ([`Trust`]), and none, with a log record, when it is too large, can't be read or doesn't hold a
 /// list.
 fn stored_grants(dir: &Path) -> BTreeMap<String, vectorcraft_plugins::permissions::Grant> {

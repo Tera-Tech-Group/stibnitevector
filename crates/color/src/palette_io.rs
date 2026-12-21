@@ -149,7 +149,7 @@ fn from_cms_palette(p: Palette) -> SwatchLibrary {
     }
 }
 
-/// Maps structured shared palette errors to VectorCraft's translatable messages.
+/// Maps structured shared palette errors to StibniteVector's translatable messages.
 fn palette_error(err: PaletteError) -> String {
     match err {
         PaletteError::UnsupportedFormat => "not a supported palette (.gpl, .ase, or .acb)".into(),

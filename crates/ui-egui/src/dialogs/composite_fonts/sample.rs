@@ -2,7 +2,7 @@
 //! mark its ICF box, em box, baseline, cap height, highest ascent and lowest descent, highest
 //! ascender and x-height, each shown or hidden by its button, at the size Zoom picks.
 //!
-//! The sample text, the zoom steps, the size at 100% and what each line measures are VectorCraft's
+//! The sample text, the zoom steps, the size at 100% and what each line measures are StibniteVector's
 //! own: the em box and ICF box are those of the face of the part that sets the sample's first Kanji
 //! (the Kanji part, or a custom set that holds that character)
 //! ([`vectorcraft_text::FontFace::ideographic_centre`], [`vectorcraft_text::FontFace::icf_margins`]),
@@ -302,7 +302,7 @@ pub(super) fn show(ui: &mut Ui, fields: &mut Map<String, Value>, f: &CompositeFo
     let render = || image(f, zoom_now, &marks, ppp, ink);
     let entries: Vec<Entry<u64>> = ZOOMS.iter().map(|z| Entry::new(*z, format!("{z}%"))).collect();
     Row::new().show(ui, |ui, _| {
-        Picture::new(tl!("Sample"), PICTURE_KEY, &render)
+        Picture::new(tl!("Sample"), PICTURE_KEY, render)
             .revision(revision)
             .aspect(ThumbAspect::new(WIDTH as u16, HEIGHT as u16))
             .extent(PictureSize::Sample(ThumbSize::Large))

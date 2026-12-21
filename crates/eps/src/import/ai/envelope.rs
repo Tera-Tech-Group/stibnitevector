@@ -232,8 +232,8 @@ const PAINTED_SLACK: f64 = 1e-4;
 /// visual bounds. Those are exact for miter joins (a tip counts where the miter limit keeps it) and
 /// round joins, and an upper bound for bevel joins, miters the limit cuts, width profiles and
 /// square-capped dashes; a contour of zero length, which paints nothing in the files' drawn art,
-/// doesn't count, even where VectorCraft draws it as the dot of a round or projecting cap. Effects
-/// on the type object itself are left out: VectorCraft applies them after the envelope bends the
+/// doesn't count, even where StibniteVector draws it as the dot of a round or projecting cap. Effects
+/// on the type object itself are left out: StibniteVector applies them after the envelope bends the
 /// type. `None` when nothing in it has bounds.
 fn painted_outlines(outlines: &Node) -> Option<Rect> {
     outlines.children().into_iter().flatten().fold(None, |acc, piece| {
@@ -904,7 +904,7 @@ impl WarpedType {
             put_type(n, &texts);
             super::clip_by_type(n, &self.type_clips, &typed, &mut |_| ());
         }
-        // A warp that VectorCraft's own warp doesn't draw as its drawn art may still draw as the
+        // A warp that StibniteVector's own warp doesn't draw as its drawn art may still draw as the
         // grid the file saves for it: then it opens as a mesh envelope on that grid.
         let on_grid = if is_warp(&obj) { live_on_saved_grid(&obj, before.clone(), inner.clone(), scale) } else { None };
         // With Distort Appearance, a file's envelope may map its type from its glyphs grown by half

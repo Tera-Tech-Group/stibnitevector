@@ -474,7 +474,7 @@ mod tests {
         // inside it.
         let across = drag(&mut t, [(310.0, 50.0), (320.0, 50.0), (315.0, 250.0)]);
         assert_eq!(across.iter().filter(|a| matches!(a, Action::Status(_))).count(), 1, "{across:?}");
-        // A placed VectorCraft document is not a PDF page: the loop says nothing.
+        // A placed StibniteVector document is not a PDF page: the loop says nothing.
         let a = in_doc(&other, &mut LassoTool::default(), [(320.0, 120.0), (380.0, 120.0), (320.0, 180.0)]);
         assert!(matches!(&a[..], [Action::Exec(c, _)] if c == "select.anchorsMany"), "{a:?}");
         // A PDF whose name doesn't say so is told by its bytes.

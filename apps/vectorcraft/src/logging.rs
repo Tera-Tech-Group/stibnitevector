@@ -1,18 +1,18 @@
-//! The desktop app's logger: `craft_platform::logs` with VectorCraft's file names.
+//! The desktop app's logger: `craft_platform::logs` with StibniteVector's file names.
 //!
 //! `log::` records go to standard error and to `<settings dir>/logs/vectorcraft.log`, next to the
 //! preferences (`prefs_path` in `main.rs`). Each start moves the previous log to
-//! `vectorcraft.1.log` (and that one to `.2`). A start while another instance still writes
+//! `stibnitevector.1.log` (and that one to `.2`). A start while another instance still writes
 //! `vectorcraft.log` writes `vectorcraft-<pid>.log` instead and leaves the others alone. Runs
 //! without preferences (`STIBNITEVECTOR_NO_PREFS`) log to standard error only.
 //!
-//! A panic on any thread is logged as an error, `VectorCraft internal error: <message> (at
+//! A panic on any thread is logged as an error, `StibniteVector internal error: <message> (at
 //! <file>:<line>, thread <name>)`, and once the log file is attached its backtrace is appended to
 //! `crash-<days since 1970>.log` in the same folder (`craft_platform::logs::crash`). The Windows
 //! release build has no standard error, so these files are the only record of a crash there. The
 //! next launch reports the entries it finds (`crash_notice`).
 //!
-//! Levels: `info` for VectorCraft's own crates, `warn` for everything else. `RUST_LOG` replaces that
+//! Levels: `info` for StibniteVector's own crates, `warn` for everything else. `RUST_LOG` replaces that
 //! with env_logger-style directives: `debug`, `warn,vectorcraft_render=trace`, `wgpu_core=info`. A
 //! directive ending in `*` matches every target that starts with it (`vectorcraft*=debug`).
 //!
@@ -26,14 +26,14 @@ use craft::platform::logs::{self, AppLogger, LogNames, crash};
 
 pub use craft::platform::logs::timestamp;
 
-/// VectorCraft's log file names: `vectorcraft.log`, `vectorcraft.1.log`, and the filter
+/// StibniteVector's log file names: `vectorcraft.log`, `stibnitevector.1.log`, and the filter
 /// `warn,vectorcraft*=info` when `RUST_LOG` is unset or blank.
 pub const NAMES: LogNames = LogNames::new("vectorcraft");
 
 /// The logger [`install`] installed, for [`installed`].
 static INSTALLED: OnceLock<&'static AppLogger> = OnceLock::new();
 
-/// The name panics are logged under: `VectorCraft internal error: …`.
+/// The name panics are logged under: `StibniteVector internal error: …`.
 const APP: &str = "StibniteVector";
 
 /// Install the logger and the panic hook that logs each panic; `None` when another logger was
@@ -62,7 +62,7 @@ pub fn installed() -> Option<&'static AppLogger> {
 }
 
 /// Before the app starts again in this one's place (`gpu::restart`): the new instance moves this
-/// run's log to `vectorcraft.1.log` instead of writing `vectorcraft-<pid>.log` beside it, which on
+/// run's log to `stibnitevector.1.log` instead of writing `vectorcraft-<pid>.log` beside it, which on
 /// Windows, where it starts beside this one, it would otherwise do.
 #[cfg(feature = "wgpu")]
 pub(crate) fn hand_over_from(logger: &AppLogger) {
@@ -74,7 +74,7 @@ pub(crate) fn hand_over_from(logger: &AppLogger) {
 #[cfg(feature = "wgpu")]
 pub(crate) fn take_back_from(logger: &AppLogger) {
     if !logger.take_back() {
-        log::warn!("another instance took the log over; the next start moves this run's log to vectorcraft.1.log");
+        log::warn!("another instance took the log over; the next start moves this run's log to stibnitevector.1.log");
     }
 }
 

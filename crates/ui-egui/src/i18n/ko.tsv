@@ -8734,7 +8734,7 @@ breakText	Glyphs	글리프
 @msg	EPS options: {e}	EPS 옵션: {e}
 @msg	EPS {field} `{s}`: {allowed}	EPS {field} `{s}`: {allowed}이어야 합니다
 @msg	Error.prototype.toString was called on a value that is not an object	개체가 아닌 값에서 Error.prototype.toString을 호출했습니다
-@msg	Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or stibnitevector	화면용 내보내기는 png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai 또는 vectorcraft로 기록합니다
+@msg	Export for Screens writes png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai or stibnitevector	화면용 내보내기는 png, png8, jpg, webp, gif, tiff, bmp, tga, psd, svg, svgz, pdf, eps, ai 또는 stibnitevector로 기록합니다
 @msg	Flare click coordinates must be finite numbers	플레어 클릭 좌표는 유한한 숫자여야 합니다
 @msg	Function.prototype.toString was called on a value that is not a function	함수가 아닌 값에서 Function.prototype.toString을 호출했습니다
 @msg	HTML Text applies to object slices of type only	HTML 텍스트는 문자의 개체 슬라이스에만 적용됩니다

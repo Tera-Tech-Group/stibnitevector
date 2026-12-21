@@ -11,7 +11,7 @@
 //! written together with one `path.setAnchors` ([`flush`]) before any other member, command or
 //! path's points are read or changed, and when the script ends.
 //!
-//! VectorCraft's own rules, which the help pages do not state:
+//! StibniteVector's own rules, which the help pages do not state:
 //! - `Document.pathItems` lists the document's paths in the order of `pageItems`, paths inside
 //!   groups and compound paths included. A layer's or group's `pathItems` list the paths directly in
 //!   it, topmost first, and make their paths on top of its contents; a layer or group that is hidden

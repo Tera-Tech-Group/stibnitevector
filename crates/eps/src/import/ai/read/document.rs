@@ -1074,7 +1074,7 @@ impl<'a> Reader<'a> {
     /// The artboard of a file without artboards or crop marks: its size around the template
     /// box's center (half a point off the grid). The program of a `.ai` of versions 3 and 4
     /// ([`Reader::legacy_ai`], no `%AI5_FileFormat`), which don't record the artboard's size, has
-    /// VectorCraft's own default there, a US Letter artboard (612 × 792 pt); an EPS, or a newer
+    /// StibniteVector's own default there, a US Letter artboard (612 × 792 pt); an EPS, or a newer
     /// file without `%AI5_ArtSize`, has none (its page is its bounding box).
     fn sized_board(&self) -> Option<Rect> {
         let (cx, cy) = self.template_center?;
@@ -1160,10 +1160,17 @@ impl<'a> Reader<'a> {
 
     /// The space an image's matrix is in → where the art being read goes: [`Self::space`], and in a
     /// symbol's art (outside a pattern's definition) the canvas's space turned y up about art space's
-    /// origin there, as an instance's matrix in it is; `None` there without a template box.
+    /// origin there, as an instance's matrix in it is; `None` there without a template box. In a
+    /// pattern's definition whose images are written that way ([`Self::tile_images_about_canvas`]),
+    /// the matrix is in that same space (as the pattern's gradients are written about that point),
+    /// taken on into the pattern's space; plain art space without a template box.
     pub(super) fn image_space(&mut self) -> Option<Affine> {
+        let about_origin = self.canvas_origin().map(|o| Affine::new([1.0, 0.0, 0.0, -1.0, o.x, o.y]));
+        if self.pattern.is_some() && self.tile_images_about_canvas {
+            return Some(about_origin.map_or(FLIP, |c| FLIP * c));
+        }
         if self.pattern.is_none() && self.symbol.is_some() {
-            return self.canvas_origin().map(|o| Affine::new([1.0, 0.0, 0.0, -1.0, o.x, o.y]));
+            return about_origin;
         }
         Some(self.space())
     }
@@ -1458,12 +1465,18 @@ impl<'a> Reader<'a> {
         self.order_symbols();
         drop_commented_copies(&mut self.doc.layers, &self.hidden_ids);
         super::on_path::apply(&mut self.doc, &self.on_path);
-        if super::assets::apply(&mut self.doc, &self.assets) {
+        let mut held = std::collections::HashSet::new();
+        fn hold(n: &Node, held: &mut std::collections::HashSet<NodeId>) {
+            held.insert(n.id);
+            n.children().into_iter().flatten().for_each(|c| hold(c, held));
+        }
+        self.typed_envelopes.iter().flat_map(|e| e.before.iter().chain(&e.inner)).for_each(|n| hold(n, &mut held));
+        if super::assets::apply(&mut self.doc, &self.assets, &held) {
             self.warn(super::assets::CUT);
         }
         let mut doc = std::mem::replace(&mut self.doc, Document::new(1.0, 1.0));
         // A Large Canvas copy's symbols are at its art's scale too ([`Self::ensure_space`]), except
-        // in data VectorCraft wrote.
+        // in data StibniteVector wrote.
         if let Some(s) = self.large_canvas.filter(|s| *s != 1.0 && !self.symbols_own_size) {
             crate::import::scale_symbols(&mut doc, s);
         }
@@ -2256,7 +2269,7 @@ fn read_variable_sets(sets: &Obj) -> VariableRead {
     match walk.children(sets) {
         Some(children) => {
             let (sets, other): (Vec<&Obj>, Vec<&Obj>) = children.into_iter().filter(|c| !is_node(c, 3.0)).partition(|c| is_element(c, "variableSet"));
-            // A node that isn't a variable set, and a second set (VectorCraft keeps one set of
+            // A node that isn't a variable set, and a second set (StibniteVector keeps one set of
             // variables), are left out.
             walk.skipped += other.len() + sets.len().saturating_sub(1);
             if let Some(first) = sets.first() {

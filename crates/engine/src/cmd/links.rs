@@ -17,7 +17,7 @@
 //! (`links.embed`) and Unembed writes an embedded image to a file it then links to
 //! (`links.unembed`).
 //!
-//! Placed documents ([`PlacedDocument`], VectorCraft documents and PDF or `.ai` pages placed with
+//! Placed documents ([`PlacedDocument`], StibniteVector documents and PDF or `.ai` pages placed with
 //! Link) link to their files the same way: checking, updating, relinking and finding them on open
 //! work alike, and they are listed. Embed (Break Link) turns one into an editable copy of its art.
 
@@ -1810,7 +1810,7 @@ fn read_image(f: &mut Found, base: &LinkInfo, reads: &mut ImageReads) -> Result<
 /// A linked file read for the objects that show it.
 enum Read {
     Image(FileRead),
-    /// A VectorCraft document or a PDF or `.ai` file read for placed documents: the link to it and
+    /// A StibniteVector document or a PDF or `.ai` file read for placed documents: the link to it and
     /// what they show.
     Document(LinkInfo, super::place::document::Source),
 }
@@ -3925,7 +3925,7 @@ fn format_label(d: &Document, im: &ImageObject) -> &'static str {
         .map_or("Image", |f| f.label)
 }
 
-/// A placed document's `links.list` fields (of `d`): `format` (`VectorCraft`, the PDF or `.ai`
+/// A placed document's `links.list` fields (of `d`): `format` (`StibniteVector`, the PDF or `.ai`
 /// file's format, or for an EPS or PostScript file `EPS` or `PostScript`), `document: true` and its
 /// artboard's or page's size (`pageWidth`, `pageHeight`, pt) instead of pixels. A PostScript `.ai`
 /// is told by its stored bytes or, when a save kept only its preview, by its key.
@@ -4322,7 +4322,7 @@ fn unembed(s: &mut Session, p: &Value) -> Result<Value> {
 
 /// `links.unembed {ids?, folder}`: each embedded image of `ids` (`id` as `ids` of one; default: the
 /// selected embedded images) written to a new file in `folder` as stored (as PNG when that format is not one of
-/// VectorCraft's raster file formats) and linked to it, in one undo step. Linked images are skipped. When any image fails, the files written before it
+/// StibniteVector's raster file formats) and linked to it, in one undo step. Linked images are skipped. When any image fails, the files written before it
 /// are removed and the document does not change.
 fn unembed_to_folder(s: &mut Session, p: &Value, ids: Option<Vec<NodeId>>) -> Result<Value> {
     const C: &str = "links.unembed";

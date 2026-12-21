@@ -1,11 +1,11 @@
-//! VectorCraft's keymap on [`craft_keymap`]: the catalogue of everything a shortcut can run, the
-//! bridge between VectorCraft's chord spellings and the crate's, and the loader of the user's
+//! StibniteVector's keymap on [`craft_keymap`]: the catalogue of everything a shortcut can run, the
+//! bridge between StibniteVector's chord spellings and the crate's, and the loader of the user's
 //! saved shortcut sets.
 //!
-//! Entry keys are VectorCraft's everywhere outside this module: a command id, `tool:<id>`, or
+//! Entry keys are StibniteVector's everywhere outside this module: a command id, `tool:<id>`, or
 //! `panel:<id>` for the Window menu item showing a panel (`window.panel {panel}`), `effect:<id>`
 //! for an Effect menu item, or `plugin:<id>` for a filter plug-in's Object › Plug-ins item
-//! (`plugin.dialog {id}`). Chord texts read by [`stored`] are VectorCraft's (`Cmd+Shift+]`,
+//! (`plugin.dialog {id}`). Chord texts read by [`stored`] are StibniteVector's (`Cmd+Shift+]`,
 //! `Comma`, `Period`, `~` for the backtick key, `=` for Plus with modifiers). Inside an
 //! [`Overrides`] keys and texts are the crate's.
 
@@ -171,7 +171,7 @@ pub fn chord_of_press(key: egui::Key, modifiers: egui::Modifiers, platform: Plat
     Some(Chord::new(mods, plus_rule(mods, key)))
 }
 
-/// A VectorCraft chord text as the menus show it on this platform; text that is no chord is
+/// A StibniteVector chord text as the menus show it on this platform; text that is no chord is
 /// shown as written.
 pub(crate) fn chord_text(s: &str) -> String {
     stored::parse_vc(s).map_or_else(|| s.to_string(), |c| c.display(platform()))
@@ -287,7 +287,7 @@ pub fn note_os(ctx: &egui::Context) {
 
 /// The loader of saved shortcut sets. [`profiles`] is the form this version writes; [`legacy`]
 /// reads the three keys earlier versions wrote (`shortcut_overrides`, `shortcut_set`,
-/// `shortcut_holds`), in VectorCraft's own spelling. Loading never fails: what cannot be used is
+/// `shortcut_holds`), in StibniteVector's own spelling. Loading never fails: what cannot be used is
 /// dropped or kept for `Keymap::problems`, and only an entry's first text is kept.
 pub(crate) mod stored {
     use craft::keymap::{Binding, Chord, CommandRef, Key, Mods, Overrides, Platform, Profiles, Scope};
@@ -322,6 +322,8 @@ pub(crate) mod stored {
     /// [`legacy`] on platform `p`.
     pub(super) fn legacy_on(overrides: &Value, set: Option<&str>, holds: &Value, p: Platform) -> Profiles {
         let mut ov = from_value(overrides.clone());
+        // Mouse buttons go before the edit primaries are pinned, so an entry they leave empty gets its defaults there.
+        shortcut_editor::drop_clicks(&mut ov, p);
         // A hold on Zoom In expands its defaults without the shifted alias, which this old set never had.
         add_holds(&mut ov, holds);
         pin_edit_primaries(&mut ov, p);
@@ -429,7 +431,7 @@ pub(crate) mod stored {
         if overrides.insert("view.zoomIn", vec![vc_to_crate("Cmd+=")]) { ZoomPin::Added } else { ZoomPin::Full }
     }
 
-    /// Reads VectorCraft chord text. `~` is the backtick key; `+` and `=` are one key: Plus alone,
+    /// Reads StibniteVector chord text. `~` is the backtick key; `+` and `=` are one key: Plus alone,
     /// Equals with modifiers.
     pub(crate) fn parse_vc(text: &str) -> Option<Chord> {
         let text = text.trim();
@@ -453,7 +455,7 @@ pub(crate) mod stored {
         Some(Chord::new(chord.mods, plus_rule(chord.mods, chord.key)))
     }
 
-    /// VectorCraft text → the crate's. Text both read as one chord stays as written (`Comma`,
+    /// StibniteVector text → the crate's. Text both read as one chord stays as written (`Comma`,
     /// `Ctrl+Cmd+H`), so it is saved back as the user wrote it; text neither reads is kept for
     /// `Keymap::problems`.
     fn vc_to_crate(text: &str) -> String {
@@ -620,7 +622,7 @@ mod tests {
                 let want = defaults_of(&e.key, p);
                 let got = km.default_bindings(&command_in(&e.key, &snapshot.effects));
                 assert_eq!(got, want, "{p:?} {}", e.key);
-                assert!(want.iter().all(|b| !km.is_reserved(&b.trigger.chord)), "{p:?} {}: a default on a reserved chord", e.key);
+                assert!(want.iter().all(|b| !km.reserves(&b.trigger)), "{p:?} {}: a default on a reserved chord", e.key);
             }
             let clear = km.default_bindings(&command_of("edit.clear"));
             assert!(clear.contains(&vc_binding("Backspace").unwrap()), "{p:?}: Clear has Backspace");
@@ -648,6 +650,19 @@ mod tests {
                 let moved = keymap(&stored::legacy_on(&json!({"tool:pen": alias}), None, &Value::Null, p));
                 assert_eq!(run(&moved, alias), Some(command_of("tool:pen")), "{p:?} saved {alias}");
                 assert_eq!(run(&moved, primary), Some(command_of(edit)), "{p:?} primary {edit} stays");
+            }
+        }
+    }
+
+    /// An old file's mouse-button binding goes before the alias rule runs, so Cut, Copy and Paste
+    /// load as if they had no saved binding and do not take back the function key another entry has.
+    #[test]
+    fn old_mouse_button_bindings_go_before_the_function_key_rule() {
+        for p in [Platform::Windows, Platform::Linux, Platform::Mac] {
+            for (alias, edit) in [("F2", "edit.cut"), ("F3", "edit.copy"), ("F4", "edit.paste")] {
+                let clicked = stored::legacy_on(&json!({edit: "Shift+MMB", "tool:pen": alias}), None, &Value::Null, p);
+                let plain = stored::legacy_on(&json!({"tool:pen": alias}), None, &Value::Null, p);
+                assert_eq!(clicked, plain, "{p:?} {edit}");
             }
         }
     }

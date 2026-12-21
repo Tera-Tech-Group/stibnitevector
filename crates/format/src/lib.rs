@@ -3,7 +3,7 @@
 //! A `.vectorcraft` file is UTF-8 JSON, gzip-compressed when saved with Use Compression (told apart
 //! by its magic bytes on open, whatever the version):
 //! ```json
-//! { "format": "vectorcraft", "version": 3, "generator": "VectorCraft 0.1.0",
+//! { "format": "vectorcraft", "version": 3, "generator": "StibniteVector 0.1.0",
 //!   "preview": { "mime": "image/png", "data": "<base64>" },
 //!   "profiles": { "<profile name>": { "mime": "application/vnd.iccprofile", "data": "<base64>" } },
 //!   "pdf": { "mime": "application/pdf", "data": "<base64>" },
@@ -33,7 +33,7 @@
 //! The document has a version of its own (`document.version`, [`vectorcraft_doc::FORMAT_VERSION`]),
 //! which readers do not check. A version 2 document's Twist effects turn clockwise for a positive
 //! angle. A version 1 document's Twist angles are negated when it opens, unless the file is of
-//! [`PLACED_SINCE`] or later and its `generator` is VectorCraft 0.21.0 or later, which turned them
+//! [`PLACED_SINCE`] or later and its `generator` is StibniteVector 0.21.0 or later, which turned them
 //! clockwise already; [`save_with`] writes a version 1 document with them negated back for a file
 //! version older than [`PLACED_SINCE`] ([`vectorcraft_doc::twist`]).
 #![forbid(unsafe_code)]
@@ -60,7 +60,8 @@ use vectorcraft_doc::{Document, ImageBlob};
 pub use atomic::sync_parent;
 #[cfg(not(target_arch = "wasm32"))]
 pub use atomic::{
-    keep_permissions, read_only_location, sync_file, write_atomic, write_atomic_checked, write_atomic_with, write_new_checked, write_new_with,
+    keep_permissions, put_in_place, read_only_location, sync_file, write_atomic, write_atomic_checked, write_atomic_with, write_new_checked,
+    write_new_with,
 };
 use craft_gzip::Gz;
 pub use craft_vectorcraft_format::base64::{decode as base64_decode, decoded_len as base64_decoded_len, encode as base64_encode};
@@ -76,14 +77,14 @@ use stream::Out;
 /// show, the radius in points and Twist angles negated back, as apps of those versions read them.
 pub const PLACED_SINCE: u32 = 4;
 
-/// The most pixels on the longer side of the preview VectorCraft embeds ([`SaveOptions::preview`]):
+/// The most pixels on the longer side of the preview StibniteVector embeds ([`SaveOptions::preview`]):
 /// the largest thumbnail size of the freedesktop.org thumbnail specification (xx-large). Files saved
 /// before kept at most [`PREVIEW_MAX`] pixels, and readers take a preview of any size.
 pub const PREVIEW_SIDE: u32 = 1024;
 
 /// Most bytes the JSON of a compressed file may unpack to (a guard against decompression bombs,
 /// as are [`MAX_BLOB`] and [`MAX_BLOBS`]). A compressed save refuses a document past any of them,
-/// so every file VectorCraft writes reads back. On wasm32 the cap is a quarter of the native
+/// so every file StibniteVector writes reads back. On wasm32 the cap is a quarter of the native
 /// one: the JSON is deserialized into a document several times its size, and the 4 GiB address
 /// space also holds the file, the JSON, the document and the app (#3587).
 pub const MAX_JSON: u64 = if cfg!(target_arch = "wasm32") { 256 << 20 } else { 1 << 30 };
@@ -94,7 +95,7 @@ pub const MAX_BLOB: u64 = craft_vectorcraft_format::MAX_ENTRY;
 /// build, whose 4 GiB address space also holds the JSON, the document and the app, so 4 GiB of
 /// entries failed to allocate rather than being refused.
 pub const MAX_BLOBS: u64 = if cfg!(target_arch = "wasm32") { 1 << 30 } else { 4 << 30 };
-/// Most bytes a compressed file whose JSON isn't followed by the marker where VectorCraft puts it
+/// Most bytes a compressed file whose JSON isn't followed by the marker where StibniteVector puts it
 /// (hand-made or damaged files) may unpack to: it is unpacked whole.
 const MAX_UNPACKED: u64 = 512 << 20;
 
@@ -619,7 +620,7 @@ fn load_unpacked(file: unpack::Unpacked<'_>, max_nodes: usize, max_values: usize
         Err(e) => return Err(read_error(e)),
     };
     let info = FileInfo { version: f.version, legacy: f.format == LEGACY_EXTENSION, pdf_compatible, has_preview: envelope_has_preview(file.json()) };
-    // A version 1 document saved before VectorCraft 0.21.0, or for an app before it (an older file
+    // A version 1 document saved before StibniteVector 0.21.0, or for an app before it (an older file
     // version): its Twist angles turned the other way. The app that wrote it is read from the JSON
     // before the data after it is taken; the walk's depth is bounded by the JSON reader's nesting
     // limit.
@@ -1444,7 +1445,7 @@ mod tests {
         }
     }
 
-    /// A file is native when its top-level `format` member names VectorCraft, read as JSON reads
+    /// A file is native when its top-level `format` member names StibniteVector, read as JSON reads
     /// it; the word elsewhere in the head does not count.
     #[test]
     fn sniff_reads_the_format_member() {
@@ -1455,7 +1456,7 @@ mod tests {
         assert!(!sniff(br#"{"names":["vectorcraft"],"format":"svg"}"#));
     }
 
-    /// Every layout VectorCraft has written puts `format` first: the version 1 and 2 files from
+    /// Every layout StibniteVector has written puts `format` first: the version 1 and 2 files from
     /// before the rename (a struct of `format`, `version`, `generator`, `document` and `images`,
     /// compact or pretty), and each version `save_with` writes, compact, pretty and compressed.
     #[test]
@@ -1574,7 +1575,7 @@ mod tests {
         assert_eq!(checked, 4 * (VERSION - MIN_VERSION + 1) + 2 * (VERSION - COMPRESSED_SINCE + 1));
     }
 
-    /// Files are read through the crate's `Contents` with the messages VectorCraft gave before,
+    /// Files are read through the crate's `Contents` with the messages StibniteVector gave before,
     /// and a top-level array holds the format, version, document, images and profiles in that
     /// order.
     #[test]
@@ -1822,7 +1823,7 @@ mod tests {
         assert!(why.contains("more than 100 values before its type"), "{why}");
     }
 
-    /// A version 1 document written before VectorCraft 0.21.0 (or by an app the file does not
+    /// A version 1 document written before StibniteVector 0.21.0 (or by an app the file does not
     /// name) has its Twist angles negated when it opens; one written by 0.21.0 or later, and a
     /// later document, keep them. Each opens as the current version. A save for an older file
     /// version negates them back.

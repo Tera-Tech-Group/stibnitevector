@@ -1,4 +1,4 @@
-//! Desktop printer transport. VectorCraft composes the sheets; craft-print owns discovery and spooling.
+//! Desktop printer transport. StibniteVector composes the sheets; craft-print owns discovery and spooling.
 //! CUPS jobs leave repeated copies to the queue. Windows and direct-PDF jobs embed every copy.
 use std::process::Command;
 use vectorcraft_ui_egui::print::{Paper, Papers, PrintJob, PrintService, Printer};

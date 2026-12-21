@@ -164,7 +164,7 @@ fn missing_fonts_are_asked_about_after_the_missing_links() {
 }
 
 /// A PDF whose text opened as type says that it can open with its text as outlines, and where the
-/// Import PDF Text As preference is (`pdfOutlines`); a VectorCraft document does not.
+/// Import PDF Text As preference is (`pdfOutlines`); a StibniteVector document does not.
 #[test]
 fn a_pdf_with_editable_text_points_to_the_pdf_text_preference() {
     use vectorcraft_testkit::pdf::{PdfPage, first_extra, pdf_with};
@@ -214,7 +214,7 @@ fn the_documents_fonts_folder_is_offered_and_searched_off_the_ui_thread() {
     let f = fields(&app).unwrap();
     assert_eq!((f["state"].clone(), &f["found"][0]["files"]), (json!("done"), &json!([font])));
     assert_eq!(f["chosen"], json!([font]), "the font's file is chosen");
-    // Adding needs VectorCraft's Fonts folder, which only the apps set.
+    // Adding needs StibniteVector's Fonts folder, which only the apps set.
     assert!(answer_ok(&mut app));
     assert!(app.ui.status.contains("isn't set here"), "{}", app.ui.status);
     assert!(is_open::<MissingFontsDialog>(&app), "a failed add keeps the dialog");

@@ -702,7 +702,7 @@ fn a_browser_preview_removes_only_preview_folders() {
     assert_eq!(std::fs::read_dir(&root).unwrap().count(), folders.len() + files.len() + 1);
 }
 
-/// When `VectorCraft Save for Web` in the temporary folder is a file, the preview goes to a new
+/// When `StibniteVector Save for Web` in the temporary folder is a file, the preview goes to a new
 /// folder of its own in the temporary folder, and the file stays as it was.
 #[test]
 fn a_browser_preview_goes_beside_a_root_that_is_not_a_folder() {

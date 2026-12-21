@@ -47,7 +47,7 @@ pub(crate) fn data_root() -> Option<&'static Path> {
     DATA_ROOT.get().map(PathBuf::as_path)
 }
 
-/// The settings folder of VectorCraft, or of DrawCraft (`legacy`).
+/// The settings folder of StibniteVector, or of DrawCraft (`legacy`).
 pub fn prefs_dir(legacy: bool) -> Option<PathBuf> {
     prefs_dir_with(std::env::consts::OS, legacy, |key| std::env::var_os(key), portable_dir, data_root())
 }
@@ -80,7 +80,7 @@ fn prefs_dir_with(
     platform_dir(os, legacy, &env)
 }
 
-/// The platform's settings folder of VectorCraft when [`prefs_dir`] selected it for this launch.
+/// The platform's settings folder of StibniteVector when [`prefs_dir`] selected it for this launch.
 /// `None` under a nightly profile, a `STIBNITEVECTOR_CONFIG_DIR` override or a portable copy, even when
 /// that folder is the platform's.
 // The desktop's window placement asks for it; `vectorcraft-cli` includes this file and never does.
@@ -105,7 +105,7 @@ fn selected_platform_dir_with(
     platform_dir(os, false, &env)
 }
 
-/// The platform's settings folder of VectorCraft, or of DrawCraft (`legacy`).
+/// The platform's settings folder of StibniteVector, or of DrawCraft (`legacy`).
 fn platform_dir(os: &str, legacy: bool, env: &impl Fn(&str) -> Option<OsString>) -> Option<PathBuf> {
     let (name, lower) = if legacy { ("DrawCraft", "drawcraft") } else { ("StibniteVector", "stibnitevector") };
     match os {

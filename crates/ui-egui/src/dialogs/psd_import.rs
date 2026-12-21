@@ -7,7 +7,7 @@
 //! A linked file shows its flat image, so placing with Link doesn't ask. The two-layer threshold,
 //! the starting choices, Last Document State as the first Layer Comp entry and the starting one,
 //! Layer Comp applying to Convert Layers to Objects only, Import Slices applying to both
-//! conversions and remembering the choices are VectorCraft's own.
+//! conversions and remembering the choices are StibniteVector's own.
 //! When the comps can't be read, a note says that the layers come in as the file stores them.
 //!
 //! Fields: `layerComp` (`""` for Last Document State, else a comp's id), `convert` (`objects` |

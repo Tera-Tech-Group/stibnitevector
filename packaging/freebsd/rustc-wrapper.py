@@ -32,7 +32,7 @@ with O_NOFOLLOW in both places. Builds that use different lock files do not wait
 two builds with different absolute CARGO_TARGET_DIR values, or with different TMPDIR values and no
 absolute CARGO_TARGET_DIR, can run large compiles at the same time.
 Do not rewrite the wrapper as a /bin/sh script: dash drops environment variables
-whose names are not shell names, such as CARGO_BIN_EXE_vectorcraft-cli, and the integration tests
+whose names are not shell names, such as CARGO_BIN_EXE_stibnitevector-cli, and the integration tests
 that read them then fail to compile.
 """
 import errno

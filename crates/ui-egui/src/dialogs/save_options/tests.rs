@@ -737,7 +737,7 @@ fn a_browser_download_accepts_a_companion_name_longer_than_the_host_limit() {
 }
 
 /// A file the page hands over with space around its name is read in the format of the name it
-/// saves back under: a `.ai` file without VectorCraft's document still asks on Save instead of
+/// saves back under: a `.ai` file without StibniteVector's document still asks on Save instead of
 /// sending a plain PDF back under that name.
 #[test]
 fn a_page_file_is_read_under_the_name_it_saves_back_under() {
@@ -1244,7 +1244,7 @@ fn a_native_save_options_draft_cannot_redirect_its_path_to_another_drawing() {
     assert!(app.session.documents()[1].path.is_none());
 }
 
-/// #4931: a native file's Version is a menu of the versions VectorCraft writes, the current one
+/// #4931: a native file's Version is a menu of the versions StibniteVector writes, the current one
 /// first and chosen, each named by the releases that read it. An older version without
 /// compression saves plain, whatever Use Compression held.
 #[test]

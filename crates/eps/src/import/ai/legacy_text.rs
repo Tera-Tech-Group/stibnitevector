@@ -143,7 +143,7 @@ pub(super) struct LegacyText {
     /// Characters were set in a mask rendering mode (`Tr` 4 to 7): the text object is a clipping
     /// path (§5.7).
     clips: bool,
-    /// `TV` at its first character: VectorCraft keeps one writing direction for each text object.
+    /// `TV` at its first character: StibniteVector keeps one writing direction for each text object.
     vertical: bool,
     /// A later character was set in the other direction.
     direction_changed: bool,
@@ -263,9 +263,9 @@ pub(super) struct TypeState {
     vertical: bool,
     /// `TY`: a Kumi block recorded for later use, which horizontal type keeps as its mark.
     kumi_recorded: bool,
-    /// A line breaking value (`TG`) was read: VectorCraft has no setting for it.
+    /// A line breaking value (`TG`) was read: StibniteVector has no setting for it.
     line_breaking: bool,
-    /// Japanese layout rules (`Xu`, `Tu`) were read: VectorCraft has no setting for them.
+    /// Japanese layout rules (`Xu`, `Tu`) were read: StibniteVector has no setting for them.
     japanese_layout: bool,
     /// The encoding strings are in, by code (`TE`); None where it says nothing.
     encoding: Vec<Option<char>>,
@@ -734,7 +734,7 @@ impl Reader<'_> {
                 }
             }
             // `bindrepeat Tg` (§15.3.4): 1 and 3 turn binding punctuation on, and 0 and 2 turn it
-            // off. VectorCraft's own mapping opens it on as Burasagari's Force setting and off as no
+            // off. StibniteVector's own mapping opens it on as Burasagari's Force setting and off as no
             // Burasagari. The repeat character (2 and 3) is not kept.
             "Tg" => {
                 let burasagari = match n0 {

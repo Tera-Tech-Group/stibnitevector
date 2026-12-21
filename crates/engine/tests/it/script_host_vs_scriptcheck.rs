@@ -61,7 +61,7 @@ const OUTSIDE: &[(&str, &str, &str)] = &[
 /// `PlacedItem.file=` and `PlacedItem.relink` read the image file they are given. The perspective
 /// grid preset files of `Document`, and the workspace methods, `loadColorSettings` and
 /// `showPresets` of `Application`, throw "not available yet". Reading a preference changes nothing,
-/// and the matrix functions return new records. `app.copy` and `app.cut` fill VectorCraft's
+/// and the matrix functions return new records. `app.copy` and `app.cut` fill StibniteVector's
 /// clipboard, which the desktop app offers to other apps after the run as Edit › Copy does.
 const INSIDE: &[(&str, &str)] = &[
     ("", "$ %vcPaletteEvent File Folder UnitValue Window alert confirm localize prompt toSource"),
@@ -627,7 +627,7 @@ const BARE_CLASSES: &str = "BlendItem CMYKColor EnvelopeItem GradientColor Graph
      ExportForScreensItemToExport ExportForScreensOptionsJPEG ExportForScreensOptionsPNG24 \
      ExportForScreensOptionsPNG8 ExportForScreensOptionsWebOptimizedSVG ExportForScreensPDFOptions";
 
-/// The name the checker does not read, which also stands for its members: `vc` is VectorCraft's
+/// The name the checker does not read, which also stands for its members: `vc` is StibniteVector's
 /// own API, and what `vc.run` does depends on the command it runs.
 const NOT_CHECKED: &str = "vc";
 

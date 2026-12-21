@@ -3,7 +3,7 @@
 //!
 //! Each conversion runs in a child process once the program has called [`use_own_worker`] (and
 //! [`serve_if_asked`] first thing in `main`), so a damaged file that makes the DWG reader abort
-//! ends that process, not VectorCraft. Without a worker the conversion is refused, unless
+//! ends that process, not StibniteVector. Without a worker the conversion is refused, unless
 //! [`allow_in_process`] was called (tests). Web builds answer that DWG can't be read or written
 //! there.
 
@@ -323,7 +323,7 @@ pub fn left_out_warning(left_out: &craft_dwg::Unwritten, files: usize) -> Option
     Some(format!("DWG: {total} {records} of {of} can't be written in this DWG version and were left out ({})", kinds.join(", ")))
 }
 
-/// craft-dwg's message or note on reading a DWG, in VectorCraft's words.
+/// craft-dwg's message or note on reading a DWG, in StibniteVector's words.
 fn worded(message: &str) -> String {
     message
         .replace("accepted by this bridge", "StibniteVector opens")

@@ -9,9 +9,9 @@
 //! localization off and a timer at zero, and what a script changes ends with its run. `$.setenv`
 //! never changes the process's environment.
 //!
-//! These are VectorCraft's own values and rules: `$.appEncoding` is always UTF-8; `$.build` and
-//! `$.version` give VectorCraft's version, `$.engineName` is the name `#targetengine` gave, or
-//! `VectorCraft` without one, and `$.buildDate` is `null`; `$.flags` takes only 512, which turns
+//! These are StibniteVector's own values and rules: `$.appEncoding` is always UTF-8; `$.build` and
+//! `$.version` give StibniteVector's version, `$.engineName` is the name `#targetengine` gave, or
+//! `StibniteVector` without one, and `$.buildDate` is `null`; `$.flags` takes only 512, which turns
 //! localization on; `$.level` and `$.memCache` are 0 and `$.screens` is empty; `$.os` names the system without its version; `$.strict` is whether the
 //! realm reads scripts as strict mode code; `$.bp` and `$.colorPicker` throw, since scripts have no
 //! debugger and cannot show a dialog; `$.gc` does nothing, since the interpreter collects its own
@@ -103,7 +103,7 @@ fn script_locale(text: &str) -> Option<String> {
     }
 }
 
-/// The languages whose numbers are written with a decimal comma (VectorCraft's own list).
+/// The languages whose numbers are written with a decimal comma (StibniteVector's own list).
 const DECIMAL_COMMA: &[&str] = &[
     "bg", "ca", "cs", "da", "de", "el", "es", "et", "fi", "fr", "hr", "hu", "id", "it", "lt", "lv", "nb", "nl", "no", "pl", "pt", "ro", "ru", "sk",
     "sl", "sr", "sv", "tr", "uk", "vi",

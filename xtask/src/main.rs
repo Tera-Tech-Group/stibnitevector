@@ -1187,7 +1187,7 @@ mod tests {
 
     /// Creates a workspace of path-only crates and returns it with its `cargo metadata`.
     /// The binary-only `app` depends on `lib`, and both depend on `shared`. Only `app` enables
-    /// `shared`'s `extra` feature, as VectorCraft's apps do for the crates they share with the libraries.
+    /// `shared`'s `extra` feature, as StibniteVector's apps do for the crates they share with the libraries.
     /// Only the `cdylib` crate `plugin` enables `shared`'s `plug` feature. Omitting either `app` or
     /// `plugin` from the doctest command changes `shared`'s features and forces a rebuild.
     fn doctest_workspace() -> (tempfile::TempDir, serde_json::Value) {

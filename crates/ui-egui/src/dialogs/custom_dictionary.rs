@@ -7,7 +7,7 @@
 //!
 //! The edited list lives in the window's temporary memory under [`state_id`] while the dialog is
 //! open; [`pump`] applies the dialog's choices to it and shows it back.
-//! Import and export of UTF-8 word lists are VectorCraft's requested extension
+//! Import and export of UTF-8 word lists are StibniteVector's requested extension
 //! (#4936); the cited Illustrator help establishes only Add, Delete and Change.
 
 use std::sync::Arc;

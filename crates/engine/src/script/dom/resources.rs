@@ -18,7 +18,7 @@
 //! Every change runs the command the Swatches, Symbols, Graphic Styles or Brushes panel runs, so it
 //! joins the run's transaction; a change that changes nothing runs no command.
 //!
-//! VectorCraft's own rules, which the help pages do not state:
+//! StibniteVector's own rules, which the help pages do not state:
 //! - A resource object holds the run, the document and a slot of the run's [`Table`], which names
 //!   the resource. Renaming it through the object model keeps the object; removing it, a rename or
 //!   deletion that `vc.run` or `app.undo()` makes, or File › Revert leaves the object stale, and
@@ -46,7 +46,7 @@
 //!   `SpotColorKind.SPOTCMYK` for a gray spot. `getInternalColor()` gives the components on the
 //!   scale of the color classes (0 to 255 for RGB, 0 to 100 for CMYK and gray, L*a*b* as is).
 //! - A `SpotColor` assigned to a path's `fillColor` or `strokeColor` links the paint to its `spot`,
-//!   a Spot of the path's document, at its `tint` (VectorCraft's own defaults: 100 from
+//!   a Spot of the path's document, at its `tint` (StibniteVector's own defaults: 100 from
 //!   `new SpotColor()`, 0 for a color object without a `tint`);
 //!   reading the paint back gives that `spot`. A paint linked to a global process swatch reads as
 //!   a `SpotColor` without a `spot`, which does not name the swatch, so assigning it throws an

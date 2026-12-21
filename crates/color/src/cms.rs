@@ -43,10 +43,10 @@ pub const DISPLAY_P3: &str = "Display P3";
 pub const PROPHOTO_RGB: &str = "ProPhoto RGB";
 /// Our parametric press model (see [`generic`]). Not an Adobe/ECI profile.
 pub const GENERIC_CMYK: &str = "StibniteVector Generic CMYK (SWOP-like)";
-/// VectorCraft's own press model computed from Fogra's FOGRA51 characterization data (offset on
+/// StibniteVector's own press model computed from Fogra's FOGRA51 characterization data (offset on
 /// premium coated paper, see [`measured`]).
 pub const FOGRA51_CMYK: &str = "StibniteVector Coated CMYK (FOGRA51)";
-/// VectorCraft's own press model computed from Fogra's FOGRA52 characterization data (offset on
+/// StibniteVector's own press model computed from Fogra's FOGRA52 characterization data (offset on
 /// wood-free uncoated paper, see [`measured`]).
 pub const FOGRA52_CMYK: &str = "StibniteVector Uncoated CMYK (FOGRA52)";
 /// Profile-free CMYK (`rgb = (1−c)(1−k)` …): uncalibrated, kept for legacy numbers.

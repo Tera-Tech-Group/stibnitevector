@@ -5928,7 +5928,7 @@ fn starts_from(dir: &std::path::Path, id: &str, data: &str) -> (bool, bool) {
     (vectorcraft_plugins::registry::get(id).is_some(), asks)
 }
 
-/// The grants file as VectorCraft wrote it keeps its grants; once it is changed outside VectorCraft
+/// The grants file as StibniteVector wrote it keeps its grants; once it is changed outside StibniteVector
 /// it grants nothing, and its plug-ins ask again: a grant given more permissions, a grant added, the
 /// MAC taken out or cut short, a MAC made with another key, the file cut short, and the file copied
 /// into another plug-in folder.
@@ -6336,7 +6336,7 @@ fn an_earlier_grants_file_put_back_grants_nothing() {
     std::fs::write(&grants, &one).unwrap();
     assert_eq!(starts_from(&folder.0, id, &data), (false, true), "the last revoked grant doesn't come back");
 
-    // A grant revoked from a file edited outside VectorCraft doesn't come back with a signed copy
+    // A grant revoked from a file edited outside StibniteVector doesn't come back with a signed copy
     // made before the edit either.
     let mut s = session();
     s.attach_plugin_store(folder.0.clone());
@@ -8453,8 +8453,8 @@ fn a_held_run_applies_only_with_the_params_it_was_started_with() {
     run(&mut s, "plugin.remove", json!({"id": id}));
 }
 
-/// A clipboard import is refused while a run holds the documents: the run's end would put back the
-/// clipboard it started with.
+/// A clipboard import and a copy of Repeater geometry are refused while a run holds the documents:
+/// the run's end would put back the clipboard it started with.
 #[test]
 fn a_clipboard_import_is_refused_while_a_run_holds_the_documents() {
     use cmd::plugin::FilterRun;
@@ -8463,7 +8463,9 @@ fn a_clipboard_import_is_refused_while_a_run_holds_the_documents() {
     install_select_all_then_remove(&mut s, id);
     rect(&mut s, 10.0, "#ff0000");
     FilterRun::begin_calls(&mut s, "plugin.run", &json!({"id": id})).unwrap();
-    assert!(matches!(s.execute("clipboard.importText", &json!({"text": "Hello"})), Err(EngineError::PluginBusy)));
+    for (command, params) in [("clipboard.importText", json!({"text": "Hello"})), ("object.repeater.geometry.copy", json!({}))] {
+        assert!(matches!(s.execute(command, &params), Err(EngineError::PluginBusy)), "{command}");
+    }
     s.end_plugin_calls();
     run(&mut s, "clipboard.importText", json!({"text": "Hello"}));
     run(&mut s, "plugin.remove", json!({"id": id}));

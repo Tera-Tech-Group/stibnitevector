@@ -2873,7 +2873,7 @@ fn a_refused_variable_library_deletes_nothing() {
 
 /// A library of every kind, in the layout the public grammar gives: visibility (`visibility`),
 /// image (`fileref`) and graph (`graphdata`) variables beside a text variable, a variable without a
-/// `trait` and one whose `trait` VectorCraft doesn't know, with values in the forms
+/// `trait` and one whose `trait` StibniteVector doesn't know, with values in the forms
 /// [`a_variable_library_defines_every_kind_with_its_values`] reads.
 fn every_kind_library() -> String {
     "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n\
@@ -2901,7 +2901,7 @@ fn every_kind_library() -> String {
 /// path or a `file:` URL (escapes decoded, the white space round it left out, the file not read),
 /// and a graph value from a `data` element, as the CSV Graph Data takes (series from its
 /// `propertyRow`, a category from each row's `key="name"` value, blanks where a row has no
-/// number). A variable without a `trait`, or with one VectorCraft doesn't know, is defined of
+/// number). A variable without a `trait`, or with one StibniteVector doesn't know, is defined of
 /// unknown kind, without values. An element holding only white space gives no value.
 #[test]
 fn a_variable_library_defines_every_kind_with_its_values() {
@@ -3827,7 +3827,7 @@ fn an_svg_without_readable_variable_data_opens_its_art() {
 }
 
 /// The warning about an SVG's variables that aren't text names each kind once, in the order it
-/// first comes, with its count: Visibility, Linked File and Graph Data for the traits VectorCraft
+/// first comes, with its count: Visibility, Linked File and Graph Data for the traits StibniteVector
 /// reads, Unknown for a variable without a `trait`, and any other `trait` as the file writes it, in
 /// backticks with each backtick in it doubled, so a `trait` that looks like a kind or a list entry
 /// stays one entry of its own.

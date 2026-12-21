@@ -21,7 +21,7 @@
 //! - A PDF/.ai/.ait page or a native document's artboard becomes one group, clipped to the page
 //!   (`crop: "crop"`; a PDF page's `art`, `trim`, `bleed` or `media` box too) or bounded by its art
 //!   (`crop: "bounding"`). With Link, a PDF/.ai/.ait page placed from a file becomes a placed
-//!   document instead, as a VectorCraft document does (below).
+//!   document instead, as a StibniteVector document does (below).
 //! - A text file becomes area type, decoded and cleaned up with the Text Import Options (`text`,
 //!   [`text`]).
 //! - An RTF file becomes area type with its character and paragraph formatting ([`rtf`]).
@@ -29,7 +29,7 @@
 //!   styles and direct formatting give ([`docx`]).
 //! - A Word 97-2003 document (`.doc`) becomes area type the same way, its main text read from its
 //!   compound file, with a warning for each kind of content left out ([`doc`]).
-//! - A VectorCraft document placed from a file with Link (the default) becomes a placed document:
+//! - A StibniteVector document placed from a file with Link (the default) becomes a placed document:
 //!   one locked object showing the artboard `page`, linked to the file and read again when it
 //!   changes ([`document`]); without Link, an editable copy of its art.
 //! - A file an importer plug-in whose manifest sets `place` reads (the one `importer` names, else
@@ -135,7 +135,7 @@ enum Art {
     /// A text file's, an RTF file's or a Word document's text, placed as area type filling the
     /// natural box.
     Text(text::Story),
-    /// A VectorCraft document, a PDF/.ai page or an EPS file placed linked: the file read, the
+    /// A StibniteVector document, a PDF/.ai page or an EPS file placed linked: the file read, the
     /// link, and whether the art's bounds (not the artboard or page) are shown.
     Document(document::Source, LinkInfo, bool),
     /// A DCS file: one linked image of its plates, clipped by its clipping path ([`dcs`]).
@@ -381,7 +381,7 @@ fn load_into(
         let (natural, warnings) = (a.page, a.warnings.clone());
         return Ok(Loaded { name, format, art: Art::Dcs(Box::new(a)), natural, warnings, link: Some(link), board: None });
     }
-    // A VectorCraft document: placed linked from its file, else as an editable copy.
+    // A StibniteVector document: placed linked from its file, else as an editable copy.
     if matches!(format.id, "vectorcraft" | "template") {
         let page = page as u32;
         if let Some(path) = src.path.filter(|_| bool_or(p, "link", true)) {
@@ -453,7 +453,7 @@ fn load_into(
         return Ok(Loaded { name, format, art: Art::Image(img, clip), natural, warnings, link, board: None });
     }
     if pdf {
-        // Linked: placed like a VectorCraft document, read again with the page's box only. A page
+        // Linked: placed like a StibniteVector document, read again with the page's box only. A page
         // asked for with a password or with its text as outlines is embedded.
         let linked = link_pdf && bool_or(p, "link", true) && opts.password.is_none() && opts.text_as == vectorcraft_pdf::TextAs::Text;
         if let Some(path) = src.path.filter(|_| linked) {
@@ -464,7 +464,7 @@ fn load_into(
             return Ok(Loaded { name, format, art: Art::Document(s, link.clone(), !crop), natural, warnings, link: Some(link), board: None });
         }
         // Embedded without `textAs`, `textAsDefault` decides the text of a PDF the reader opens that
-        // carries neither an editor's copy of its art nor a VectorCraft document
+        // carries neither an editor's copy of its art nor a StibniteVector document
         // ([`fileio::LoadOptions::text_as_for`]); the file read for that check is the one the page
         // is read from.
         let opened = (opts.text_as_default.is_some_and(|t| t != opts.text_as) && format.id == "pdf")
@@ -712,7 +712,7 @@ pub(crate) fn pdf_art(
     let (mut doc, warnings, alone) = read.map_err(|e| if matches!(e, EngineError::Cancelled) { e } else { bad(cmd, format!("{name}: {e}")) })?;
     // Linked images show their files, found from its folder. Its placed documents can place this
     // file again: one already being read further up, or past the most nested reads, keeps its links
-    // as stored, as a VectorCraft document's do.
+    // as stored, as a StibniteVector document's do.
     if alone
         && let Some(base) = base
         && let Some(_reading) = document::Reading::enter(bytes)

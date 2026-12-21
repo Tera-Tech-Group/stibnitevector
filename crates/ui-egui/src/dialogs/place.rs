@@ -5,7 +5,7 @@
 //! Fields: `files` (`[{path} | {name}]`), `link`, `template`, `replace`, `showImportOptions` (each
 //! PDF, DXF or text file asks for its import options before it is placed), and `__replace` (one file
 //! and one selected object: Replace applies), `__documents` and `__others` (documents that Link
-//! places as one locked object, VectorCraft, PDF, `.ai` and EPS files, are picked; other files are:
+//! places as one locked object, StibniteVector, PDF, `.ai` and EPS files, are picked; other files are:
 //! what Link's tooltip explains), `__info` (a line per
 //! file; on the desktop the lines are read off the UI thread and are empty until they are read,
 //! [`crate::place::fill_lines`]).
@@ -49,7 +49,7 @@ pub(crate) struct PlaceDialog {
     options: PlaceOptions,
     /// One file and one selected object: Replace applies.
     replace_enabled: bool,
-    /// Documents that Link places as one locked object (VectorCraft, PDF, `.ai` and EPS files) are
+    /// Documents that Link places as one locked object (StibniteVector, PDF, `.ai` and EPS files) are
     /// among the files.
     documents: bool,
     /// Other files are among them.

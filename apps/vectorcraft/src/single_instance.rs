@@ -1,5 +1,5 @@
 //! One app per user (#4892): a file opened from the file manager (double-click, Open With, a drop
-//! on the executable) while VectorCraft runs opens as a new document tab in the running app, which
+//! on the executable) while StibniteVector runs opens as a new document tab in the running app, which
 //! comes to the front, instead of in a second app.
 //!
 //! The running app (the primary) listens on a loopback port and records the port and two random

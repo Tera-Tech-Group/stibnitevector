@@ -4,7 +4,7 @@
 //! their Symbol Options; saved, it is a native `.vectorcraft` file, which File › Open also opens.
 //! The built-in libraries are generated here ([`BUILTIN`]); User Defined ones are the `.vectorcraft`
 //! files in the user library folder ([`Libraries`]), and Other Library… loads the symbols of any
-//! document VectorCraft opens. `symbol.addFromLibrary` copies symbols into the document;
+//! document StibniteVector opens. `symbol.addFromLibrary` copies symbols into the document;
 //! `symbol.saveLibrary` writes the document's.
 
 use std::collections::{HashMap, HashSet};

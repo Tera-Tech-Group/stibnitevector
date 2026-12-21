@@ -1,5 +1,5 @@
 //! Placing a Word document (`.docx`): its text set as area type with the character and paragraph
-//! formatting VectorCraft has, read as ECMA-376 Part 1 describes WordprocessingML
+//! formatting StibniteVector has, read as ECMA-376 Part 1 describes WordprocessingML
 //! (<https://ecma-international.org/publications-and-standards/standards/ecma-376/>), in its
 //! Transitional and Strict namespaces.
 //!
@@ -284,7 +284,7 @@ struct RunProps {
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 struct Chars {
     font: Option<usize>,
-    /// None: VectorCraft's default size.
+    /// None: StibniteVector's default size.
     half_points: Option<f64>,
     bold: bool,
     italic: bool,

@@ -1,16 +1,16 @@
 //! Agents in the open window: the CLI's side of the person's consent.
 //!
-//! While agents may use VectorCraft (“Let AI agents use this window” in Preferences › AI
+//! While agents may use StibniteVector (“Let AI agents use this window” in Preferences › AI
 //! Integrations, or with the suite's `AI-MCP` flag the launcher's *Settings › AI agents* switch
-//! naming VectorCraft; [`allowed_now`]), the desktop app serves its control channel on loopback and publishes where in its
+//! naming StibniteVector; [`allowed_now`]), the desktop app serves its control channel on loopback and publishes where in its
 //! settings folder (`craft::automation::agents::AgentLink`, `vectorcraft_ui_egui::agents`). Plain
 //! `vectorcraft-cli mcp` reads that file on every tool call ([`LiveBackend`], over the shared
 //! `craft::automation::agents::Live`), so an MCP client's configuration holds no port and no token,
 //! and the app may start, quit or move to another port while the client stays connected. Adding
-//! VectorCraft to MCP clients is the launcher's job (one entry for every Craft app); VectorCraft
+//! StibniteVector to MCP clients is the launcher's job (one entry for every Craft app); StibniteVector
 //! writes no client configuration.
 //!
-//! What is VectorCraft's here: its launcher id, its window client ([`Window`], which makes the app
+//! What is StibniteVector's here: its launcher id, its window client ([`Window`], which makes the app
 //! prove it holds the token before it proves it holds it too) and its headless session
 //! ([`Headless`] with the agent folders as automation roots).
 
@@ -33,9 +33,9 @@ use vectorcraft_engine::file_access::{Access, AutomationRoots};
 use crate::backend::Backend;
 use crate::headless::Headless;
 
-/// The id the ArtCraft Launcher's app list names VectorCraft by (its catalog id).
+/// The id the ArtCraft Launcher's app list names StibniteVector by (its catalog id).
 pub const LAUNCHER_APP_ID: &str = "stibnitevector";
-/// The app's name in messages and its default agent folder (`Documents/ArtCraft/Agents/VectorCraft`).
+/// The app's name in messages and its default agent folder (`Documents/Norite/Agents/StibniteVector`).
 pub const APP_NAME: &str = "StibniteVector";
 /// The desktop app's file name beside the CLI (without `.exe`).
 pub const APP_EXE: &str = "stibnitevector";
@@ -44,8 +44,8 @@ pub const FOLDERS_METHOD: &str = "agent.folders";
 /// What a tool that needs the window says in a session without one.
 pub const NEEDS_WINDOW: &str = "needs the open StibniteVector window: open StibniteVector, let agents use it (Let AI agents use this window in Preferences › AI Integrations, or with the suite's AI-MCP flag the Norite Launcher's Settings › AI agents switch) and run `stibnitevector-cli mcp` without --headless or automation roots";
 
-/// Whether the person lets agents use VectorCraft now: with the suite's `AI-MCP` flag, the
-/// launcher's switch; without it, VectorCraft's own consent, “Let AI agents use this window” in Preferences › AI
+/// Whether the person lets agents use StibniteVector now: with the suite's `AI-MCP` flag, the
+/// launcher's switch; without it, StibniteVector's own consent, “Let AI agents use this window” in Preferences › AI
 /// Integrations (`connect_agents`, as the window reads it). Allow Agent Control off still refuses
 /// them either way.
 pub fn allowed_now(connect_agents: bool) -> bool {
@@ -251,7 +251,7 @@ pub struct LiveConfig {
     /// Starts the app; `None` when this install can't.
     pub launch: Option<shared::LaunchFn>,
     pub launch_timeout: Duration,
-    /// Reads the agent settings and “Let AI agents use this window” (VectorCraft's own consent
+    /// Reads the agent settings and “Let AI agents use this window” (StibniteVector's own consent
     /// without the `AI-MCP` flag) saved in the settings folder, both from one read, so a save in
     /// between can't mix them; `None` reads the settings with `read_settings` and the consent as off.
     pub read_agents: Option<ReadAgents>,

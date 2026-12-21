@@ -76,18 +76,18 @@ fn too_many_elements() -> SvgError {
 }
 
 /// Most bytes of style values usvg may copy into the elements of an SVG and the SVG images it
-/// shows, all together: VectorCraft's own limit.
+/// shows, all together: StibniteVector's own limit.
 pub(crate) const MAX_COPIED_STYLES: u64 = 64 << 20;
 
 /// Most tests in the step part an SVG and the SVG images it shows may take, all together:
-/// VectorCraft's own limit. It counts each step to a parent or sibling, found or not (the
+/// StibniteVector's own limit. It counts each step to a parent or sibling, found or not (the
 /// `:first-child` lookup included), the tests of the elements stepped to, the tests past the first
 /// of each scan of attributes or a value on any element, and the import's own cascade's tests.
 pub(crate) const MAX_SELECTOR_TESTS: u64 = 50_000_000;
 
 /// Most tests of style sheet rules against the elements they are tested on, each rule against each
 /// element and copy as usvg tests them, an SVG and the SVG images it shows may take, all together:
-/// VectorCraft's own limit. They grow with the rules times the elements: 100,000 paths tested
+/// StibniteVector's own limit. They grow with the rules times the elements: 100,000 paths tested
 /// against 3,000 one-class rules take about 900,000,000.
 pub(crate) const MAX_RULE_TESTS: u64 = 1_000_000_000;
 

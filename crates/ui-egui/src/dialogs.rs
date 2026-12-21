@@ -126,6 +126,7 @@ pub mod recolor;
 pub mod recolor_preset;
 pub mod relink;
 pub mod rename_artboards;
+pub mod repeater_style;
 pub(crate) mod revolve;
 pub(crate) mod revolve_gizmo;
 pub(crate) mod revolve_lights;
@@ -198,7 +199,7 @@ pub(crate) use new_document::preset_name;
 pub use new_document::{create_without_dialog as new_document_without_dialog, open as open_new_document};
 pub use text_range_picker::open as open_color_picker;
 
-/// The words the window's shell shows its dialogs under: the rows of the open dialogs whose framework words VectorCraft
+/// The words the window's shell shows its dialogs under: the rows of the open dialogs whose framework words StibniteVector
 /// changes for now (`print::title_words`, `new_document::name_words`), or `None` when no such dialog is open.
 pub(crate) fn shell_words(app: &crate::VectorcraftApp) -> Option<craft::ui::runtime::env::WordRows> {
     [print::title_words(app), new_document::name_words(app)]

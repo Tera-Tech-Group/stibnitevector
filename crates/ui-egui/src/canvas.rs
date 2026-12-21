@@ -111,10 +111,7 @@ pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
     let ended = crate::panels::image_trace::refresh_ignore_sampler(app);
     app.ui.trace_pick_stale = (ended || app.ui.trace_pick_stale) && ui.input(|i| i.pointer.primary_pressed());
     end_released_trace_hold(app, ui.ctx());
-    // A document that opened, closed or became active since Home was chosen replaces it.
-    if app.ui.home.is_some_and(|k| k != crate::menus::home_key(app)) {
-        app.ui.home = None;
-    }
+    app.clear_stale_home();
     // Release the closed document's marks before drawing Home or the empty window.
     if app.session.active().is_none() {
         app.canvas.selection_marks = None;
@@ -574,7 +571,12 @@ fn show_body(
         }
         let view = app.view_info();
         let edited = app.session.tool_ime_target(view);
+        let focused = ui.ctx().memory(|m| m.focused());
         let editor = crate::type_editing::show(app, ui);
+        // The edit takes the keys of a pass whose focus stays on its editor (`menus::model::last_press`).
+        if editor.is_some_and(|id| craft::ui::runtime::focus::has(ui.ctx(), id)) && ui.ctx().memory(|m| m.focused()) == focused {
+            app.canvas.type_keys_at = Some(crate::menus::model::input_pass(ui.ctx()));
+        }
         if let Some(BodyTool { pass, advanced }) = tool {
             let (reply, overlays_at) = advanced.unwrap_or_else(|| tool_adapter::run(app, ui, pass));
             if let Some(view_info) = overlays_at {

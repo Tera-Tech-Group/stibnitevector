@@ -1,4 +1,4 @@
-//! The thumbnail extension's executable (`VectorCraftThumbnail.appex`): Finder's thumbnails of
+//! The thumbnail extension's executable (`StibniteVectorThumbnail.appex`): Finder's thumbnails of
 //! native files. A stub on systems other than macOS.
 #![forbid(unsafe_code)]
 

@@ -13,7 +13,7 @@ use vectorcraft_format::{FormatError, ReadCaps};
 pub const MAX_FILE: u64 = 512 << 20;
 /// Largest side of a thumbnail in pixels, whatever the caller asks for.
 pub const MAX_THUMBNAIL_SIDE: u32 = 2048;
-/// Largest side of an embedded preview this crate decodes (VectorCraft writes at most
+/// Largest side of an embedded preview this crate decodes (StibniteVector writes at most
 /// [`vectorcraft_format::PREVIEW_SIDE`]; other writers may differ).
 pub const MAX_EMBEDDED_SIDE: u32 = 4096;
 /// Allocation limit for PNG decoding and for converting decoded pixels to RGBA8.

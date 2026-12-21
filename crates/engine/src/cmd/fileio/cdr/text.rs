@@ -94,7 +94,7 @@ impl Builder {
 
     /// The character style of run `r` in text placed by `matrix`, whose mean scale is `scale`. A
     /// run that names no font takes the default type's font, and one that gives no size takes
-    /// 12 pt, VectorCraft's own default size; a size of 0 or less, not finite or past
+    /// 12 pt, StibniteVector's own default size; a size of 0 or less, not finite or past
     /// `vectorcraft_doc::MAX_COORD` takes 12 pt too. The style, whether its size was repaired and
     /// whether its outline was approximated are returned for text that is kept.
     fn char_style(&mut self, r: &cd::Run, matrix: &cd::Matrix, scale: f64) -> (CharStyle, bool, bool) {

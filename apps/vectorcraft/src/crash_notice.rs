@@ -1,5 +1,5 @@
 //! Crash log entries at the next launch. The panic hook (`logging`) appends each panic, with its
-//! backtrace, to `logs/crash-<days since 1970>.log` as an entry headed `=== VectorCraft <version>
+//! backtrace, to `logs/crash-<days since 1970>.log` as an entry headed `=== StibniteVector <version>
 //! (unix <seconds>)`. At launch the app reads the entries that no earlier launch reported
 //! ([`find_previous`]) and logs that there were some. Once its window is up it says so in the status
 //! bar and marks them reported ([`mark_reported`]). Help › Copy Troubleshooting Info copies them

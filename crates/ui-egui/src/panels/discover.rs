@@ -141,7 +141,7 @@ fn command_hits(app: &VectorcraftApp) -> Vec<(HelpEntry, Hit)> {
     let mut hits = Vec::new();
     for entry in menus::menu_entries(app) {
         let Some(id) = entry.command else { continue };
-        // The menu bar in the window has no VectorCraft menu; only the native macOS bar shows it.
+        // The menu bar in the window has no StibniteVector menu; only the native macOS bar shows it.
         if !cfg!(target_os = "macos") && entry.path.first().is_some_and(|title| title == "StibniteVector") {
             continue;
         }
@@ -416,22 +416,14 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
         }
     } else if let Some(index) = chosen {
         match app.run("help.discover.choose", json!({"index": index})) {
-            Ok(picked) => status_reason(app, &picked["location"]),
+            Ok(picked) => super::learn::locate::show_status_reason(app, &picked["location"]),
             Err(e) => app.status(e),
         }
     }
     if let Some(tool) = locate {
         match app.run("learn.locateTool", json!({"tool": tool})) {
-            Ok(located) => status_reason(app, &located),
+            Ok(located) => super::learn::locate::show_status_reason(app, &located),
             Err(e) => app.status(e),
         }
-    }
-}
-
-/// A `learn.locateTool` reply that could not mark its tool (`location: "unavailable"`) shows its
-/// `reason` in the status bar.
-fn status_reason(app: &mut VectorcraftApp, located: &Value) {
-    if let Some(reason) = located.get("reason").and_then(Value::as_str) {
-        app.status(reason);
     }
 }

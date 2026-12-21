@@ -14,7 +14,7 @@
 //! only when it differs from the box it started on, so a file with the starting box opens as it
 //! does without the dialog), `textAs` (`text` | `outlines`; it starts
 //! from the `pdfTextAs` preference for a PDF (`__pdf`; Editable for a `.ai` or `.ait` file and for a
-//! PDF that carries an editor's copy of its art or a VectorCraft document, known once the file is
+//! PDF that carries an editor's copy of its art or a StibniteVector document, known once the file is
 //! unlocked), or from the `textAs` a place gives (`__textAsGiven`), or, for a PDF, from the
 //! `textAsDefault` a place gives, and OK keeps a PDF's choice there only when it was
 //! picked in the dialog or set with `ui.dialog.set` (`__textAsPicked`); a linked place shows the
@@ -238,7 +238,7 @@ impl State {
         let opened = vectorcraft_pdf::open_pdf(&self.file.bytes, self.password().as_deref()).map_err(|e| e.to_string())?;
         self.locked = false;
         self.page_count = opened.page_count();
-        // Unlocked, a PDF that carries an editor's copy of its art or a VectorCraft document is told
+        // Unlocked, a PDF that carries an editor's copy of its art or a StibniteVector document is told
         // apart: the Import PDF Text As preference does not apply to it, so a choice the preference started
         // goes back to Editable.
         if self.pdf && fileio::carries_copy(&opened) {
@@ -527,7 +527,7 @@ fn pages_body(ui: &mut egui::Ui, s: &mut State, preview: Option<&(Revision, Arc<
         Stack::new().show(ui, |ui, _| {
             if let Some((revision, image)) = preview {
                 let image = || (**image).clone();
-                Picture::new(tl!("Page preview"), token, &image).revision(*revision).extent(PictureSize::Thumb(ThumbSize::Large)).show(ui);
+                Picture::new(tl!("Page preview"), token, image).revision(*revision).extent(PictureSize::Thumb(ThumbSize::Large)).show(ui);
             }
             let mut to = None;
             Row::new().show(ui, |ui, _| {
@@ -604,7 +604,7 @@ fn opening_crop(opened: Option<&vectorcraft_pdf::Opened>, editor_document: bool)
 
 /// Open `bytes` (or place them with the `file.place` params `place`) through the dialog when the
 /// file is a PDF (or `.ai`/`.ait`) with several pages or a password; false when there's nothing to
-/// ask (the caller goes on), including, when opening, a file that carries its VectorCraft document
+/// ask (the caller goes on), including, when opening, a file that carries its StibniteVector document
 /// and a `.ai`/`.ait` with its editing data.
 pub fn offer(app: &mut VectorcraftApp, name: &str, bytes: &[u8], path: Option<String>, place: Option<&Value>) -> bool {
     offer_with(app, name, bytes, path, place, false)
@@ -615,7 +615,7 @@ fn offer_with(app: &mut VectorcraftApp, name: &str, bytes: &[u8], path: Option<S
     let Some(format) = fileio::detect(name, bytes).map(|f| f.id).filter(|id| matches!(*id, "pdf" | "ai" | "ait")) else {
         return false;
     };
-    // A file carrying its VectorCraft document (a saved .ai, or a PDF saved with Preserve Editing)
+    // A file carrying its StibniteVector document (a saved .ai, or a PDF saved with Preserve Editing)
     // opens as that document, every artboard and layer: there are no pages to pick. So does a .ai
     // or .ait with its editing data, which holds them all (#6135); a PDF with editing data still
     // asks, as its pages are what it is. Placing still asks, since a place takes one page.
@@ -626,7 +626,7 @@ fn offer_with(app: &mut VectorcraftApp, name: &str, bytes: &[u8], path: Option<S
     }
     let crop = if place.is_none() { opening_crop(opened.as_ref().ok(), format != "pdf") } else { CropTo::default() };
     // The Import PDF Text As preference is for PDFs that carry neither an editor's copy of their art nor a
-    // VectorCraft document: a `.ai` or `.ait` file, and such a PDF, start from Editable, as they open
+    // StibniteVector document: a `.ai` or `.ait` file, and such a PDF, start from Editable, as they open
     // or are placed without the dialog. An encrypted file is told apart once it is unlocked
     // ([`State::unlock`]).
     let pdf = format == "pdf" && !opened.as_ref().is_ok_and(fileio::carries_copy);
@@ -745,7 +745,7 @@ pub(crate) fn preferred_text_as(app: &VectorcraftApp) -> TextAs {
 /// The `document.open` options `p` with the `pdfTextAs` preference as their `textAsDefault` when it
 /// is Outlines and `p` gives neither `textAs` nor `textAsDefault`. `document.open` decides as it
 /// reads the file whether it applies ([`fileio::LoadOptions::text_as_for`]): a PDF without an
-/// editor's copy of its art or a VectorCraft document whose pages don't open as links. Options that
+/// editor's copy of its art or a StibniteVector document whose pages don't open as links. Options that
 /// aren't an object are left for `document.open` to refuse.
 pub(crate) fn with_preferred_text_as(app: &VectorcraftApp, mut p: Value) -> Value {
     let options = p.is_object() || p.is_null();
@@ -762,7 +762,7 @@ pub(crate) fn with_preferred_text_as(app: &VectorcraftApp, mut p: Value) -> Valu
 /// The `file.place` params `p`, placed by the user or as a command, get the `pdfTextAs` preference
 /// as their `textAsDefault` when it is Outlines and they give neither `textAs` nor `textAsDefault`.
 /// `file.place` decides as it reads the file whether it applies: a PDF (by its content) placed
-/// embedded that carries no editor's copy of its art or VectorCraft document. A linked page shows
+/// embedded that carries no editor's copy of its art or StibniteVector document. A linked page shows
 /// the file's own text and stays linked.
 pub(crate) fn place_with_preferred_text_as(app: &VectorcraftApp, p: &mut Value) {
     if gives_text_choice(p) || preferred_text_as(app) == TextAs::Text {

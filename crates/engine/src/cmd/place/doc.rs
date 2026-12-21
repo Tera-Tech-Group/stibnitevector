@@ -1,5 +1,5 @@
 //! Placing a Word 97-2003 document (`.doc`): its main text set as area type with the character and
-//! paragraph formatting VectorCraft has, read as \[MS-DOC\] describes the Word Binary File Format
+//! paragraph formatting StibniteVector has, read as \[MS-DOC\] describes the Word Binary File Format
 //! (<https://learn.microsoft.com/en-us/openspecs/office_file_formats/ms-doc/262caa01-60a5-479e-b710-1e966936a524>)
 //! from the compound file \[MS-CFB\] describes
 //! (<https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-cfb/53989ce4-7b05-4f8d-829b-d08d6148375b>).

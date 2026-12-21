@@ -43,7 +43,7 @@ pub fn control_token() -> Result<String, String> {
 /// Opens and signs in one control connection; [`ControlClient::connect`] outside tests.
 pub(crate) type Connect = fn(SocketAddr, &str) -> Result<ControlClient, ConnectError>;
 
-/// A running VectorCraft app, reached through its loopback control port.
+/// A running StibniteVector app, reached through its loopback control port.
 pub struct Remote {
     addr: String,
     sock: SocketAddr,
