@@ -1162,7 +1162,7 @@ pub(crate) fn restart_with(
 ) -> std::io::Result<()> {
     log::logger().flush();
     let mut c = std::process::Command::new(std::env::current_exe()?);
-    // The new app moves this run's log to `stibnitevector.1.log` (`docs/development.md`).
+    // The new app moves this run's log to `vectorcraft.1.log` (`docs/development.md`).
     if let Some(logger) = logger {
         crate::logging::hand_over_from(logger);
     }

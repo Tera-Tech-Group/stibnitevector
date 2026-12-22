@@ -1,7 +1,7 @@
 //! Agents in the open window: while the person lets agents use StibniteVector, the window serves its
 //! control channel to agents on loopback. Without the suite's `AI-MCP` flag that is StibniteVector's
 //! own consent, “Let AI agents use this window” in Preferences › AI Integrations ([`CONNECT_AGENTS`]); with the flag,
-//! the ArtCraft Launcher's *Settings › AI agents* switch naming StibniteVector. Allow Agent Control off
+//! the Norite Launcher's *Settings › AI agents* switch naming StibniteVector. Allow Agent Control off
 //! refuses agents either way.
 //!
 //! The switch, the control server, its token and the connection file `vectorcraft-cli mcp` finds
@@ -23,7 +23,7 @@ use vectorcraft_engine::file_access::{self, Access, AutomationRoots};
 
 use crate::VectorcraftApp;
 
-/// The id the ArtCraft Launcher's app list names StibniteVector by (its catalog id).
+/// The id the Norite Launcher's app list names StibniteVector by (its catalog id).
 pub const LAUNCHER_APP_ID: &str = "stibnitevector";
 /// The app's name in messages and its default agent folder (`Documents/Norite/Agents/StibniteVector`).
 pub const APP_NAME: &str = "StibniteVector";

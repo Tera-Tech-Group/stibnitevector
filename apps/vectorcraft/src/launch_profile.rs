@@ -1,6 +1,6 @@
 //! Nightly-v1 bootstrap backed by [`craft_nightly`]. Selected before logging, updates, fonts or
 //! saved state. Stable launches retain their original arguments and directory policy; direct
-//! nightly launches self-isolate into [`craft_nightly::canonical_profile_root`], while ArtCraft
+//! nightly launches self-isolate into [`craft_nightly::canonical_profile_root`], while Norite
 //! Launcher can supply `--launch-profile nightly-v1 --profile-root <abs> -- [args…]`.
 
 use std::ffi::OsString;

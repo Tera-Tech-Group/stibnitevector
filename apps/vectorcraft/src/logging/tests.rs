@@ -150,7 +150,7 @@ fn rotation_keeps_the_previous_logs_and_starts_an_empty_file() {
         std::fs::write(&path, format!("run {run}")).expect("write");
     }
     assert_eq!(read(&dir.join("vectorcraft.log")), "run 4");
-    assert_eq!(read(&dir.join("stibnitevector.1.log")), "run 3");
+    assert_eq!(read(&dir.join("vectorcraft.1.log")), "run 3");
     assert_eq!(read(&dir.join("vectorcraft.2.log")), "run 2");
     assert!(!dir.join("vectorcraft.3.log").exists(), "only {KEEP} old logs are kept");
     let _ = std::fs::remove_dir_all(&dir);
@@ -251,11 +251,11 @@ fn the_logger_filters_records_and_writes_them_to_the_attached_file() {
     drop(logger);
     let next = AppLogger::new(NAMES, Filter::parse("info"), false);
     assert_eq!(next.attach_dir(&dir).expect("attach again"), dir.join("vectorcraft.log"));
-    assert_eq!(read(&dir.join("stibnitevector.1.log")), text);
+    assert_eq!(read(&dir.join("vectorcraft.1.log")), text);
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// After a graphics fallback restart, the run that failed keeps its log as `stibnitevector.1.log`
+/// After a graphics fallback restart, the run that failed keeps its log as `vectorcraft.1.log`
 /// (`docs/development.md`), even while it still runs beside the new one (Windows).
 #[cfg(feature = "wgpu")]
 #[test]
@@ -272,7 +272,7 @@ fn a_restart_moves_the_failed_runs_log_to_the_first_previous_log() {
         Ok(())
     });
     assert!(started.is_ok(), "{started:?}");
-    let previous = read(&dir.join("stibnitevector.1.log"));
+    let previous = read(&dir.join("vectorcraft.1.log"));
     assert!(previous.contains("vectorcraft::gpu: the window failed"), "{previous}");
     drop((failed, next));
     let _ = std::fs::remove_dir_all(&dir);
@@ -290,7 +290,7 @@ fn a_failed_restart_keeps_the_live_log() {
     assert!(started.is_err());
     let next = AppLogger::new(NAMES, Filter::parse("info"), false);
     assert_eq!(next.attach_dir(&dir).expect("attach again"), dir.join(format!("vectorcraft-{}.log", std::process::id())));
-    assert!(!dir.join("stibnitevector.1.log").exists(), "the live log stays in place");
+    assert!(!dir.join("vectorcraft.1.log").exists(), "the live log stays in place");
     drop((failed, next));
     let _ = std::fs::remove_dir_all(&dir);
 }

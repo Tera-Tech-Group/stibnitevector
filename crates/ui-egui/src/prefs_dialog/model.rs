@@ -135,7 +135,7 @@ fn remove_option_changes(value: &mut Value, changes: &Value) {
 pub(super) const AGENTS_KEY: &str = "integrations";
 
 /// Preferences › AI Integrations: the framework's Agents page over the agent settings in the draft. With the suite's
-/// `AI-MCP` flag the ArtCraft Launcher's switch decides and the page shows the link, the folders and the closed-app
+/// `AI-MCP` flag the Norite Launcher's switch decides and the page shows the link, the folders and the closed-app
 /// choice. Without it, Let AI agents use this window ([`crate::agents::CONNECT_AGENTS`], StibniteVector's own consent)
 /// comes first, under a line that says what it does, then the page's Allow Agent Control (a veto either way) and
 /// Control Port. A pass driven by the agent link or the control channel (a simulated click or key) changes none of

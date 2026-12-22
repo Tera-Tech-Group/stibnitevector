@@ -63,7 +63,7 @@ fn the_extensions_are_the_globs_of_the_document_and_template_types() {
     let mut in_type = false;
     for line in MIME.lines().map(str::trim) {
         if let Some(rest) = line.strip_prefix("<mime-type type=\"") {
-            in_type = matches!(rest.split('"').next(), Some("application/x-vectorcraft" | "application/x-vectorcraft-template"));
+            in_type = matches!(rest.split('"').next(), Some("application/x-stibnitevector" | "application/x-stibnitevector-template"));
         } else if in_type && let Some(rest) = line.strip_prefix("<glob pattern=\"*") {
             globs.push(rest.split('"').next().unwrap().to_owned());
         }

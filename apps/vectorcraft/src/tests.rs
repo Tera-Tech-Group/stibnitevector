@@ -956,7 +956,7 @@ fn saved_titlebar_layout_survives_focus_and_follows_desktop_without_an_override(
     }
 }
 
-/// The main window's install spec hands each link the app opens to the link opener once: Help › Discord reaches it,
+/// The main window's install spec hands each link the app opens to the link opener once: Help › StibniteVector web page reaches it,
 /// and the window integration does not get the same request as well.
 #[test]
 fn help_links_open_through_the_main_windows_link_opener() {
@@ -971,7 +971,7 @@ fn help_links_open_through_the_main_windows_link_opener() {
     let mut app = VectorcraftApp::new(Session::new(), Services::default());
     frames.idle(2, |ui| app.tick(ui.ctx()));
 
-    app.open_link("help.discord");
+    app.open_link("help.appPage");
     frames.idle(2, |ui| app.tick(ui.ctx()));
     assert_eq!(*opened.lock().unwrap(), ["https://norite.studio/stibnitevector"], "the opener gets the link once");
     assert!(frames.opened().is_empty(), "the integration is not asked to open it too");

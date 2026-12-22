@@ -33,7 +33,7 @@ use vectorcraft_engine::file_access::{Access, AutomationRoots};
 use crate::backend::Backend;
 use crate::headless::Headless;
 
-/// The id the ArtCraft Launcher's app list names StibniteVector by (its catalog id).
+/// The id the Norite Launcher's app list names StibniteVector by (its catalog id).
 pub const LAUNCHER_APP_ID: &str = "stibnitevector";
 /// The app's name in messages and its default agent folder (`Documents/Norite/Agents/StibniteVector`).
 pub const APP_NAME: &str = "StibniteVector";
