@@ -37,7 +37,7 @@ pub mod palette {
     /// Hairlines and borders on light grounds (`#D9D3C7`).
     pub const RULE: Rgba = Rgba::rgb(0xD9, 0xD3, 0xC7);
     /// StibniteVector badge (`#4B4F58`).
-    pub const STIBNITE_BADGE: Rgba = Rgba::rgb(0x4B, 0x4F, 0x58);
+    pub const STIBNITE_BADGE: Rgba = Rgba::rgb(super::ACCENT_RGB[0], super::ACCENT_RGB[1], super::ACCENT_RGB[2]);
     /// StibniteVector tint for type on dark grounds (`#A9B4C4`).
     pub const STIBNITE_TINT: Rgba = Rgba::rgb(0xA9, 0xB4, 0xC4);
 }
