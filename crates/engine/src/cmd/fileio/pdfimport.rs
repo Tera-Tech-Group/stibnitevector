@@ -35,7 +35,7 @@ pub struct LoadOptions {
     /// What a PDF's text becomes.
     pub text_as: TextAs,
     /// What a PDF's text becomes when the params give no `textAs` (`textAsDefault`): it applies to a
-    /// PDF the reader opens that carries neither an editor's copy of its art nor a VectorCraft
+    /// PDF the reader opens that carries neither an editor's copy of its art nor a StibniteVector
     /// document and whose pages don't open as links ([`Self::text_as_for`]).
     pub text_as_default: Option<TextAs>,
     /// A PDF's optional content groups become layers (else one layer per page, without the art
@@ -66,7 +66,7 @@ pub struct LoadOptions {
     /// The encoding names in a `.ai` or EPS's editing data are read in when they aren't UTF-8
     /// (`legacyNameEncoding`).
     pub legacy_names: vectorcraft_eps::NameEncoding,
-    /// A PDF or `.ai` saved with Preserve Editing opens from the VectorCraft document it carries;
+    /// A PDF or `.ai` saved with Preserve Editing opens from the StibniteVector document it carries;
     /// off, it opens as another app would open it, from the editing copy of its art or its pages.
     pub native: bool,
     /// Each page of a PDF opens as a placed document linked to that page of its file, on an
@@ -206,7 +206,7 @@ impl LoadOptions {
             trust_editing_data,
             embedded_fonts,
             legacy_names,
-            // The command's opt-out also skips the embedded VectorCraft document.
+            // The command's opt-out also skips the embedded StibniteVector document.
             native: editing_data,
             link_pages,
             path: None,
@@ -215,7 +215,7 @@ impl LoadOptions {
 
     /// What the text of a file of format `format` (a [`super::Format`] id) becomes: `textAs`, or,
     /// when the params gave none, `textAsDefault` for a PDF that carries neither an editor's copy of
-    /// its art nor a VectorCraft document (`editor_copy`: Outlines would open it from its PDF content
+    /// its art nor a StibniteVector document (`editor_copy`: Outlines would open it from its PDF content
     /// instead) and whose pages don't open as links (a linked page shows the file's own text). A `.ai`
     /// or `.ait` file reads `textAs` only.
     pub fn text_as_for(&self, format: &str, editor_copy: bool) -> TextAs {
@@ -226,7 +226,7 @@ impl LoadOptions {
     }
 
     /// Does the document read only part of the file, or read it differently (a page range, another
-    /// box, a password, without its hidden layers, without the VectorCraft document it carries, its
+    /// box, a password, without its hidden layers, without the StibniteVector document it carries, its
     /// pages linked)? Writing it back would lose the rest, so Save doesn't (it asks for a name).
     pub fn is_partial(&self) -> bool {
         self.pages.is_some()
@@ -240,7 +240,7 @@ impl LoadOptions {
 
     /// The PDF import options: `pages` resolved against the file's page count. A PDF or PDF-compatible
     /// `.ai` with Illustrator private data opens on its trim boxes by default, with the bleed
-    /// around them. A PDF with the VectorCraft attachment and PDF-form editing data uses
+    /// around them. A PDF with the StibniteVector attachment and PDF-form editing data uses
     /// its crop box, as does an explicit crop-box request.
     fn import_options(&self, opened: &vectorcraft_pdf::Opened, editor_document: bool) -> Result<ImportOptions> {
         let pages = match &self.pages {
@@ -274,7 +274,7 @@ impl LoadOptions {
     }
 }
 
-/// Does the PDF `opened` carry an editor's copy of its art or a VectorCraft document? Its text then
+/// Does the PDF `opened` carry an editor's copy of its art or a StibniteVector document? Its text then
 /// follows `textAs` only, not `textAsDefault` ([`LoadOptions::text_as_for`]).
 pub fn carries_copy(opened: &vectorcraft_pdf::Opened) -> bool {
     opened.has_illustrator_data() || opened.has_editing_file()

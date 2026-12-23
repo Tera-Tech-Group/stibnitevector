@@ -3,7 +3,7 @@
 //! resources their art uses (patterns, symbols, swatches, graphic styles, images); saved, it is a
 //! native `.vectorcraft` file, which File › Open also opens. The built-in libraries are generated
 //! here ([`BUILTIN`]); User Defined ones are the `.vectorcraft` files in the user library folder
-//! ([`Libraries`]), and Other Library… loads the brushes of any document VectorCraft opens.
+//! ([`Libraries`]), and Other Library… loads the brushes of any document StibniteVector opens.
 //! `brush.addFromLibrary` copies brushes into the document; `brush.saveLibrary` writes the
 //! document's.
 

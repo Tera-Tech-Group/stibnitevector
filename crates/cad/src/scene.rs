@@ -32,7 +32,7 @@ const NO_IMAGES: &str = "DXF R12 has no images: placed images are left out";
 const NO_UNITS: &str = "DXF before 2000 records no drawing unit: an app that opens the file reads its numbers in the unit it assumes (StibniteVector assumes millimeters)";
 
 /// The warning for a 1:1 drawing in `unit`, which has no `$INSUNITS` code: the file is unitless,
-/// and VectorCraft reads it in millimeters when it reads as `metric`, else in inches.
+/// and StibniteVector reads it in millimeters when it reads as `metric`, else in inches.
 fn no_unit_code(unit: Unit, metric: bool) -> String {
     let name = match unit {
         Unit::Q | Unit::Ha => unit.label().to_string(),
@@ -94,7 +94,7 @@ impl Sub {
     }
 }
 
-/// A subpath close enough to a circle to preserve as a native DXF CIRCLE/ARC. VectorCraft's
+/// A subpath close enough to a circle to preserve as a native DXF CIRCLE/ARC. StibniteVector's
 /// ellipse helper uses the standard four-cubic circle approximation, so recognition needs a small
 /// relative tolerance rather than exact control-point tests.
 struct CircularSub {

@@ -3,7 +3,7 @@
 //! on the first of them, to replace it) and Close. Neither brings the dialog back for that open.
 //! Search Fonts Folder (the `Fonts` folder next to the document, as File › Package writes it) and
 //! Find in Folder… look for their files (`text.findFontFiles`, on separate threads), and Add Fonts
-//! copies the files the user chooses into VectorCraft's own Fonts folder (`text.addFontFiles`).
+//! copies the files the user chooses into StibniteVector's own Fonts folder (`text.addFontFiles`).
 //! Type › Find Font's Find in Folder… opens it too (`ui.findFontsInFolder`), and so does
 //! `ui.missingFontsDialog`.
 //!
@@ -642,7 +642,7 @@ fn find_fonts(app: &mut VectorcraftApp, uid: u64) -> Result<(), String> {
     Ok(())
 }
 
-/// Add Fonts: copy the chosen files into VectorCraft's Fonts folder.
+/// Add Fonts: copy the chosen files into StibniteVector's Fonts folder.
 fn add_fonts(app: &mut VectorcraftApp, chosen: &[Value]) -> Result<Value, String> {
     if chosen.is_empty() {
         return Err("choose the font files to add".into());

@@ -16,7 +16,7 @@ const C: &str = "effect.expandAsWireframes";
 /// The name of the undo step.
 const LABEL: &str = "Expand as Wireframes";
 
-/// The weight of a wireframe edge's stroke, in points (VectorCraft's own).
+/// The weight of a wireframe edge's stroke, in points (StibniteVector's own).
 pub const WIRE_WEIGHT: f64 = 0.5;
 
 pub fn specs() -> Vec<CommandSpec> {

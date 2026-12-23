@@ -283,7 +283,7 @@ mod tests {
             c("vectorcraft-doc", &[("vectorcraft-geom", Normal, true)]),
             c("vectorcraft-engine", &[("vectorcraft-doc", Normal, true), ("vectorcraft-testkit", Dev, true)]),
             c("vectorcraft-ui-egui", &[("vectorcraft-engine", Normal, true), ("egui", Normal, false)]),
-            c("stibnitevector-cli", &[("vectorcraft-ui-egui", Normal, true)]),
+            c("vectorcraft-cli", &[("vectorcraft-ui-egui", Normal, true)]),
         ];
         assert!(check(&g).is_empty(), "{:?}", check(&g));
     }

@@ -118,9 +118,9 @@ fn plain_mcp_reaches_the_window_while_agents_are_allowed() {
     assert_eq!(folders["write_folder"], folders["read_folder"]);
 }
 
-// Without the `AI-MCP` flag, VectorCraft's own consent decides, read from the settings folder on each
+// Without the `AI-MCP` flag, StibniteVector's own consent decides, read from the settings folder on each
 // call: with it off and the app closed, plain `mcp` runs headless as before; with it on, the
-// closed-app choice applies (an error asking to open VectorCraft here). The open window is found
+// closed-app choice applies (an error asking to open StibniteVector here). The open window is found
 // through its connection file either way: the app only publishes one while agents may use it.
 #[test]
 fn without_the_flag_connect_agents_decides_what_plain_mcp_does() {

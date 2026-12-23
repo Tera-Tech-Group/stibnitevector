@@ -10,7 +10,7 @@
 //! (PG and FR end one) has an artboard: the bounds of what its art paints, its strokes included.
 //! The artboards stand in a row from left to right.
 //!
-//! VectorCraft's own rules where the device decides: before the first SP the pen is pen 1 (a
+//! StibniteVector's own rules where the device decides: before the first SP the pen is pen 1 (a
 //! device draws nothing until SP), and the hard-clip limits are 11 × 8.5 in from the origin, so
 //! P2 lies there when the file sets no scaling points. SP0 draws nothing. A page advance with no
 //! art since the last one starts no page, and pages past the 1,000th go on the last artboard.
@@ -48,7 +48,7 @@ use plot::Plot;
 const PT_PER_PLU: f64 = 72.0 / 1016.0;
 /// The weight of a zero-width pen (one device dot), in points.
 const THINNEST: f64 = 0.25;
-/// The most artboards a plot's pages make (VectorCraft's own limit): the art of later pages goes
+/// The most artboards a plot's pages make (StibniteVector's own limit): the art of later pages goes
 /// on the last one.
 const MAX_PAGES: usize = 1000;
 

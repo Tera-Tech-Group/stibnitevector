@@ -173,7 +173,7 @@ fn entries_from_several_days_come_oldest_first_and_other_files_are_not_read() {
     write(dir.path(), now - 2 * DAY, &entry(now - 2 * DAY, "first"));
     write(dir.path(), now + 5, &entry(now + 5, "second"));
     std::fs::write(dir.path().join("crash-x.log"), entry(now - 3, "not a crash log")).unwrap();
-    std::fs::write(dir.path().join("stibnitevector.log"), entry(now - 2, "the log")).unwrap();
+    std::fs::write(dir.path().join("vectorcraft.log"), entry(now - 2, "the log")).unwrap();
     let text = entries_since(dir.path(), at(0, 0)).unwrap();
     assert_eq!(text, entry(now - 2 * DAY, "first") + &entry(now + 5, "second"));
 }

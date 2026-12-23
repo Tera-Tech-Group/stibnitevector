@@ -16,15 +16,15 @@ use super::{
 /// The spread (points) of the Gaussian the Smooth tool smooths a path along its length with before
 /// refitting it, at the default Smoothness ([`SMOOTH_SMOOTHNESS`]) and a Fidelity of
 /// [`SPREAD_FIDELITY`], as a share of the tool's reach: a third, so each point is averaged with the
-/// stretch of path within the reach on either side of it ([`smooth_spread`]). VectorCraft's own value.
+/// stretch of path within the reach on either side of it ([`smooth_spread`]). StibniteVector's own value.
 const SMOOTH_SPREAD: f64 = 1.0 / 3.0;
 
 /// The Fidelity that smooths with a spread of [`SMOOTH_SPREAD`], as a share of the tool's reach: 2.5 px
-/// with the tool's reach of 12 px. VectorCraft's own value.
+/// with the tool's reach of 12 px. StibniteVector's own value.
 const SPREAD_FIDELITY: f64 = 2.5 / 12.0;
 
 /// How many times [`SPREAD_FIDELITY`] the Fidelity is when the spread stops growing: 20 px with the
-/// tool's reach of 12 px, the smooth end of the Fidelity slider. VectorCraft's own value.
+/// tool's reach of 12 px, the smooth end of the Fidelity slider. StibniteVector's own value.
 const SPREAD_FIDELITY_MAX: f64 = 8.0;
 
 /// The spread (points) `path.smoothRegion` smooths a path with before refitting it, for a reach of
@@ -39,7 +39,7 @@ fn smooth_spread(radius: f64, tol: f64, smoothness: f64) -> f64 {
 }
 
 /// How many times the Fidelity the refit of a stretch with few anchors may run from the smoothed path,
-/// tried in order after the Fidelity itself ([`Refit::tries`]). VectorCraft's own value.
+/// tried in order after the Fidelity itself ([`Refit::tries`]). StibniteVector's own value.
 const WIDER_TRIES: [f64; 2] = [2.0, 4.0];
 
 /// How one Smooth drag refits the path under it.
@@ -73,13 +73,13 @@ impl Refit {
     }
 }
 
-/// The Smoothness (percent) `path.smoothRegion` smooths with when the drag leaves it out. VectorCraft's
+/// The Smoothness (percent) `path.smoothRegion` smooths with when the drag leaves it out. StibniteVector's
 /// own value.
 const SMOOTH_SMOOTHNESS: f64 = 50.0;
 
 /// The degrees by which a path must turn at an anchor, and over the tool's reach and twice its reach
 /// on either side of it, for the Smooth tool to keep the anchor as a corner ([`smooth_corners`]): a
-/// turn of more than 57.5°, an angle inside the corner of less than 122.5°. VectorCraft's own value,
+/// turn of more than 57.5°, an angle inside the corner of less than 122.5°. StibniteVector's own value,
 /// the same on every drag and at any Fidelity.
 const SMOOTH_CORNER_DEG: f64 = 57.5;
 
@@ -341,16 +341,16 @@ fn sorted_keys(keys: &[Option<usize>]) -> Vec<(usize, usize)> {
 }
 
 /// The least a refit must lessen how far a stretch turns (radians, with each turn at an anchor counted
-/// twice, as [`roughness`] measures it) to count as straightening out a turn. VectorCraft's own value.
+/// twice, as [`roughness`] measures it) to count as straightening out a turn. StibniteVector's own value.
 const LEAST_TURN: f64 = 0.05;
 
 /// The least share of a stretch's bending ([`roughness`]) a refit within the Fidelity must take away to
-/// count as smoothing a stretch that keeps its turns. VectorCraft's own value.
+/// count as smoothing a stretch that keeps its turns. StibniteVector's own value.
 const LEAST_BEND: f64 = 0.01;
 
 /// The degrees a path must turn by at an anchor for a refit wider than the Fidelity to round it
 /// ([`Refit::tries`]). A path smoothed before has no such anchor, so drags repeated over one place do not
-/// drift from it. VectorCraft's own value.
+/// drift from it. StibniteVector's own value.
 const WIDE_CORNER_DEG: f64 = 10.0;
 
 /// Whether the path `anchors` (closed when `closed`) turns by more than [`WIDE_CORNER_DEG`] at an anchor
@@ -367,7 +367,7 @@ fn has_wide_corner(anchors: &[Anchor], closed: bool, radius: f64) -> bool {
 }
 
 /// How many times the tool's reach the radius of the tightest bend of a segment must be under for a drag
-/// over the segment's middle alone to add anchors to smooth it ([`refit_part`]). VectorCraft's own value.
+/// over the segment's middle alone to add anchors to smooth it ([`refit_part`]). StibniteVector's own value.
 const TIGHT_BEND: f64 = 4.0;
 
 /// Pieces [`bends_tightly`] looks at each segment at the ends of.
@@ -389,7 +389,7 @@ fn bends_tightly(anchors: &[Anchor], radius: f64) -> bool {
 /// between its ends before the drag. A refit with more is used only where it turns or bends less and
 /// either the part had one anchor there, a corner turning by more than [`WIDE_CORNER_DEG`], and the
 /// refit is one curve, or the part is the middle of a segment the drag split at both ends that bends
-/// tighter than [`TIGHT_BEND`] times the reach and the refit is no more than two curves (VectorCraft's
+/// tighter than [`TIGHT_BEND`] times the reach and the refit is no more than two curves (StibniteVector's
 /// own rule). So a drag over several anchors leaves no more of
 /// them than it found, one over a lone corner can still round it between two new anchors, one over the
 /// middle of a segment can smooth a bump or a cusp there, and drags repeated over a curve already
@@ -944,7 +944,7 @@ fn mark_reached_with_keys(
 /// `sp` with the anchors in the drag's reach smoothed and refitted, `None` when none are in reach.
 /// A closed path whose first anchor is in reach starts at the point of the refitted path nearest
 /// that anchor's place, or at its anchor nearest there when that point would add one ([`start_within`];
-/// VectorCraft's own rule). `search` is each curved segment's share of the
+/// StibniteVector's own rule). `search` is each curved segment's share of the
 /// drag's search and the pieces the drag has left ([`mark_reached`]).
 #[cfg(test)]
 fn smooth_subpath(sp: &SubPath, reach: &DragReach, search: (usize, &mut usize), refit: Refit) -> Option<SubPath> {
@@ -1117,7 +1117,7 @@ enum Reach {
 }
 
 /// Share of the tool's reach that the part of a segment in reach must be longer than for
-/// [`split_at_reach`] to split the segment. VectorCraft's own value.
+/// [`split_at_reach`] to split the segment. StibniteVector's own value.
 const REACH_SLIVER: f64 = 1.0 / 64.0;
 
 /// The segment `c`, which ends in the drag's reach (`near`, `radius` points) and starts outside it,
@@ -1381,7 +1381,7 @@ fn roughness(sp: &SubPath, step: f64) -> Option<(f64, f64)> {
 }
 
 /// Whether the Smooth tool keeps `new`, the subpath `old` smoothed with the reach `radius`
-/// (VectorCraft's own rule). Both are measured with [`roughness`] at one spacing, an eighth of the
+/// (StibniteVector's own rule). Both are measured with [`roughness`] at one spacing, an eighth of the
 /// reach or 1/512 of the diagonal of `old`'s control points, whichever is smaller. `new` must turn
 /// no more than a thousandth more than `old` (counting a turn of less than 1 radian as 1), and it
 /// must have fewer anchors, turn less, or bend more than a ten-thousandth less. A result that would

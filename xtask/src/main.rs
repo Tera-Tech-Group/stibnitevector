@@ -867,7 +867,7 @@ fn run_steps(steps: &[Step]) -> Result<(), String> {
 fn font_folder_tests_commands() -> [(Command, String); 3] {
     let tests: [&[&str]; 3] = [
         &["test", "-p", "vectorcraft-text", "--lib"],
-        &["test", "-p", "stibnitevector-cli", "--test", "it", "cli::a_missing_font_folder_is_reported"],
+        &["test", "-p", "vectorcraft-cli", "--test", "it", "cli::a_missing_font_folder_is_reported"],
         &["test", "-p", "vectorcraft-pdf", "--lib", "tests::realtext::japanese_and_arabic_type_is_written_in_the_craft_fonts_faces"],
     ];
     tests.map(|args| {
@@ -1187,7 +1187,7 @@ mod tests {
 
     /// Creates a workspace of path-only crates and returns it with its `cargo metadata`.
     /// The binary-only `app` depends on `lib`, and both depend on `shared`. Only `app` enables
-    /// `shared`'s `extra` feature, as VectorCraft's apps do for the crates they share with the libraries.
+    /// `shared`'s `extra` feature, as StibniteVector's apps do for the crates they share with the libraries.
     /// Only the `cdylib` crate `plugin` enables `shared`'s `plug` feature. Omitting either `app` or
     /// `plugin` from the doctest command changes `shared`'s features and forces a rebuild.
     fn doctest_workspace() -> (tempfile::TempDir, serde_json::Value) {
@@ -1322,8 +1322,8 @@ mod tests {
         assert!(!checks.contains(&"no-bundled-fonts-tests"), "{checks:?}");
         assert!(!checks.contains(&"font-folder-tests"), "{checks:?}");
         let workflow = include_str!("../../.github/workflows/ci.yml");
-        assert!(workflow.lines().any(|line| line.trim() == "after-archive-command: cargo xtask ci after-archive"), "ci.yml's after-archive-command");
-        assert!(workflow.lines().any(|line| line.trim() == "lint-command: cargo xtask ci checks"), "ci.yml's lint-command");
+        // This fork's CI runs the whole gate in one job, not the shared gate's after-archive/lint split.
+        assert!(workflow.lines().any(|line| line.trim() == "run: cargo xtask ci"), "ci.yml's cargo xtask ci");
     }
 
     #[test]
@@ -1331,7 +1331,7 @@ mod tests {
         let [(text, _), (cli, _), (pdf, _)] = font_folder_tests_commands();
         assert_eq!(text.get_args().collect::<Vec<_>>(), ["test", "-p", "vectorcraft-text", "--lib"]);
         let cli_args = cli.get_args().collect::<Vec<_>>();
-        assert_eq!(cli_args, ["test", "-p", "stibnitevector-cli", "--test", "it", "cli::a_missing_font_folder_is_reported"]);
+        assert_eq!(cli_args, ["test", "-p", "vectorcraft-cli", "--test", "it", "cli::a_missing_font_folder_is_reported"]);
         let pdf_args = pdf.get_args().collect::<Vec<_>>();
         assert_eq!(
             pdf_args,

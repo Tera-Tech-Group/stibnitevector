@@ -304,7 +304,7 @@ fn save_as_takes_on_path_format_and_options() {
     let _ = std::fs::remove_dir_all(d);
 }
 
-/// #4523: a new document's VectorCraft Options start as the last native save used them (not its
+/// #4523: a new document's StibniteVector Options start as the last native save used them (not its
 /// artboard range, nor Use Compression, which its preference decides).
 #[test]
 fn a_new_document_offers_the_native_options_used_last() {
@@ -936,9 +936,9 @@ fn svg_keeps_units_and_guides_only_with_preserve_editing() {
             }
             s.execute(command, &params).unwrap();
             let text = std::fs::read_to_string(&p).unwrap();
-            let kept = text.contains("units=\"centimeters\"") && text.contains("<stibnitevector:guide orientation=\"vertical\"");
+            let kept = text.contains("units=\"centimeters\"") && text.contains("<vectorcraft:guide orientation=\"vertical\"");
             assert_eq!(kept, preserve, "{command}, preserve {preserve}: {text}");
-            assert_eq!(text.contains("stibnitevector:settings"), preserve, "{command}, preserve {preserve}");
+            assert_eq!(text.contains("vectorcraft:settings"), preserve, "{command}, preserve {preserve}");
         }
     }
     // No separate option writes them without Preserve Editing: the same call succeeds without it.

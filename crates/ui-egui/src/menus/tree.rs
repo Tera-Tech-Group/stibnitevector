@@ -13,7 +13,7 @@ fn within_group(label: &'static str, id: &'static str) -> Node {
     Node::Item(Item::new(CommandRef::with_params(id, serde_json::Value::Null), label).alternate(group))
 }
 
-/// The in-window and native menu tree. The in-window bar skips the VectorCraft menu (see
+/// The in-window and native menu tree. The in-window bar skips the StibniteVector menu (see
 /// `menu_bar`); the native Mac bar is composed from the whole tree (see `native_menu`).
 /// `english_names` is Preferences › Type › Show Font Names in English (the Type → Font labels
 /// follow it; tests use the default `true`).
@@ -23,7 +23,7 @@ pub fn menu_tree() -> Vec<(&'static str, Vec<Node>)> {
 }
 
 /// The names the menus list as rows of their own after their fixed rows.
-#[derive(Default, Hash)]
+#[derive(Default, Hash, PartialEq)]
 pub struct Listed {
     /// Whether Path Precision Tools lists its Centerline command.
     pub show_centerline_command: bool,
@@ -91,6 +91,7 @@ fn built_in_tree(english_names: bool, listed: &Listed) -> Vec<(&'static str, Vec
                 c("Save as PDF…", "file.export.pdf"),
                 c("Save for Office Documents…", "document.exportForOffice"),
                 c("Revert", "file.revert"),
+                c("Save Changes to File Automatically", "file.saveToFileAutomatically"),
                 Sep,
                 c("Place…", "file.place"),
                 Sep,

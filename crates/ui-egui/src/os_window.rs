@@ -1,6 +1,6 @@
-//! The identity every VectorCraft OS window carries: the main window (`main.rs`), the runtime's
+//! The identity every StibniteVector OS window carries: the main window (`main.rs`), the runtime's
 //! windows (`InstallSpec::app_id`) and the extra windows built with [`builder`], so docks show the
-//! VectorCraft icon on them and Wayland compositors' window rules can match them. Without one the
+//! StibniteVector icon on them and Wayland compositors' window rules can match them. Without one the
 //! app id is empty.
 //!
 //! The identity and the version are selected once, by the desktop app, before any window or UI

@@ -122,6 +122,11 @@ pub struct Prefs {
     /// document in an inch of the display. A preferences file without the key reads as on.
     pub display_print_size: bool,
     pub double_click_to_isolate: bool,
+    /// General › Ungroup Keeps Clipping Masks (off by default): the default of `object.ungroup`'s
+    /// `includeClipGroups` param, inverted. On, Ungroup leaves selected clip groups, and selected groups used as
+    /// clipping paths, whole and selected;
+    /// Object › Clipping Mask › Release still removes the mask.
+    pub ungroup_keeps_clipping_masks: bool,
     pub transform_pattern_tiles: bool,
     pub scale_corners: bool,
     /// Scale Strokes & Effects.
@@ -132,6 +137,11 @@ pub struct Prefs {
     /// in Outline Stroke and in exports ([`vectorcraft_render::effects::stroke::set_trim_inner_lobes`]).
     /// With trimming off, plain, solid, centered strokes paint up to half their width along the curve's normals.
     pub trim_inner_stroke_lobes: bool,
+    /// General › Transform Again Follows Undo History: on, Undo and Redo also put back the
+    /// transformation Object › Transform › Transform Again repeats as it was on the side of the
+    /// step they go to, so Transform Again repeats the transformation the history now ends on.
+    /// Off (the default), Undo and Redo leave it as the last transformation made.
+    pub transform_again_follows_history: bool,
     pub zoom_with_mouse_wheel: bool,
     /// While Zoom with Mouse Wheel is off, Cmd/Ctrl-wheel scrolls sideways instead of zooming.
     pub ctrl_wheel_scrolls_sideways: bool,
@@ -159,9 +169,9 @@ pub struct Prefs {
     /// sooner. Off, every key runs on its press and the dialog shows no Hold column.
     pub hold_shortcuts: bool,
     /// Seconds a key with a hold shortcut must stay down before the hold shortcut runs (Hold
-    /// Shortcut Delay, 0.2 to 1.0). VectorCraft's own default, 0.35.
+    /// Shortcut Delay, 0.2 to 1.0). StibniteVector's own default, 0.35.
     pub key_hold_delay: f64,
-    /// Escape Deselects (VectorCraft's own, off by default): a plain Escape that has nothing else
+    /// Escape Deselects (StibniteVector's own, off by default): a plain Escape that has nothing else
     /// to end (a tool's edit, a drag, a mode, a rotated view or a full screen mode) deselects.
     pub escape_deselects: bool,
     /// With View › Show Bounding Box on, the bounding box stays visible while a drag moves the
@@ -169,6 +179,11 @@ pub struct Prefs {
     /// default), it hides during a move and while a shape is drawn, except that a Selection tool
     /// move with Real-time Drawing off still moves the box.
     pub bounding_box_while_moving_and_drawing: bool,
+    /// General › Repeat › Show a Center Handle on Radial Repeats (StibniteVector's own, off by
+    /// default). A selected radial repeat whose radius is above 0 shows a handle at the center of
+    /// its circle. A drag that moves the center takes one undo step (`object.repeat.options` with
+    /// `center`), and the instance count and radius stay the same.
+    pub radial_repeat_center_handle: bool,
     /// Offset for Paste / duplicate (Illustrator pastes to the view centre; we offset by this).
     pub paste_offset: f64,
     // Selection & Anchor Display
@@ -215,10 +230,14 @@ pub struct Prefs {
     pub baseline_shift_increment: f64,
     pub show_east_asian_options: bool,
     pub show_indic_options: bool,
+    /// Type › Preview Warichu Settings as Values Change (StibniteVector's own, off by default): Warichu
+    /// Settings opens with its Preview box on. The dialog's Preview box writes it back when the
+    /// dialog closes.
+    pub warichu_preview: bool,
     pub type_selection_by_path_only: bool,
     pub font_names_in_english: bool,
     pub auto_size_area_type: bool,
-    /// Keep Point Type in Place When Changing Alignment (VectorCraft's own, off by default): the
+    /// Keep Point Type in Place When Changing Alignment (StibniteVector's own, off by default): the
     /// alignment buttons and shortcuts and the Paragraph panel's Reset Panel move point type so its
     /// longest line stays where it is (`text.setStyle`'s `keepPosition`); off, it stays on its anchor.
     pub keep_point_type_in_place: bool,
@@ -277,6 +296,7 @@ pub struct Prefs {
     pub anchor_path_labels: bool,
     pub measurement_labels: bool,
     pub spacing_guides: bool,
+    pub drawing_spacing_guides: bool,
     pub distance_guides: bool,
     pub rotation_angle_ticks: bool,
     pub snap_to_last_location: bool,
@@ -313,6 +333,8 @@ pub struct Prefs {
     /// User Interface › Color Scheme: "modern" (with the accent above) or "classic" (neutral
     /// greys and a blue accent, the default).
     pub ui_color_scheme: String,
+    /// User Interface › Contrast: standard or high contrast for interface chrome.
+    pub ui_contrast: String,
     pub canvas_color: String,
     /// User Interface > Show Artboard Shadows: draw the shadow around each artboard in normal Preview.
     pub show_artboard_shadows: bool,
@@ -387,6 +409,13 @@ pub struct Prefs {
     pub autosave_interval: u32,
     pub recovery_folder: String,
     pub recovery_off_for_complex: bool,
+    /// File Handling › Save Changes to File Automatically: the desktop app saves the document in
+    /// front to its own `.vectorcraft` file every [`Prefs::save_to_file_interval`] minutes while it
+    /// has unsaved changes (off by default). Documents without a file, in another format, converted
+    /// or recovered are left for File › Save.
+    pub save_to_file_automatically: bool,
+    /// Minutes between the saves [`Prefs::save_to_file_automatically`] makes.
+    pub save_to_file_interval: u32,
     pub recent_files_count: u32,
     pub low_res_proxy_eps: bool,
     /// File Handling › Use fonts embedded in imported PDFs: type in a font a PDF embeds and this
@@ -496,7 +525,7 @@ pub struct Prefs {
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub screen_export_presets: Vec<cmd::fileio::ScreenExportPreset>,
     // File Handling (continued)
-    /// Where Save as Template and New from Template start ("" = `Documents/VectorCraft Templates`).
+    /// Where Save as Template and New from Template start ("" = `Documents/StibniteVector Templates`).
     pub templates_folder: String,
     /// File Handling → Use System Defaults for Edit Original (#5236): Links panel › Edit Original
     /// opens a linked file in the system's default app for it; off, in the app that made it
@@ -515,7 +544,7 @@ pub struct Prefs {
     /// Preferences dialog field: resetting the preferences keeps it; `webExport.presets.*` edit it.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub web_export_presets: Vec<cmd::webexport::WebPreset>,
-    /// The VectorCraft Options a native Save or Save As used last (Preview, Embed ICC Profiles,
+    /// The StibniteVector Options a native Save or Save As used last (Preview, Embed ICC Profiles,
     /// Create PDF-Compatible File…; not the artboards it picked, nor Use Compression, which its
     /// preference decides, nor the format version): `file.formatOptions` offers them for a
     /// document not yet saved as a native file. Not a Preferences dialog field.
@@ -528,6 +557,9 @@ pub struct Prefs {
     /// Preferences dialog field: resetting the preferences keeps it; `print.presets.*` edit it.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub print_presets: Vec<cmd::printpresets::PrintPreset>,
+    /// Repeater Geometry presets available to every drawing.
+    #[serde(skip_serializing_if = "std::collections::BTreeMap::is_empty")]
+    pub repeater_presets: std::collections::BTreeMap<String, vectorcraft_doc::repeater::RepeaterGrid>,
     /// The paper (`media`, `width`, `height`) that `print.setup` kept last, from the Print dialog's
     /// Print or Done or a script: a document with no print settings of its own opens Print on it.
     /// Not a Preferences dialog field.
@@ -585,7 +617,7 @@ pub struct Prefs {
     /// preferences keeps it.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub import_matches: Vec<cmd::importmatches::ImportMatch>,
-    /// The values scripts store with `app.preferences` under keys that are not VectorCraft
+    /// The values scripts store with `app.preferences` under keys that are not StibniteVector
     /// preferences. Not a Preferences dialog field: it has no [`cmd::prefscmds::PREF_SPECS`] row,
     /// and resetting the preferences keeps it.
     #[serde(skip_serializing_if = "std::collections::BTreeMap::is_empty")]
@@ -615,7 +647,7 @@ impl PartialEq for ScriptPreference {
     }
 }
 
-/// The default Hold Shortcut Delay, in seconds (VectorCraft's own value).
+/// The default Hold Shortcut Delay, in seconds (StibniteVector's own value).
 pub const KEY_HOLD_DELAY: f64 = 0.35;
 /// The range of the Hold Shortcut Delay, in seconds.
 pub const KEY_HOLD_DELAY_RANGE: (f64, f64) = (0.2, 1.0);
@@ -731,10 +763,12 @@ impl Default for Prefs {
             transparency_grid_color2: GRID_COLOR_PRESETS[0].1[1].to_hex(),
             display_print_size: true,
             double_click_to_isolate: true,
+            ungroup_keeps_clipping_masks: false,
             transform_pattern_tiles: false,
             scale_corners: false,
             scale_strokes: false,
             trim_inner_stroke_lobes: false,
+            transform_again_follows_history: false,
             zoom_with_mouse_wheel: false,
             ctrl_wheel_scrolls_sideways: true,
             alt_selects_menu_bar: false,
@@ -747,6 +781,7 @@ impl Default for Prefs {
             key_hold_delay: KEY_HOLD_DELAY,
             escape_deselects: false,
             bounding_box_while_moving_and_drawing: false,
+            radial_repeat_center_handle: false,
             paste_offset: 10.0,
             selection_tolerance: 3.0,
             marquee_selection: "touching".into(),
@@ -773,6 +808,7 @@ impl Default for Prefs {
             baseline_shift_increment: 2.0,
             show_east_asian_options: false,
             show_indic_options: false,
+            warichu_preview: false,
             type_selection_by_path_only: false,
             font_names_in_english: true,
             auto_size_area_type: false,
@@ -813,6 +849,7 @@ impl Default for Prefs {
             anchor_path_labels: true,
             measurement_labels: true,
             spacing_guides: true,
+            drawing_spacing_guides: false,
             distance_guides: true,
             rotation_angle_ticks: false,
             snap_to_last_location: false,
@@ -833,6 +870,7 @@ impl Default for Prefs {
             ui_brightness: s("mediumDark"),
             ui_accent: s("coral"),
             ui_color_scheme: s("classic"),
+            ui_contrast: s("standard"),
             canvas_color: s("matchUi"),
             show_artboard_shadows: true,
             auto_collapse_icon_panels: false,
@@ -863,6 +901,8 @@ impl Default for Prefs {
             autosave_interval: 2,
             recovery_folder: String::new(),
             recovery_off_for_complex: false,
+            save_to_file_automatically: false,
+            save_to_file_interval: 5,
             recent_files_count: 20,
             low_res_proxy_eps: false,
             pdf_import_embedded_fonts: true,
@@ -910,6 +950,7 @@ impl Default for Prefs {
             native_save_options: serde_json::Map::new(),
             web_export_settings: None,
             print_presets: vec![],
+            repeater_presets: Default::default(),
             last_print_paper: serde_json::Map::new(),
             constrain_proportions: false,
             single_corner_radius: true,

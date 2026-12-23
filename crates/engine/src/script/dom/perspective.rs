@@ -11,7 +11,7 @@
 //! `hidePerspectiveGrid` gives `true` when it hides a grid and `false` when the grid was already
 //! hidden.
 //!
-//! VectorCraft's own rules, which the help pages do not state:
+//! StibniteVector's own rules, which the help pages do not state:
 //! - `selectPerspectivePreset(gridType, presetName)` throws when no built-in or saved preset has
 //!   that name (in any case), and when the preset's grid is not of `gridType`; nothing changes then.
 //! - A one-point grid takes only the left and the floor plane as its active plane, as the archived

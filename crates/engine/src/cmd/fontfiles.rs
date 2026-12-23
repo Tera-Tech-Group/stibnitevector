@@ -1,6 +1,6 @@
 //! The fonts a document uses that aren't available (`text.missingFonts`), the files that provide
 //! them in a folder the user picks (`text.findFontFiles`, searched on separate threads:
-//! [`super::findfiles`]), and copying the files the user chooses into VectorCraft's own Fonts
+//! [`super::findfiles`]), and copying the files the user chooses into StibniteVector's own Fonts
 //! folder, which the font scan reads (`text.addFontFiles`).
 
 use std::path::{Path, PathBuf};
@@ -345,7 +345,7 @@ fn add(s: &mut Session, p: &Value) -> Result<Value> {
     for f in &files {
         crate::file_access::check_read(&f.to_string_lossy()).map_err(EngineError::Other)?;
     }
-    // VectorCraft's own Fonts folder: no automation root applies to it.
+    // StibniteVector's own Fonts folder: no automation root applies to it.
     crate::file_access::unconfined(|| super::fileio::create_dir(&dir.to_string_lossy()))?;
     let report = copy_into(&files, dir);
     // The caller sees the Fonts folder and the copies in it only where its read roots reach.

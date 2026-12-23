@@ -13,7 +13,7 @@
 //! file locks, the file is written and taken without one.
 //!
 //! No native stack is recorded: the marks are what the report has. The report holds command ids and
-//! counts, never document contents or file paths. [`STALL`] is VectorCraft's own value.
+//! counts, never document contents or file paths. [`STALL`] is StibniteVector's own value.
 //!
 //! A stall in the renderer is timed only after a frame that had input in any window: input asks for
 //! the next frame at once, so a frame that does not start then is late. After a frame without

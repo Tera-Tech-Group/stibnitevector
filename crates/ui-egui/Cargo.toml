@@ -55,7 +55,8 @@ vectorcraft-brush = { workspace = true }
 vectorcraft-render = { workspace = true }
 vectorcraft-text = { workspace = true }
 vectorcraft-tools = { workspace = true }
-vectorcraft-engine = { workspace = true }
+# `craft-objects`: the system clipboard reads and writes the other Craft apps' copies (sysclip.rs).
+vectorcraft-engine = { workspace = true, features = ["craft-objects"] }
 vectorcraft-svg = { workspace = true }
 vectorcraft-effects = { workspace = true }
 vectorcraft-three-d = { workspace = true }
@@ -93,7 +94,7 @@ vectorcraft-cad = { workspace = true, features = ["web-clock"] }
 # Private disk staging for export batches (MIT OR Apache-2.0; already in Cargo.lock).
 tempfile = "3"
 # The folder picker and the updater are native only (`craft/Cargo.toml`: rfd and getrandom have no wasm build).
-# Agents in the open window (`src/agents.rs`): the ArtCraft Launcher's switch, the link host with its control
+# Agents in the open window (`src/agents.rs`): the Norite Launcher's switch, the link host with its control
 # server and the Agents page of Preferences (`automation-agents`), and the default agent folder (`control-agents`).
 craft = { workspace = true, features = ["dialogs", "update", "automation-agents", "control-agents"] }
 # The local date and time the status bar's Date and Time readout shows (`chrono::Local`). Already in
@@ -131,7 +132,7 @@ egui_kittest = { workspace = true, features = ["wgpu", "snapshot"] }
 egui_extras = { workspace = true }
 vectorcraft-apischema = { workspace = true }
 vectorcraft-testkit = { workspace = true }
-vectorcraft-doc = { workspace = true, features = ["swatch-scans"] }
+vectorcraft-doc = { workspace = true, features = ["swatch-scans", "visual-box-count"] }
 vectorcraft-tools = { workspace = true, features = ["testing"] }
 # A variable font built in code (no font file is committed).
 vectorcraft-text = { workspace = true, features = ["test-fonts"] }
@@ -139,6 +140,9 @@ vectorcraft-plugins = { workspace = true, features = ["test-steady"] }
 wat = { workspace = true }
 # Compresses bad catalogs for the i18n unpacking tests.
 brotli = { version = "9", default-features = false, features = ["std"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
+toml = "1"
 
 [build-dependencies]
 serde_json = { workspace = true }

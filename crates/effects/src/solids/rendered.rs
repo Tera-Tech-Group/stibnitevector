@@ -136,7 +136,7 @@ impl Lighting {
 const PLANE_SHADOW: f32 = 0.5;
 
 /// How far the shadow plane reaches past the shadows on it, as a share of the solids' largest size,
-/// so a soft edge is not cut. VectorCraft's own value.
+/// so a soft edge is not cut. StibniteVector's own value.
 const PLANE_MARGIN: f64 = 0.05;
 
 /// `lighting` with the part of the shadow plane the shadows of the faces in `faces` of `caster`
@@ -811,7 +811,7 @@ enum Layer {
     Plane(usize, usize),
 }
 
-/// Most images one 3D object draws. VectorCraft's own value.
+/// Most images one 3D object draws. StibniteVector's own value.
 const MAX_LAYERS: usize = 16;
 
 /// A solid's opacity and blending mode ([`SolidMesh::color`], [`SolidMesh::blend`]).
@@ -870,7 +870,7 @@ fn shared_limits(limits: &Limits, count: usize) -> Limits {
     shared
 }
 
-/// Most rendered images [`art`] keeps for reuse, and most PNG bytes they hold together. VectorCraft's
+/// Most rendered images [`art`] keeps for reuse, and most PNG bytes they hold together. StibniteVector's
 /// own values.
 const KEPT_IMAGES: usize = 32;
 const KEPT_BYTES: usize = 64 << 20;

@@ -26,7 +26,7 @@ pub trait Backend {
 /// trimmed content of the file `STIBNITEVECTOR_CONTROL_TOKEN_FILE` names. One place reads it, for
 /// MCP and the CLI alike.
 pub fn control_token() -> Result<String, String> {
-    let names = EnvNames::for_app("VECTORCRAFT");
+    let names = EnvNames::for_app("STIBNITEVECTOR");
     let options = ControlOptions::from_env(&names).map_err(|e| e.to_string())?;
     let missing = || format!("no control token: set {} (or {} to a file that holds it)", names.token, names.token_file);
     if let Some(token) = options.token {
@@ -43,7 +43,7 @@ pub fn control_token() -> Result<String, String> {
 /// Opens and signs in one control connection; [`ControlClient::connect`] outside tests.
 pub(crate) type Connect = fn(SocketAddr, &str) -> Result<ControlClient, ConnectError>;
 
-/// A running VectorCraft app, reached through its loopback control port.
+/// A running StibniteVector app, reached through its loopback control port.
 pub struct Remote {
     addr: String,
     sock: SocketAddr,

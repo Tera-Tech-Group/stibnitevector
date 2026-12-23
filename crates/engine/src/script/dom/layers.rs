@@ -10,7 +10,7 @@
 //! A layer is named by its id and an artboard by its artboard id, so a handle keeps naming the same
 //! one after others are added, moved or removed, and throws once it is gone.
 //!
-//! VectorCraft's own rules, which the help pages do not state:
+//! StibniteVector's own rules, which the help pages do not state:
 //! - `layers` lists layers top first, as the Layers panel shows them. A layer's or group's
 //!   `pageItems`, `groupItems`, `compoundPathItems`, `pathItems` and `textFrames`, and a compound path's
 //!   `pathItems`, list the objects directly in it, topmost first. The document's `groupItems` and `compoundPathItems`

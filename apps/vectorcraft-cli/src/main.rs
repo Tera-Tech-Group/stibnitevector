@@ -352,8 +352,8 @@ fn accepting_grants(mut h: Headless, allow: bool) -> Headless {
 /// The stderr line `mcp --connect` prints: the flag works for one more release.
 const CONNECT_DEPRECATED: &str = "stibnitevector-cli: --connect is deprecated and will be removed in a later release; plain `stibnitevector-cli mcp` finds the open StibniteVector window while agents may use it (Preferences › AI Integrations)";
 
-/// `mcp`: the open VectorCraft window while the person lets agents use it (its own “Let AI agents use this window”, or
-/// the ArtCraft Launcher's switch with the `AI-MCP` flag), found through its connection file on every tool call, otherwise a headless session
+/// `mcp`: the open StibniteVector window while the person lets agents use it (its own “Let AI agents use this window”, or
+/// the Norite Launcher's switch with the `AI-MCP` flag), found through its connection file on every tool call, otherwise a headless session
 /// (`vectorcraft_mcp::agents`). `--headless`, the automation roots, `--allow-plugin-grants` and
 /// `--safe-mode` (`safe_mode`: a running app loads its own plug-ins) always run headless.
 /// `--connect ADDR` drives an app started with `vectorcraft --control PORT` (deprecated).

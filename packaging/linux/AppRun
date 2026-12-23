@@ -1,0 +1,50 @@
+#!/bin/sh
+# The AppImage's entry point, in the stable and the Nightly AppImage alike.
+#
+# A leading `--cli`, or a symlink to the AppImage named `stibnitevector-cli` (the runtime passes the
+# name it was started by in ARGV0), starts the bundled `usr/bin/stibnitevector-cli` with the remaining
+# arguments. Everything else starts `usr/bin/stibnitevector` unchanged: the GUI in a stable AppImage,
+# and in a Nightly AppImage the Nightly launcher (`nightly-launch.sh`) beside `stibnitevector-bin`.
+# A Nightly CLI keeps a STIBNITEVECTOR_CONFIG_DIR the caller set, and otherwise uses the Nightly
+# profile folder, as the deb/rpm's `stibnitevector-nightly-cli` does.
+set -eu
+
+# The runtime starts AppRun by its path; cd and pwd are shell builtins, so no PATH lookup is needed.
+self="$0"
+case "$self" in
+  */*) ;;
+  # Started from PATH: the program that ran is the one to look beside.
+  *) self="$(command -v -- "$self")" ;;
+esac
+here="$(CDPATH='' cd -- "${self%/*}/" && pwd)"
+
+start_cli() {
+  cli="$here/usr/bin/stibnitevector-cli"
+  if [ ! -x "$cli" ] || [ -d "$cli" ]; then
+    echo 'StibniteVector: the command-line tool is missing from this AppImage' >&2
+    exit 2
+  fi
+  if [ -e "$here/usr/bin/stibnitevector-bin" ] && [ -z "${STIBNITEVECTOR_CONFIG_DIR+x}" ]; then
+    profile_base="${XDG_DATA_HOME:-${HOME:?HOME is required}/.local/share}"
+    export STIBNITEVECTOR_CONFIG_DIR="$profile_base/stibnitevector-nightly"
+    # Mark the override so AppRun can clear it when the CLI starts the GUI.
+    export STIBNITEVECTOR_APPRUN_CONFIG_DIR="$STIBNITEVECTOR_CONFIG_DIR"
+  fi
+  exec "$cli" "$@"
+}
+
+if [ "${1:-}" = --cli ]; then
+  shift
+  start_cli "$@"
+fi
+case "${ARGV0:-}" in
+  stibnitevector-cli | */stibnitevector-cli) start_cli "$@" ;;
+esac
+# Clear the CLI-only override before starting the GUI.
+if [ "${STIBNITEVECTOR_APPRUN_CONFIG_DIR+x}" ]; then
+  if [ "${STIBNITEVECTOR_CONFIG_DIR-}" = "$STIBNITEVECTOR_APPRUN_CONFIG_DIR" ]; then
+    unset STIBNITEVECTOR_CONFIG_DIR
+  fi
+  unset STIBNITEVECTOR_APPRUN_CONFIG_DIR
+fi
+exec "$here/usr/bin/stibnitevector" "$@"

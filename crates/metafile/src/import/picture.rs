@@ -63,7 +63,7 @@ const PT_PER_MM: f64 = 72.0 / 25.4;
 /// Points a picture unit across and down. `craft_metafile` gives a placeable WMF with a box and an
 /// EMF with a frame in points, and other files in their logical units (WMF; pixels in a metric map
 /// mode) or device units (EMF). The file's frame and unit facts come from
-/// [`craft_metafile::unit_facts`]; the fallback scales here are VectorCraft's policy.
+/// [`craft_metafile::unit_facts`]; the fallback scales here are StibniteVector's policy.
 fn unit(bytes: &[u8]) -> (f64, f64) {
     use craft_metafile::{EmfPhysicalSize, UnitFacts};
     match craft_metafile::unit_facts(bytes) {

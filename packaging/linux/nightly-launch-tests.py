@@ -28,12 +28,12 @@ done
 """
 
 # Where each format puts the launcher and the GUI beside it: the plain tar, the deb/rpm, the
-# AppImage's AppRun, the Arch handoff and the Flatpak (see package.sh, nightly-arch-tar.sh and
-# flatpak-bundle.sh).
+# AppImage's usr/bin/stibnitevector (started by its AppRun, see apprun-tests.py), the Arch handoff and
+# the Flatpak (see package.sh, nightly-arch-tar.sh and flatpak-bundle.sh).
 PLACEMENTS = {
     "tar": ("stibnitevector", "stibnitevector-bin"),
     "deb-rpm": ("usr/bin/stibnitevector-nightly", "usr/lib/stibnitevector-nightly/stibnitevector-bin"),
-    "appimage": ("AppRun", "usr/bin/stibnitevector-bin"),
+    "appimage": ("usr/bin/stibnitevector", "usr/bin/stibnitevector-bin"),
     "arch": ("bin/stibnitevector", "bin/.vectorcraft-nightly/stibnitevector-bin"),
     "flatpak": ("bin/stibnitevector", "libexec/stibnitevector-bin"),
 }

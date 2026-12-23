@@ -406,7 +406,7 @@ fn place_into_a_cmyk_document_converts_rgb_colors() {
     assert_eq!(leaf_fill(&s, &r["ids"][0]), to_cmyk(Color::from_hex("#cc3322").unwrap()));
 }
 
-/// A VectorCraft document placed as an editable copy into a document in CMYK mode brings its
+/// A StibniteVector document placed as an editable copy into a document in CMYK mode brings its
 /// global swatch as CMYK, and a tint of it stays linked to the converted swatch at its tint.
 #[test]
 fn place_into_a_cmyk_document_converts_the_swatches_it_brings() {

@@ -3,7 +3,7 @@
 //!
 //! Each filter has a thumbnail, and the dialog has its own preview, as the
 //! [Filter Gallery](https://helpx.adobe.com/photoshop/desktop/effects-filters/get-started-with-filters/filter-gallery.html)
-//! describes. Both are an original drawing made for VectorCraft (a small landscape), passed through
+//! describes. Both are an original drawing made for StibniteVector (a small landscape), passed through
 //! the filter. The thumbnails use each filter's defaults. The preview uses the visible layers of the
 //! stack. The canvas preview and the one-undo OK are the same batch: [`pump`] previews it through
 //! the dialog's [`LivePreview`] and OK commits it there.
@@ -490,7 +490,7 @@ impl StackDialog for EffectGalleryDialog {
             // the end, as the Filter Gallery page lays them out.
             Stack::new().show(ui, |ui, _| {
                 Row::new().show(ui, |ui, _| {
-                    Picture::new(tl!("Preview"), key, &image).extent(PictureSize::DevicePixels).show(ui);
+                    Picture::new(tl!("Preview"), key, image).extent(PictureSize::DevicePixels).show(ui);
                     let tree = FilterTree::new(index, &layer.filter, &thumbs, &Thumbs).show(ui);
                     if let Some(filter) = tree.picked {
                         changes.push(EffectChange::set_filter(current, filter));

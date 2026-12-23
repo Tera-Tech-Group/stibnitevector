@@ -382,7 +382,7 @@ pub(crate) fn encode_page<'a>(
 
 /// `file.export.svg.browser {svg?, exportSelection?}` (SVG Options' Show in Browser): the SVG file
 /// that the SVG options `svg` write for one page ([`encode_page`]), written with its linked images
-/// to a new folder inside `VectorCraft SVG Preview` in the system's temporary folder and opened in
+/// to a new folder inside `StibniteVector SVG Preview` in the system's temporary folder and opened in
 /// the default browser (desktop) → `{path, warnings}`. Nothing is written to the chosen
 /// destination, and the document, its path and the remembered choices are left as they were.
 /// When the export has warnings, the status bar shows them as [`io::report_saved`] shows a save's
@@ -840,7 +840,7 @@ mod tests {
                 let saved = text(&written, 0);
                 for svg in [&preview, &saved] {
                     assert!(svg.contains("width=\"2in\""), "{mode:?}: {svg}");
-                    assert_eq!(svg.contains("<stibnitevector:settings"), preserve, "{mode:?}, preserve {preserve}: {svg}");
+                    assert_eq!(svg.contains("<vectorcraft:settings"), preserve, "{mode:?}, preserve {preserve}: {svg}");
                     let back = vectorcraft_svg::import(svg).unwrap();
                     let units = if preserve { vectorcraft_doc::Unit::Pixels } else { vectorcraft_doc::Unit::Inches };
                     assert_eq!(back.units, units, "{mode:?}, preserve {preserve}");
@@ -1198,9 +1198,9 @@ mod tests {
             confirm(&mut app);
             let saved = text(&written, i);
             for svg in [&preview, &saved] {
-                let kept = svg.contains("units=\"millimeters\"") && svg.contains("<stibnitevector:guide orientation=\"vertical\"");
+                let kept = svg.contains("units=\"millimeters\"") && svg.contains("<vectorcraft:guide orientation=\"vertical\"");
                 assert_eq!(kept, preserve, "preserve {preserve}: {svg}");
-                assert_eq!(svg.contains("stibnitevector:settings"), preserve, "preserve {preserve}: {svg}");
+                assert_eq!(svg.contains("vectorcraft:settings"), preserve, "preserve {preserve}: {svg}");
                 let back = vectorcraft_svg::import(svg).unwrap();
                 let guides = back.ruler_guides();
                 assert_eq!(guides.len(), usize::from(preserve));
@@ -1213,7 +1213,7 @@ mod tests {
         frame(&mut app);
         confirm(&mut app);
         let exported = written.borrow().iter().skip(2).map(|(_, b)| String::from_utf8(b.clone()).unwrap()).collect::<Vec<_>>();
-        assert!(!exported.is_empty() && exported.iter().all(|e| !e.contains("stibnitevector:settings")));
+        assert!(!exported.is_empty() && exported.iter().all(|e| !e.contains("vectorcraft:settings")));
     }
 
     #[test]

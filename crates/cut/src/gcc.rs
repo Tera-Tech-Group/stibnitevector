@@ -8,7 +8,7 @@
 //! [Jaguar VI](https://www.gccworld.com/product/cutting-plotter-supremacy/jaguar6),
 //! [RX II](https://www.gccworld.com/product/cutting-plotter-supremacy/rx-ii)), and take commands of
 //! their own that start with ESC and end with `:`. The panel settings and the queries here, their
-//! order and how a reply is split into fields are VectorCraft's own rules; none of them has been
+//! order and how a reply is split into fields are StibniteVector's own rules; none of them has been
 //! tried on a cutter.
 //!
 //! Nothing here talks to a device: commands come out as bytes and replies go in as bytes.
@@ -19,13 +19,13 @@ use crate::{Error, Machine};
 
 /// The USB vendor id of GCC's cutters.
 pub const USB_VENDOR: u16 = 0x0F0B;
-/// The USB product ids VectorCraft takes as a GCC cutter's. Which id is which model is not known.
+/// The USB product ids StibniteVector takes as a GCC cutter's. Which id is which model is not known.
 pub const USB_PRODUCTS: [RangeInclusive<u16>; 2] = [0x8002..=0x805F, 0x8100..=0x815F];
 /// HP-GL steps to the millimeter.
 pub const STEPS_PER_MM: f64 = 40.0;
 /// The most bytes of a reply that are read; the rest is ignored.
 pub const MAX_REPLY_LEN: usize = 64;
-/// The largest sensor offset [`sensor_offset`] writes, mm on each axis: VectorCraft's own bound.
+/// The largest sensor offset [`sensor_offset`] writes, mm on each axis: StibniteVector's own bound.
 pub const MAX_SENSOR_OFFSET_MM: f64 = 100.0;
 
 const ESC: u8 = 0x1B;

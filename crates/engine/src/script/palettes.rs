@@ -18,7 +18,7 @@
 //! Hiding or closing a palette drops the events that wait for it. An error in a handler ends that
 //! handler's run like any failed run, with its report, and leaves the palette open.
 //!
-//! The limits here are VectorCraft's own: [`MAX_PALETTES`] and [`MAX_WAITING`].
+//! The limits here are StibniteVector's own: [`MAX_PALETTES`] and [`MAX_WAITING`].
 
 use std::collections::VecDeque;
 

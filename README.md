@@ -319,6 +319,12 @@ registration, so register the portable copy only when the installer's copy is no
 | Arch Linux | `stibnitevector-<ver>-linux-x86_64.pkg.tar.zst` | `stibnitevector-<ver>-linux-aarch64.pkg.tar.zst` | |
 | Tarball | `stibnitevector-<ver>-linux-x86_64.tar.gz` | `stibnitevector-<ver>-linux-aarch64.tar.gz` | Unpack anywhere |
 
+The AppImage also holds the command-line tool. Start it with a leading `--cli`, for example
+`./stibnitevector-<ver>-linux-x86_64.AppImage --cli --help`. For an MCP client, register the AppImage's
+absolute path followed by `--cli` and the `mcp` arguments from
+[Use it from Claude Code and other agents](#use-it-from-claude-code-and-other-agents). A symlink to the
+AppImage named `stibnitevector-cli` starts the command-line tool too.
+
 RISC-V (riscv64) packages are `stibnitevector-<ver>-linux-riscv64.deb`,
 `stibnitevector-<ver>-linux-riscv64.rpm`, and `stibnitevector-<ver>-linux-riscv64.tar.gz`.
 

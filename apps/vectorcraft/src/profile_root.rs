@@ -1,4 +1,4 @@
-//! App-owned nightly profile specification for [`craft_nightly`]: describes VectorCraft's stable
+//! App-owned nightly profile specification for [`craft_nightly`]: describes StibniteVector's stable
 //! directories, forbidden environment variables, portable markers, folder-only profile entries, and
 //! extra installation/package boundaries so a nightly profile never overlaps stable state.
 
@@ -34,7 +34,7 @@ const PROFILE_FOLDERS: [&str; 18] = [
     "Libraries",
 ];
 
-/// Builds VectorCraft's [`AppProfileSpec`] for [`craft_nightly`].
+/// Builds StibniteVector's [`AppProfileSpec`] for [`craft_nightly`].
 pub fn app_profile_spec() -> AppProfileSpec {
     AppProfileSpec {
         app_id: vectorcraft_ui_egui::os_window::SETTINGS_APP_ID,

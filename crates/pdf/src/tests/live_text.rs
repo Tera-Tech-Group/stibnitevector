@@ -445,7 +445,7 @@ fn ink_width_of(_font: &Font, size: f32, text: &str) -> f32 {
     ink_width(&TextObject::point(craft_geom::Point::ZERO, text, style)) as f32
 }
 
-/// Hebrew drawn by a PDF (in visual order, as VectorCraft's own export draws it) comes back as type
+/// Hebrew drawn by a PDF (in visual order, as StibniteVector's own export draws it) comes back as type
 /// in logical order that shows as drawn. Needs an installed font with Hebrew (skipped without one).
 #[test]
 fn hebrew_comes_back_in_logical_order() {

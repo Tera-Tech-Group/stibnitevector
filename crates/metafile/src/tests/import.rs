@@ -1,4 +1,4 @@
-//! Metafiles read back: VectorCraft's own EMF and WMF round-trip, hand-built records of other
+//! Metafiles read back: StibniteVector's own EMF and WMF round-trip, hand-built records of other
 //! writers play as they draw, and damaged files fail or import partly without a panic.
 
 use craft_geom::{Affine, Rect, shapes};

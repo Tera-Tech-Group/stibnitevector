@@ -1,6 +1,6 @@
 //! Nightly-v1 bootstrap backed by [`craft_nightly`]. Selected before logging, updates, fonts or
 //! saved state. Stable launches retain their original arguments and directory policy; direct
-//! nightly launches self-isolate into [`craft_nightly::canonical_profile_root`], while ArtCraft
+//! nightly launches self-isolate into [`craft_nightly::canonical_profile_root`], while Norite
 //! Launcher can supply `--launch-profile nightly-v1 --profile-root <abs> -- [args…]`.
 
 use std::ffi::OsString;
@@ -102,11 +102,14 @@ mod tests {
                 args(&[flag]),
                 args(&["--launch-profile", VERSION, "--profile-root", absolute(), flag]),
                 args(&["--profile-root", absolute(), "--launch-profile", VERSION, flag]),
-                args(&["--launch-profile", VERSION, "--profile-root", absolute(), "--", flag]),
             ] {
                 let launch = parse_startup(BuildFlavor::NightlyV1, &spec, argv.clone(), &StartupOptions::default()).unwrap();
                 assert!(launch.is_version_query(), "{argv:?}");
             }
+            // After the launcher's `--`, the flag is a document name, as `build_flavor::version_query` reads it.
+            let argv = args(&["--launch-profile", VERSION, "--profile-root", absolute(), "--", flag]);
+            let launch = parse_startup(BuildFlavor::NightlyV1, &spec, argv, &StartupOptions::default()).unwrap();
+            assert!(!launch.is_version_query());
         }
     }
 

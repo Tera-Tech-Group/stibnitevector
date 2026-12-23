@@ -1,4 +1,4 @@
-//! Placed documents: a VectorCraft document placed linked (`file.place`'s default for one read
+//! Placed documents: a StibniteVector document placed linked (`file.place`'s default for one read
 //! from a file), drawn and output as vectors, saved with its preview, checked, updated and
 //! relinked when the file changes, and turned into an editable copy (Break Link, Expand). A PDF
 //! or `.ai` page places the same way.
@@ -11,7 +11,7 @@ use vectorcraft_doc::{Appearance, Document, Node, NodeKind, PlacedDocument};
 use crate::tests_links::{BLUE, Folder, RED, centre_colour, near, open, save, session, settle, write};
 use crate::*;
 
-/// A VectorCraft document at `path`: one `w`×`h` artboard filled with `rgb` (and `extra` more
+/// A StibniteVector document at `path`: one `w`×`h` artboard filled with `rgb` (and `extra` more
 /// rectangles, which change the file's size).
 fn source(path: &str, w: f64, h: f64, rgb: [u8; 3], extra: usize) {
     let mut d = Document::new(w, h);
@@ -76,7 +76,7 @@ fn decode(v: &Value) -> Vec<u8> {
 
 /// Images and paths in `bytes`, a PDF, read back.
 fn pdf_contents(bytes: &[u8]) -> (usize, usize) {
-    // The page as drawn (not the VectorCraft document the PDF carries).
+    // The page as drawn (not the StibniteVector document the PDF carries).
     let (doc, _) = crate::cmd::fileio::page_document(bytes, 0, &Default::default()).unwrap();
     let (mut images, mut paths) = (0, 0);
     doc.walk(|n| match n.kind {
@@ -2404,7 +2404,7 @@ fn eps_source(path: &str, rgb: [u8; 3], extra: usize) {
     write(path, ps.as_bytes());
 }
 
-/// An EPS file at `path` written by VectorCraft's EPS export: a 100×50 artboard filled with `rgb`
+/// An EPS file at `path` written by StibniteVector's EPS export: a 100×50 artboard filled with `rgb`
 /// (`extra` more rectangles change the file's size).
 fn exported_eps(path: &str, rgb: [u8; 3], extra: usize) {
     let mut d = Document::new(100.0, 50.0);

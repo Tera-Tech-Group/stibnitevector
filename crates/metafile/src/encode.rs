@@ -1,4 +1,4 @@
-//! Translate VectorCraft's drawing operations to the shared metafile writers (EMF, WMF) and to
+//! Translate StibniteVector's drawing operations to the shared metafile writers (EMF, WMF) and to
 //! the PICT writer.
 use craft_geom::{FillRule, Rect};
 use craft_metafile::{
@@ -57,7 +57,7 @@ fn convert(op: scene::Op, kind: Kind) -> Op {
                 if kind == Kind::Emf && native.emf_pen_draws() {
                     Some(native)
                 } else {
-                    // Keep VectorCraft's own dash placement for strokes that cannot use an
+                    // Keep StibniteVector's own dash placement for strokes that cannot use an
                     // EMF native pen, including adjusted dashes around corners in WMF.
                     if let Some(dashed) = vectorcraft_effects::stroke::dash(&path, &dash) {
                         path = dashed.path;

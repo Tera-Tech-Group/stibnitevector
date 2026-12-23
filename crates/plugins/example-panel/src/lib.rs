@@ -1,4 +1,4 @@
-//! CSV Rows: an example VectorCraft panel plug-in (plug-in ABI v1, see `docs/plugins.md`).
+//! CSV Rows: an example StibniteVector panel plug-in (plug-in ABI v1, see `docs/plugins.md`).
 //!
 //! Its panel reads a CSV file picked with its file field. Place Text makes a text variable and a
 //! text frame bound to it for each of the file's columns, and a data set for each of its rows

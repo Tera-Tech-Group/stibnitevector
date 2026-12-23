@@ -1,6 +1,6 @@
 //! The built-in provider: Concept to Vector styles made with Image Trace on this computer.
 //!
-//! Each style is a fixed set of Image Trace settings of VectorCraft's own, and Detail (0 to 100)
+//! Each style is a fixed set of Image Trace settings of StibniteVector's own, and Detail (0 to 100)
 //! moves its Paths, Noise and color count within that style's range. The image is decoded once and
 //! traced once per style; an image over [`MAX_PIXELS`] is scaled down first, aspect kept, and
 //! each variation says so. The paths are mapped back to the image's own pixel size.

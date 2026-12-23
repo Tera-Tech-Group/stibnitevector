@@ -9,7 +9,7 @@
 //!
 //! A comp has an id, a name, a comment, and whether it records the layers' visibility, position
 //! and appearance. A layer's settings for a comp hold what the comp records for it: whether it is
-//! shown, how far it is moved, and its opacity, fill opacity, blend mode and knockout. VectorCraft
+//! shown, how far it is moved, and its opacity, fill opacity, blend mode and knockout. StibniteVector
 //! applies a layer's offset to its stored pixel and mask positions. A group's offset moves only
 //! its mask. Each child uses its own offset, if recorded. Layers keep their stored values for
 //! settings the comp omits. Placed layers keep their stored pixels when the comp picks an

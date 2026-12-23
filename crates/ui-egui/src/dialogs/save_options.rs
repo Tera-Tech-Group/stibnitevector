@@ -6,14 +6,14 @@
 //! Fields: `__pick` (file name and format editable), `path`, `format`, and one field per option
 //! (agents set them with `ui.dialog.set`); the save command it finishes is the host's
 //! `Export::Save { action }`.
-//! Native and `.ai` files show their save options (VectorCraft Options after Save As): each
+//! Native and `.ai` files show their save options (StibniteVector Options after Save As): each
 //! artboard to a separate file, with `all` (true: every artboard) or `range`, Include Linked Files,
 //! Embed ICC Profiles, Create PDF-Compatible File and Use Compression. EPS shows Use Artboards
 //! (`useArtboards`, off by default: the bounding box fits the visible art) with the same `all` or
 //! `range` under it, then the options Export's EPS Options shows: Preview, Overprints, Flattener
 //! preset and PostScript are menus that write the option's value (`previewFormat: "tiffColor"`,
 //! `overprints: "preserve"`, `flattenerPreset: "medium"` or a saved preset's name, `level: 3`).
-//! A native file's Version is a menu of the versions VectorCraft writes
+//! A native file's Version is a menu of the versions StibniteVector writes
 //! (`version`, named by the releases that read each). A
 //! `.ai` file's Version comes first: PDF-compatible, or legacy version 7 (`aiVersion: "7"`, a file
 //! per artboard), which takes only Transparent Images (`transparentImages`), Hidden Objects
@@ -160,7 +160,7 @@ fn written_label(o: &FormatOption) -> Option<String> {
 }
 
 /// The values of an option that takes one of a fixed set, each with the name its menu shows. The
-/// first `builtins` names are VectorCraft's own (translated where they are shown); the others are
+/// first `builtins` names are StibniteVector's own (translated where they are shown); the others are
 /// names the user gave (saved flattener presets), shown as they are.
 struct Choices {
     values: Vec<Value>,
@@ -497,7 +497,7 @@ impl craft::behavior::ItemSource<usize> for Boards {
     }
 }
 
-/// The native versions VectorCraft writes, newest first, each with the first release that reads
+/// The native versions StibniteVector writes, newest first, each with the first release that reads
 /// it (the format version each release tag writes: 2 in 0.1, 3 from 0.2, 4 from 0.8, 5 from the
 /// release after 0.25.2).
 const NATIVE_VERSIONS: [(u32, &str); 5] = [(5, "0.25.3"), (4, "0.8"), (3, "0.2"), (2, "0.1"), (1, "0.1")];

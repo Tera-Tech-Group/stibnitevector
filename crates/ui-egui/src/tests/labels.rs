@@ -1,4 +1,4 @@
-//! Neutral wording in menus and panels: what users read names VectorCraft's own features.
+//! Neutral wording in menus and panels: what users read names StibniteVector's own features.
 
 use craft::menu::Node;
 use craft::ui::menu::PanelRow;

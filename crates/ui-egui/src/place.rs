@@ -482,7 +482,7 @@ pub(crate) fn pump(app: &mut VectorcraftApp, ctx: &egui::Context) {
     }
 }
 
-/// Is dialog file entry `file` a document Link places as one locked object: a VectorCraft document,
+/// Is dialog file entry `file` a document Link places as one locked object: a StibniteVector document,
 /// or a PDF, `.ai`, EPS or PostScript file on disk? A DCS file (an EPS file naming its
 /// plates) is placed as a linked image instead. Where the platform reads part of a file, only the
 /// file's start is read; a file longer than that is taken to be at least as long as its binary EPS
@@ -899,7 +899,7 @@ fn show_cursor(app: &VectorcraftApp, ui: &mut egui::Ui, at: egui::Pos2) -> Optio
         Some((key, image)) => {
             let side = |n: usize| u16::try_from(n.max(1)).unwrap_or(u16::MAX);
             let [w, h] = image.size;
-            Picture::new(name.to_string(), key as u64, &|| image.clone())
+            Picture::new(name.to_string(), key as u64, || image.clone())
                 .revision(revision)
                 .aspect(ThumbAspect::new(side(w), side(h)))
                 .extent(PictureSize::Thumb(ThumbSize::Medium))
@@ -1135,9 +1135,8 @@ pub fn drop_files(app: &mut VectorcraftApp, mut files: Vec<(DropTarget, DropFile
             }
             DropTarget::Open => match path.as_deref() {
                 Some(path) if app.services.read.is_some() => io::open_path(app, path).map(|_| ()),
-                _ => io::open_bytes(app, &name, &bytes, path.clone()).map(|r| {
-                    // A document that asks a question first goes on the recent files once it opens.
-                    if let Some(path) = path.as_ref().filter(|_| !io::asks_first(&r)) {
+                _ => io::open_bytes(app, &name, &bytes, path.clone()).map(|_| {
+                    if let Some(path) = path.as_ref().filter(|_| io::caller_notes_recent(&name)) {
                         io::note_recent(app, path);
                     }
                 }),
@@ -1169,7 +1168,7 @@ pub fn selected_image_info(app: &mut VectorcraftApp) -> Option<&Value> {
 }
 
 /// This function caches the `links.info {metadataOnly: true}` reply for the one selected placed document.
-/// Placed documents include PDF and `.ai` pages, EPS files and linked VectorCraft documents.
+/// Placed documents include PDF and `.ai` pages, EPS files and linked StibniteVector documents.
 /// The Control bar and Properties reuse the reply until the document, its revision or the selected
 /// object changes.
 pub fn selected_placed_info(app: &mut VectorcraftApp) -> Option<&Value> {

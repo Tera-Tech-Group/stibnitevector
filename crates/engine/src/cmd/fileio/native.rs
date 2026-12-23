@@ -251,7 +251,7 @@ fn rounded(doc: &Document, version: u32, decimals: u8) -> Document {
 }
 
 /// The ICC files of the profiles `doc` is tagged with that were loaded from files (the built-in
-/// ones are there wherever VectorCraft runs).
+/// ones are there wherever StibniteVector runs).
 fn embedded_profiles(doc: &Document) -> BTreeMap<String, Vec<u8>> {
     [&doc.color_profiles.rgb, &doc.color_profiles.cmyk]
         .into_iter()

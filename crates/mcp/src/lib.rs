@@ -1,14 +1,14 @@
-//! VectorCraft's MCP server.
+//! StibniteVector's MCP server.
 //!
 //! [Model Context Protocol](https://modelcontextprotocol.io) over stdio: newline-delimited
-//! JSON-RPC 2.0, hand-written (no async runtime). The server exposes VectorCraft as a set of MCP
+//! JSON-RPC 2.0, hand-written (no async runtime). The server exposes StibniteVector as a set of MCP
 //! tools and resources and forwards everything to a [`Backend`]:
 //!
 //! - [`agents::LiveBackend`] (plain `vectorcraft-cli mcp`) sends each call to the open window
-//!   while the person lets agents use VectorCraft (its own “Let AI agents use this window”, or the ArtCraft Launcher's
+//!   while the person lets agents use StibniteVector (its own “Let AI agents use this window”, or the Norite Launcher's
 //!   switch with the suite's `AI-MCP` flag), through the connection file
 //!   the window publishes ([`agents::Window`]). While agents may not use it, calls go to a
-//!   [`Headless`] session; while they may but VectorCraft is closed, the closed-app choice of
+//!   [`Headless`] session; while they may but StibniteVector is closed, the closed-app choice of
 //!   Preferences › AI Integrations (or `--when-closed`) starts the app, uses a headless session in
 //!   the agent folders, or answers with an error.
 //! - [`Remote`] talks to a running desktop app through its loopback JSON-lines control channel

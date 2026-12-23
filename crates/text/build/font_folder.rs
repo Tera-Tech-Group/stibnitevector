@@ -13,7 +13,7 @@ use std::path::Path;
 /// Where `build.rs` assembles the folder, under its `OUT_DIR`.
 pub const BUILD_DIR: &str = "font-folder";
 
-/// The folder's name beside the program, and under `share/vectorcraft` and `Resources`.
+/// The folder's name beside the program, and under `share/stibnitevector` and `Resources`.
 pub const NAME: &str = "fonts";
 
 /// The environment variable that names the folder instead.

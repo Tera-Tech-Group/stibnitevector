@@ -10,7 +10,7 @@ use craft::automation::agents::AgentSettings;
 use serde_json::Value;
 
 /// The file in the settings folder: `{"controlPort", "readRoot", "writeRoot", "whenAppClosed",
-/// "allowAgentControl"}`, the framework's `AgentSettings`, and VectorCraft's `"connectAgents"`
+/// "allowAgentControl"}`, the framework's `AgentSettings`, and StibniteVector's `"connectAgents"`
 /// ([`read_agents`]).
 pub const SETTINGS_FILE: &str = "agents.json";
 

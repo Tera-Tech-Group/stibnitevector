@@ -11,9 +11,9 @@ use craft::update::stack_dialogs::{CheckChoice, UpdateCheckDialog, UpdatePromptD
 #[cfg(not(target_arch = "wasm32"))]
 use craft::update::updater::{Action, Status, Updater};
 
-/// Whether this build checks for, downloads and installs VectorCraft's releases itself. A nightly
-/// does not: ArtCraft Launcher manages its updates, and the updater keeps its records, downloads
-/// and logs in the stable app's folders (`%LOCALAPPDATA%\VectorCraft` on Windows), which the
+/// Whether this build checks for, downloads and installs StibniteVector's releases itself. A nightly
+/// does not: Norite Launcher manages its updates, and the updater keeps its records, downloads
+/// and logs in the stable app's folders (`%LOCALAPPDATA%\StibniteVector` on Windows), which the
 /// profile fence refuses.
 #[cfg(not(target_arch = "wasm32"))]
 const fn app_updates_allowed_for(identity: crate::os_window::LaunchIdentity) -> bool {
@@ -650,7 +650,7 @@ mod tests {
         assert!(app.updates_rt.updater().is_some(), "a use builds the updater");
     }
 
-    /// A nightly keeps no updater: its check points at ArtCraft Launcher, and no frame or exit
+    /// A nightly keeps no updater: its check points at Norite Launcher, and no frame or exit
     /// hook starts a check, a download or an install.
     #[test]
     #[cfg(not(target_arch = "wasm32"))]

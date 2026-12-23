@@ -2,7 +2,7 @@
 //! ([`crate::CRAFT_FONTS`]) and the `assets/fonts` faces other than Source Sans 3 Regular, which
 //! desktop builds do not compile in. `build.rs` assembles it in `OUT_DIR/font-folder` and writes
 //! its tables; the packages install it as `fonts` beside the executable (Windows, the macOS CLI
-//! zip), as `Contents/Resources/fonts` (macOS app bundle), or as `share/vectorcraft/fonts` beside
+//! zip), as `Contents/Resources/fonts` (macOS app bundle), or as `share/stibnitevector/fonts` beside
 //! `bin` (Linux and FreeBSD).
 //!
 //! The folder is found once, the first time a face is wanted: `STIBNITEVECTOR_FONTS_DIR` when it is
@@ -265,7 +265,7 @@ fn read_at_most(input: impl std::io::Read, size: u64) -> Option<Vec<u8>> {
 }
 
 /// Where the folder may be, in order: `STIBNITEVECTOR_FONTS_DIR` alone when it is set; else beside the
-/// executable, in the macOS bundle's `Resources`, under `share/vectorcraft` beside `bin`, and the
+/// executable, in the macOS bundle's `Resources`, under `share/stibnitevector` beside `bin`, and the
 /// build's own folder when supplied.
 fn candidates(override_dir: Option<PathBuf>, build_folder: Option<&Path>) -> Vec<PathBuf> {
     if let Some(dir) = override_dir {

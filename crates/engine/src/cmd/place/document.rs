@@ -1,4 +1,4 @@
-//! Placed documents (`file.place` of a VectorCraft document, a PDF, a `.ai` file or an EPS file
+//! Placed documents (`file.place` of a StibniteVector document, a PDF, a `.ai` file or an EPS file
 //! from a file, with `link`): one locked object showing an artboard of the document, a page of the
 //! PDF or the EPS file's art, a [`PlacedDocument`]. An EPS file whose bytes a `.ai` file's editing
 //! data includes opens as one too, read from those bytes.
@@ -32,9 +32,9 @@ use super::super::{EngineError, NodeId, Result, bad};
 
 /// The largest file placed (bytes).
 pub(crate) const MAX_FILE: usize = 256 << 20;
-/// The format ids of VectorCraft documents.
+/// The format ids of StibniteVector documents.
 const NATIVE: [&str; 2] = ["vectorcraft", "template"];
-/// The type a placed VectorCraft document's bytes are stored with (a PDF's: its format's).
+/// The type a placed StibniteVector document's bytes are stored with (a PDF's: its format's).
 const MIME: &str = "application/json";
 /// The type a placed EPS or PostScript file's bytes are stored with.
 pub(crate) const POSTSCRIPT: &str = "application/postscript";
@@ -47,7 +47,7 @@ pub(crate) fn is_postscript_ai_key(key: &str) -> bool {
     key.contains(&format!("{AI_MARK}-"))
 }
 
-/// Is `name` with `bytes` a VectorCraft document?
+/// Is `name` with `bytes` a StibniteVector document?
 pub(crate) fn is_native(name: &str, bytes: &[u8]) -> bool {
     fileio::detect(name, bytes).is_some_and(|f| NATIVE.contains(&f.id))
 }
@@ -116,7 +116,7 @@ fn crop_to(b: PageBox) -> CropTo {
     }
 }
 
-/// An artboard of a VectorCraft document, or a page of a PDF or `.ai` file, read as art to place.
+/// An artboard of a StibniteVector document, or a page of a PDF or `.ai` file, read as art to place.
 pub(crate) struct DocumentArt {
     /// The document, its layers taken: the art's resources.
     pub doc: Document,
@@ -134,7 +134,7 @@ pub(crate) struct DocumentArt {
     pub source_layers: Vec<Arc<Node>>,
 }
 
-/// Artboard `page` (1-based) of the VectorCraft document `name` (`bytes`, read from `path` when
+/// Artboard `page` (1-based) of the StibniteVector document `name` (`bytes`, read from `path` when
 /// there is one, so its linked images are found), clipped to the artboard unless `bounding`; or
 /// page `page` of the PDF or `.ai` file `name`, clipped to its box `page_box` unless `bounding`
 /// ([`super::pdf_art`]); or the art of the EPS or PostScript file `name` ([`is_postscript`]) on
@@ -177,7 +177,7 @@ fn opened_document_art(
         let o = fileio::LoadOptions { crop: crop_to(page_box), ..Default::default() };
         return super::pdf_art(name, (bytes, opened, !linked_pages), base, page as usize, o, bounding, cmd);
     }
-    // A VectorCraft document, or an EPS or PostScript file: the document our EPS files carry, else
+    // A StibniteVector document, or an EPS or PostScript file: the document our EPS files carry, else
     // what its PostScript draws.
     let mut l = fileio::load(name, bytes)?;
     // Its linked images show their files; its placed documents stay as they are, unless their
@@ -318,7 +318,7 @@ fn read_linked_file(path: &str) -> Option<Vec<u8>> {
     (bytes.len() <= MAX_FILE).then_some(bytes)
 }
 
-/// A VectorCraft document, or a PDF or `.ai` file, read for placing linked.
+/// A StibniteVector document, or a PDF or `.ai` file, read for placing linked.
 #[derive(Clone)]
 pub(crate) struct Source {
     /// The file's bytes, with their preview.
@@ -336,7 +336,7 @@ pub(crate) struct Source {
     pub editing_data: bool,
 }
 
-/// The VectorCraft document `name` (`bytes`, from `path` when there is one) read for showing
+/// The StibniteVector document `name` (`bytes`, from `path` when there is one) read for showing
 /// artboard `page`, or the PDF or `.ai` file for showing page `page` clipped to its box
 /// `page_box` (its art's bounds when `bounding`).
 pub(crate) fn source(name: &str, bytes: &[u8], path: Option<&str>, page: u32, bounding: bool, page_box: PageBox, cmd: &str) -> Result<Source> {

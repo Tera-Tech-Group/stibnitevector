@@ -1,4 +1,4 @@
-//! The preview extension's executable (`VectorCraftPreview.appex`): the Space-bar preview of native
+//! The preview extension's executable (`StibniteVectorPreview.appex`): the Space-bar preview of native
 //! files. A stub on systems other than macOS.
 #![forbid(unsafe_code)]
 

@@ -72,7 +72,7 @@ pub(super) fn home(app: &mut VectorcraftApp, ui: &mut Ui, rect: egui::Rect) {
     }
 }
 
-/// VectorCraft's heading for the Home screen's recent files, "Recent Files", over the framework's "Recent". Outside
+/// StibniteVector's heading for the Home screen's recent files, "Recent Files", over the framework's "Recent". Outside
 /// English, a language whose catalog does not translate it keeps the framework's translation.
 // Workaround for craft-libs#4890: once the craft-libs pin includes it, the start screen's `recent_title` heads the
 // list, and this word row is removed.

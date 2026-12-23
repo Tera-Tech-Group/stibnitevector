@@ -1,4 +1,4 @@
-//! The key that marks a plug-in store's `grants.json` as written by VectorCraft. The file carries an
+//! The key that marks a plug-in store's `grants.json` as written by StibniteVector. The file carries an
 //! HMAC-SHA-256 ([RFC 2104](https://www.rfc-editor.org/rfc/rfc2104)) of the grants it holds and of
 //! the plug-in folder it is in, made with a random 32-byte key that the user's key store keeps
 //! ([`GrantKeyStore`]), never a file. A grants file without the MAC of that key for its folder (one
@@ -271,7 +271,7 @@ struct OsGrantKeys {
     /// The connection to the system's key store, once one is made. A failed connection is not
     /// kept, and a kept one is dropped when the key store can't be reached through it or fails
     /// ([`OsGrantKeys::failed`]): the next call connects again, so a key store that starts after
-    /// VectorCraft, or restarts, is used.
+    /// StibniteVector, or restarts, is used.
     store: Mutex<Option<Arc<keyring_core::CredentialStore>>>,
     /// How a connection is made ([`connect`]).
     connect: fn() -> Result<Arc<keyring_core::CredentialStore>, keyring_core::Error>,

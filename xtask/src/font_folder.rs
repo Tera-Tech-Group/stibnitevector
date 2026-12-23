@@ -4,7 +4,7 @@
 //! license beside it as `.txt` (the craft-fonts-build `Embed::serve` that build.rs uses), and the
 //! `assets/fonts` files that `crates/text/build/font_folder.rs` lists in `bundled/`. The program
 //! reads the folder from `fonts` beside the executable, `Contents/Resources/fonts` in a macOS bundle
-//! or `share/vectorcraft/fonts` beside `bin` (`crates/text/src/font_folder.rs`).
+//! or `share/stibnitevector/fonts` beside `bin` (`crates/text/src/font_folder.rs`).
 //!
 //! Without `CRAFT_FONTS_DIR` the folder holds only the `assets/fonts` files. `CRAFT_FONTS_REQUIRED=1`
 //! makes a missing `CRAFT_FONTS_DIR` or a checkout that can't be read an error, as in build.rs.

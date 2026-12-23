@@ -1,4 +1,4 @@
-//! The Learn panel's tutorials, VectorCraft's own short lessons, grouped by skill. The text is
+//! The Learn panel's tutorials, StibniteVector's own short lessons, grouped by skill. The text is
 //! English data: the panel shows it as written in every interface language.
 
 /// One step of a tutorial: what to do, and the tool it chooses or the command it runs, if any.

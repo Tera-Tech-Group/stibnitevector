@@ -701,7 +701,7 @@ fn preprocessor_lines_are_read_as_directives() {
     assert_eq!(
         names,
         [
-            ("target", 1, "vectorcraft"),
+            ("target", 1, "stibnitevector"),
             ("include", 2, "\"lib/a.jsxinc\""),
             ("includepath", 3, "\"~/x;~/y\""),
             ("strict", 4, "on"),

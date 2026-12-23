@@ -372,22 +372,25 @@ pub(crate) fn is_unspaced_script(c: char) -> bool {
     matches!(c.script(), Script::Thai | Script::Lao | Script::Khmer | Script::Myanmar)
 }
 
-/// The byte offsets of `text` where a word of Thai, Lao, Khmer or Myanmar starts or ends: where a
-/// line may break, and where the caret stops word by word, in text without spaces between words.
-/// They come from ICU4X's line segmenter (its dictionaries on the desktop, its far smaller LSTM
-/// models on the web); empty when `text` has none of those scripts. Offsets elsewhere (around
-/// other text) are UAX #14's breaks.
-pub(crate) fn unspaced_word_breaks(text: &str) -> Vec<usize> {
+/// The byte offsets of `text` where a line may break, the start and end of `text` included: UAX
+/// #14's breaks, with the words of Thai, Lao, Khmer and Myanmar text found by ICU4X's line
+/// segmenter (its dictionaries on the desktop, its far smaller LSTM models on the web).
+pub fn line_breaks(text: &str) -> impl Iterator<Item = usize> + '_ {
     #[cfg(not(target_arch = "wasm32"))]
     static SEGMENTER: std::sync::LazyLock<icu_segmenter::LineSegmenterBorrowed<'static>> =
         std::sync::LazyLock::new(|| icu_segmenter::LineSegmenter::new_dictionary(Default::default()));
     #[cfg(target_arch = "wasm32")]
     static SEGMENTER: std::sync::LazyLock<icu_segmenter::LineSegmenterBorrowed<'static>> =
         std::sync::LazyLock::new(|| icu_segmenter::LineSegmenter::new_auto(Default::default()));
-    if !text.chars().any(is_unspaced_script) {
-        return vec![];
-    }
-    SEGMENTER.segment_str(text).collect()
+    SEGMENTER.segment_str(text)
+}
+
+/// The byte offsets of `text` where a word of Thai, Lao, Khmer or Myanmar starts or ends: where a
+/// line may break, and where the caret stops word by word, in text without spaces between words
+/// ([`line_breaks`]); empty when `text` has none of those scripts. Offsets elsewhere (around
+/// other text) are UAX #14's breaks.
+pub(crate) fn unspaced_word_breaks(text: &str) -> Vec<usize> {
+    if text.chars().any(is_unspaced_script) { line_breaks(text).collect() } else { Vec::new() }
 }
 
 /// Mark the glyphs of `sg` (shaped from `text`, which starts at byte `start` of the text the
@@ -523,7 +526,7 @@ pub fn kinsoku_set_from(base: vectorcraft_doc::Kinsoku, name: &str) -> vectorcra
     set
 }
 
-/// Is `a` followed by `b` an inseparable pair that Bunri-Kinshi keeps on one line? VectorCraft's
+/// Is `a` followed by `b` an inseparable pair that Bunri-Kinshi keeps on one line? StibniteVector's
 /// set is the pairs W3C JLREQ lists for its class cl-08 (https://www.w3.org/TR/jlreq/#cl-08): two
 /// em dashes, two horizontal ellipses, two two-dot leaders, and the upper half of a vertical kana
 /// repeat mark (U+3033 or U+3034) followed by its lower half (U+3035). File writers call it to
@@ -560,7 +563,7 @@ pub(crate) fn repeat_scanned() -> usize {
 
 /// Kurikaeshi Moji Shori: the character the repeat mark `mark` stands for after the text `before`
 /// it, or None when `mark` is not a repeat mark or nothing before it fits. `lead` stands before
-/// `before` (the text of a threaded paragraph in the frames before). VectorCraft's rules: the
+/// `before` (the text of a threaded paragraph in the frames before). StibniteVector's rules: the
 /// repeated character is the last one before the mark that is neither a repeat mark, a soft return
 /// (U+2028) nor a combining voicing mark ([`repeat_base`]); 々 repeats a Han ideograph, ゝ and ゞ a
 /// hiragana and ヽ and ヾ a katakana. ゝ and ヽ give the kana without its voicing marks, and ゞ and
@@ -1395,6 +1398,17 @@ fn shapes_alike(a: &CharStyle, b: &CharStyle) -> bool {
 /// variation selectors.
 pub fn drawn_chars(text: &str, digits: Digits) -> impl Iterator<Item = char> + '_ {
     craft::font_catalog::drawable_characters(text, move |c| digits.map(c))
+}
+
+/// The characters one face needs to draw all of `text` in style `st`: those of [`drawn_chars`],
+/// which the layout picks a face by, and the capitals it then draws in that face for All Caps, and
+/// for the lowercase letters of synthesized Small Caps.
+pub fn cased_chars<'a>(text: &'a str, st: &CharStyle) -> impl Iterator<Item = char> + use<'a> {
+    let (all_caps, small_caps) = (st.all_caps, st.small_caps.is_some());
+    drawn_chars(text, st.digits).flat_map(move |c| {
+        let capitals = (all_caps || (small_caps && c.is_lowercase())).then(|| c.to_uppercase());
+        std::iter::once(c).chain(capitals.into_iter().flatten())
+    })
 }
 
 /// Does the face with charmap `map` have a glyph for `c` (any face does when it has no charmap)?

@@ -1,6 +1,6 @@
 //! Opening PSD and PSB files with their layers as layers (`document.open`'s `layers` and
 //! `hiddenLayers`): names, visibility, opacity, blend modes, groups, layer masks, clipped layers
-//! and blend modes VectorCraft lacks merged, 16-bit and PSB files, VectorCraft's own PSD export
+//! and blend modes StibniteVector lacks merged, 16-bit and PSB files, StibniteVector's own PSD export
 //! read back, and damaged files read without a panic. Placing them with their layers as objects
 //! (`file.place`'s `layers` and `hiddenLayers`), and `document.psdInfo`.
 
@@ -513,7 +513,7 @@ fn clipped_layers_merge_into_the_layer_below() {
     }
 }
 
-/// A masked base merged with its clipped layers, then with a layer in a mode VectorCraft lacks,
+/// A masked base merged with its clipped layers, then with a layer in a mode StibniteVector lacks,
 /// still hides what its mask hides.
 #[test]
 fn a_merged_base_keeps_its_mask_in_a_later_merge() {
@@ -648,7 +648,7 @@ fn a_merge_that_cant_be_made_counts_only_itself() {
     );
 }
 
-/// Layers in modes VectorCraft lacks, one after another, merge onto the canvas the first merge made
+/// Layers in modes StibniteVector lacks, one after another, merge onto the canvas the first merge made
 /// without copying it: 300 of them over a 64 × 64 canvas (64 KiB) open within an allowance that a
 /// copy for each would pass. Merges that need a copy of that canvas each, past the allowance, open
 /// the merged image instead.
@@ -990,7 +990,7 @@ fn a_knockout_merge_not_made_leaves_room_to_read_the_layers() {
     assert!(warnings.is_empty(), "{warnings:?}");
 }
 
-/// A hidden knockout in a mode VectorCraft lacks is left out without being drawn, hidden layers
+/// A hidden knockout in a mode StibniteVector lacks is left out without being drawn, hidden layers
 /// asked for: here its pixels are larger than the memory allowed for one image.
 #[test]
 fn a_hidden_knockout_in_a_mode_vectorcraft_lacks_is_left_out_unread() {
@@ -1102,7 +1102,7 @@ fn a_pass_through_group_that_draws_nothing_still_counts_its_unapplied_knockouts(
 /// a layer that stores no pixels and, above it, the next group, with a knockout. The import walks
 /// at most as many layer lists as the file has records, with isolated groups, with groups that
 /// alternate with pass-through ones, with pass-through groups inside the outermost one (whose
-/// knockouts aren't applied), and with a layer in a mode VectorCraft lacks in each (a merge of
+/// knockouts aren't applied), and with a layer in a mode StibniteVector lacks in each (a merge of
 /// nothing, a canvas without pixels).
 #[test]
 fn groups_that_draw_nothing_are_drawn_once_however_deep_they_nest() {
@@ -1324,7 +1324,7 @@ fn an_adjustment_layer_takes_its_opacity_mask_and_blend_mode() {
     let multiply = L { blend: b"mul ", ..adjustment("Invert", b"nvrt", &[]) };
     let (s, _) = open(&file(1, 1, &[layer("Under", [0, 0, 1, 1], [200, 100, 50, 255]), multiply], 8, false, false), json!({}));
     assert_eq!(row_of(&s, &s.doc().unwrap().doc.layers[0]), [[43, 61, 40, 255]]);
-    // In a mode VectorCraft lacks, the warnings name the mode, as for other layers merged for it.
+    // In a mode StibniteVector lacks, the warnings name the mode, as for other layers merged for it.
     let dodge = L { blend: b"lddg", ..adjustment("Invert", b"nvrt", &[]) };
     let (s, r) = open(&file(1, 1, &[layer("Under", [0, 0, 1, 1], [10, 20, 30, 255]), dodge], 8, false, false), json!({}));
     assert_eq!(row_of(&s, &s.doc().unwrap().doc.layers[0]), [[255, 255, 255, 255]], "{r}");
@@ -1490,7 +1490,7 @@ fn an_adjustment_layer_in_a_pass_through_group_changes_what_is_below_the_group()
     let d = &s.doc().unwrap().doc;
     assert_eq!(d.layers.iter().map(|l| name(l)).collect::<Vec<_>>(), ["Under", "Folder"], "{r}");
     assert_eq!(r["warnings"], json!(["2 adjustment layers were not applied"]));
-    // Merged in the group with a layer in a mode VectorCraft lacks, it has nothing to change.
+    // Merged in the group with a layer in a mode StibniteVector lacks, it has nothing to change.
     let inside = [
         layer("Under", [0, 0, 1, 1], [10, 20, 30, 255]),
         group_end(),
@@ -1776,7 +1776,7 @@ fn an_adjustment_mask_counts_the_canvas_it_changes() {
 
 /// An adjustment layer whose mask is too large to read is left out without stopping the clip or the
 /// merge around it: a layer clipped above it still clips to the base, and a layer in a mode
-/// VectorCraft lacks above a pass-through group holding it still merges in its mode.
+/// StibniteVector lacks above a pass-through group holding it still merges in its mode.
 #[test]
 fn an_adjustment_mask_too_large_leaves_the_clip_and_merge_around_it() {
     let cms = |c: [f32; 4]| [c[0], c[1], c[2]];
@@ -2035,7 +2035,7 @@ fn damaged_adjustment_layers_never_panic() {
     }
 }
 
-/// Each blend mode VectorCraft lacks merges with the layer below by its formula, from the public
+/// Each blend mode StibniteVector lacks merges with the layer below by its formula, from the public
 /// descriptions: <https://helpx.adobe.com/photoshop/desktop/repair-retouch/adjust-light-tone/blending-mode-descriptions.html>
 /// (Vivid Light, Pin Light, Hard Mix, Darker and Lighter Color) and
 /// <https://en.wikipedia.org/wiki/Blend_modes> (Linear Burn, Linear Dodge, Linear Light, Subtract,
@@ -2513,7 +2513,7 @@ fn sixteen_bit_cmyk_layers_keep_their_inks() {
     assert_eq!(craft_image_codecs::decode(&blob.bytes).unwrap().data(), expected);
 }
 
-/// VectorCraft's own PSD export opens with the layers it wrote: groups as layers of sublayers,
+/// StibniteVector's own PSD export opens with the layers it wrote: groups as layers of sublayers,
 /// hidden ones hidden, with their opacity and blend mode.
 #[test]
 fn psd_exports_open_with_their_layers() {
@@ -2664,7 +2664,7 @@ fn damaged_layers_never_panic() {
     assert!(opened.as_ref().is_ok_and(Option::is_some), "{:?}", opened.err());
 }
 
-/// A layer in a mode VectorCraft lacks above a pass-through group merges with the group's layers
+/// A layer in a mode StibniteVector lacks above a pass-through group merges with the group's layers
 /// blending onto what is below the group, as they do without the merge.
 #[test]
 fn merges_keep_pass_through_groups_blending_with_what_is_below() {

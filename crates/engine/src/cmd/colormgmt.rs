@@ -875,7 +875,7 @@ impl ProfileQuestion {
                     Policy::Off | Policy::PreserveNumbers => ProfileChoice::Discard,
                 },
             ),
-            // VectorCraft's own rule: Convert to Working Space starts on assigning the working
+            // StibniteVector's own rule: Convert to Working Space starts on assigning the working
             // space, the other policies on leaving the document as it is.
             None => (ProfileIssue::Missing, if policy == Policy::Convert { ProfileChoice::AssignWorking } else { ProfileChoice::Leave }),
         };
@@ -1080,7 +1080,7 @@ impl PasteProfile {
         }
     }
 
-    /// What a model's policy does to pasted colors (VectorCraft's own mapping): Convert to Working
+    /// What a model's policy does to pasted colors (StibniteVector's own mapping): Convert to Working
     /// Space converts them, the other policies keep their numbers.
     pub fn of(policy: Policy) -> Self {
         if policy == Policy::Convert { PasteProfile::Convert } else { PasteProfile::PreserveNumbers }

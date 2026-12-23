@@ -10,7 +10,7 @@
 //! the command, at the help page's default when the script leaves it out, so the document's raster
 //! effects settings do not change the result.
 //!
-//! VectorCraft's own rules, which the help pages do not state:
+//! StibniteVector's own rules, which the help pages do not state:
 //! - `clipBounds` is `[left, top, right, bottom]` in the run's script coordinates, as
 //!   `geometricBounds` gives them; the right edge must be right of the left one and the bottom edge
 //!   below the top one, and the numbers are never swapped.

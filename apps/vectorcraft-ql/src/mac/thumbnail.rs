@@ -20,7 +20,7 @@ use super::{file_path, guarded, ns_error};
 use vectorcraft_quicklook::{Picture, QuickLookError, Result, finder_thumbnail};
 
 define_class!(
-    /// `NSExtensionPrincipalClass` of `VectorCraftThumbnail.appex`.
+    /// `NSExtensionPrincipalClass` of `StibniteVectorThumbnail.appex`.
     // SAFETY: The listed class and ancestor match the framework hierarchy.
     #[unsafe(super(QLThumbnailProvider, NSObject))]
     #[name = "VCThumbnailProvider"]

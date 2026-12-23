@@ -135,8 +135,8 @@ fn remove_option_changes(value: &mut Value, changes: &Value) {
 pub(super) const AGENTS_KEY: &str = "integrations";
 
 /// Preferences › AI Integrations: the framework's Agents page over the agent settings in the draft. With the suite's
-/// `AI-MCP` flag the ArtCraft Launcher's switch decides and the page shows the link, the folders and the closed-app
-/// choice. Without it, Let AI agents use this window ([`crate::agents::CONNECT_AGENTS`], VectorCraft's own consent)
+/// `AI-MCP` flag the Norite Launcher's switch decides and the page shows the link, the folders and the closed-app
+/// choice. Without it, Let AI agents use this window ([`crate::agents::CONNECT_AGENTS`], StibniteVector's own consent)
 /// comes first, under a line that says what it does, then the page's Allow Agent Control (a veto either way) and
 /// Control Port. A pass driven by the agent link or the control channel (a simulated click or key) changes none of
 /// them: an agent can't grant itself access. Returns whether the draft changed.
@@ -281,6 +281,8 @@ impl Live<'_> {
             "animatedZoom" => self.bool_of("gpuPerformance"),
             // Draws the samples that Enable in-menu font previews shows.
             "fontSamplesOnWhite" => self.bool_of("fontPreview"),
+            // Warichu Settings is in the Character panel menu only with the East Asian options.
+            "warichuPreview" => self.bool_of("showEastAsianOptions"),
             "keyHoldDelay" => self.bool_of("holdShortcuts"),
             // Automatic Render Threads holds -1 while it is on. The web version always draws without worker threads.
             "renderThreads" => !cfg!(target_arch = "wasm32") && !self.threads_automatic(),
@@ -292,6 +294,8 @@ impl Live<'_> {
             // The Classic colour scheme has its own accent.
             "uiAccent" => crate::theme::Scheme::parse(self.text_of("uiColorScheme")).unwrap_or_default() == crate::theme::Scheme::Modern,
             "editOriginal" => !self.bool_of("editOriginalSystemDefaults"),
+            // The interval of Save Changes to File Automatically.
+            "saveToFileInterval" => self.bool_of("saveToFileAutomatically"),
             _ => true,
         }
     }
@@ -307,6 +311,8 @@ impl Live<'_> {
             // The macOS menu bar is the system's, and Alt (Option) does not reach it.
             "altSelectsMenuBar" => !cfg!(target_os = "macos"),
             "monitorProfileDisplay" | "lowLatencyDrawing" => !cfg!(target_arch = "wasm32"),
+            // The web saves by downloading: it makes no automatic saves.
+            "saveToFileAutomatically" | "saveToFileInterval" => !cfg!(target_arch = "wasm32"),
             // Without the condensed tab-title face (web builds, builds without craft-fonts) tab titles already draw in
             // the label's semibold face.
             "regularWidthTabTitles" => vectorcraft_text::craft_fonts::has_tab_title_face(),
@@ -331,7 +337,7 @@ impl Live<'_> {
                     notes.push(applies_at_start());
                 }
                 // Where the desktop draws the frame, its title bar stays with this option on or off until
-                // VectorCraft Title Bar on Every Desktop is turned on.
+                // StibniteVector Title Bar on Every Desktop is turned on.
                 if APP_TITLE_BAR_SHOWN && self.app.desktop_keeps_frame && !from_env && !self.bool_of("appTitleBar") {
                     notes.push(
                         tl!(

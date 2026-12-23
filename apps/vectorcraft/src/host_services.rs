@@ -261,11 +261,10 @@ impl egui::plugin::Plugin for WindowsClipboardRouting {
                 },
             )
         });
+        vectorcraft_ui_egui::VectorcraftApp::remember_routed_value_input(ctx, raw);
         if let Some(offer) = offer {
             let time = raw.time.unwrap_or_else(|| ctx.input_for(raw.viewport_id, |input| input.time + f64::from(raw.predicted_dt)));
-            vectorcraft_ui_egui::sysclip::remember_shortcut_offer(ctx, time, move |_, ours| {
-                clipboard::prepare_shortcut_paste(Arc::clone(&offer), ours, true)
-            });
+            vectorcraft_ui_egui::sysclip::remember_shortcut_offer(ctx, time, move |_| clipboard::prepare_shortcut_paste(Arc::clone(&offer), true));
         }
     }
 }
@@ -537,10 +536,9 @@ fn canvas_paste_key(bindings: &[craft::keymap::Binding], layout: &craft::keymap:
     let platform = Platform::Windows;
     matches!(event, egui::Event::Key { pressed: true, .. })
         && KeyInput::from_egui(event, platform).is_some_and(|input| {
-            bindings.iter().any(|binding| {
-                let chord = &binding.trigger.chord;
-                layout.matches(chord, &input, platform)
-                    || (input.mods.shift && chord.mods.shift && layout.matches(chord, &input.with_shift_needed(false), platform))
+            bindings.iter().filter_map(|binding| binding.trigger.chord()).any(|chord| {
+                layout.matches(&chord, &input, platform)
+                    || (input.mods.shift && chord.mods.shift && layout.matches(&chord, &input.with_shift_needed(false), platform))
             })
         })
 }
@@ -867,8 +865,6 @@ pub(crate) fn services(window: Parent) -> Services {
         clipboard: Some(Box::new(vectorcraft_ui_egui::hang_beacon::Marked(clipboard::system_clipboard(window)))),
         #[cfg(windows)]
         clipboard_read_later: Some(Box::new(clipboard::prepare_paste)),
-        #[cfg(windows)]
-        clipboard_written_sequence: Some(clipboard::written_sequence),
         #[cfg(target_os = "macos")]
         clipboard_changes: Some(Box::new(clipboard::change_count)),
         // Linux checks whether Paste has something to take on a background thread: an X11 clipboard
@@ -1040,7 +1036,7 @@ pub(crate) fn photocraft_candidates(home: Option<&std::path::Path>, path_var: Op
     on_path
 }
 
-/// Windows: PhotoCraft's installer puts it in `ArtCraft\PhotoCraft` under a folder of
+/// Windows: PhotoCraft's installer puts it in `Norite\PhotoCraft` under a folder of
 /// `program_folders` (for the current user `%LOCALAPPDATA%\Programs`, for everyone Program Files)
 /// and registers its path under App Paths, which also covers a folder chosen in setup. So: the
 /// `registered` paths first, then those folders, then `on_path`.
@@ -1099,7 +1095,7 @@ fn registry_default_path(hive: windows::Win32::System::Registry::HKEY, subkey: &
 }
 
 /// The path in a registry string value read as UTF-16, up to its first NUL, without surrounding
-/// spaces or quotes, like `C:\Program Files\ArtCraft\PhotoCraft\photocraft.exe`.
+/// spaces or quotes, like `C:\Program Files\Norite\PhotoCraft\photocraft.exe`.
 #[cfg_attr(not(any(windows, test)), allow(dead_code))]
 pub(crate) fn registered_path(value: &[u16]) -> Option<std::path::PathBuf> {
     let end = value.iter().position(|&c| c == 0).unwrap_or(value.len());
@@ -1225,7 +1221,7 @@ mod open_with_tests {
         let registered = vec![PathBuf::from("D:/Tools/PhotoCraft/photocraft.exe")];
         let folders = [PathBuf::from("C:/Users/me/AppData/Local/Programs"), PathBuf::from("C:/Program Files"), PathBuf::from("C:/Program Files")];
         let on_path = vec![PathBuf::from("C:/bin/photocraft.exe")];
-        let exe = |f: &str| PathBuf::from(f).join("ArtCraft").join("PhotoCraft").join("photocraft.exe");
+        let exe = |f: &str| PathBuf::from(f).join("Norite").join("PhotoCraft").join("photocraft.exe");
         assert_eq!(
             windows_candidates(registered, &folders, on_path),
             [
@@ -1243,8 +1239,8 @@ mod open_with_tests {
     fn the_registered_path_is_read_from_the_utf16_value() {
         let wide = |s: &str| s.encode_utf16().chain([0, 0]).collect::<Vec<u16>>();
         assert_eq!(
-            registered_path(&wide(r"C:\Program Files\ArtCraft\PhotoCraft\photocraft.exe")),
-            Some(std::path::PathBuf::from(r"C:\Program Files\ArtCraft\PhotoCraft\photocraft.exe"))
+            registered_path(&wide(r"C:\Program Files\Norite\PhotoCraft\photocraft.exe")),
+            Some(std::path::PathBuf::from(r"C:\Program Files\Norite\PhotoCraft\photocraft.exe"))
         );
         assert_eq!(
             registered_path(&wide(" \"C:\\Prögram Fïles\\Тест\\写真\\photocraft.exe\" ")),

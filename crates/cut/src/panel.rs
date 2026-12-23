@@ -3,7 +3,7 @@
 //!
 //! A query is sent once what arrived before it has been dropped, and its reply must end with a LF.
 //! A timeout or [`gcc::MAX_REPLY_LEN`] bytes without a LF rejects the reply. These are
-//! VectorCraft's own rules; none has been tried on a cutter.
+//! StibniteVector's own rules; none has been tried on a cutter.
 
 use std::io;
 

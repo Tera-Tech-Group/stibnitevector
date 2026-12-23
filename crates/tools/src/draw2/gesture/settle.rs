@@ -8,7 +8,7 @@
 use craft_geom::Point;
 
 /// The shortest stretch each end is drawn straight over, in screen pixels, and the longest it
-/// grows to with the Fidelity ([`END_PER_FIDELITY`]). VectorCraft's own values, as are the others
+/// grows to with the Fidelity ([`END_PER_FIDELITY`]). StibniteVector's own values, as are the others
 /// here.
 const END_PX: (f64, f64) = (8.0, 16.0);
 /// How many Fidelities long that stretch is.

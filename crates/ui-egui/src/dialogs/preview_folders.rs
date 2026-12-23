@@ -42,7 +42,7 @@ pub(super) fn remove_preview_folder(dir: &str) {
 }
 
 /// A new folder for a Save for Web browser preview in the temporary folder `tmp`
-/// ([`preview_folder_under`] with `VectorCraft Save for Web`).
+/// ([`preview_folder_under`] with `StibniteVector Save for Web`).
 #[cfg(all(test, not(target_arch = "wasm32")))]
 pub(super) fn preview_folder_in(tmp: &std::path::Path, keep: std::time::Duration) -> Result<String, String> {
     preview_folder_under(tmp, ROOT, keep)

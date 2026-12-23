@@ -327,7 +327,7 @@ fn restored_svg_root_sizing_survives_reopen_save_and_revert() {
 #[test]
 fn damaged_svg_editing_data_does_not_set_restored_root_sizing() {
     let text = br#"<svg xmlns="http://www.w3.org/2000/svg" width="96" height="48pt">
-        <metadata><vc:document xmlns:vc="urn:stibnitevector:editing">YnJva2Vu</vc:document></metadata>
+        <metadata><vc:document xmlns:vc="urn:vectorcraft:editing">YnJva2Vu</vc:document></metadata>
         <rect width="96" height="48"/></svg>"#;
     let mut session = Session::new();
     let result = session.execute("document.open", &json!({"name": "damaged.svg", "dataBase64": vectorcraft_format::base64_encode(text)})).unwrap();
