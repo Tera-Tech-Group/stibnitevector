@@ -14,8 +14,8 @@
 
     <Icon Id="VectorcraftIcon.ico" SourceFile="$(var.IconPath)" />
     <Property Id="ARPPRODUCTICON" Value="VectorcraftIcon.ico" />
-    <Property Id="ARPURLINFOABOUT" Value="https://norite.studio/apps/vectorcraft" />
-    <Property Id="ARPURLUPDATEINFO" Value="https://norite.studio/apps/vectorcraft" />
+    <Property Id="ARPURLINFOABOUT" Value="https://norite.studio/stibnitevector" />
+    <Property Id="ARPURLUPDATEINFO" Value="https://norite.studio/stibnitevector" />
     <Property Id="ARPHELPLINK" Value="https://norite.studio/stibnitevector" />
 
     <StandardDirectory Id="ProgramFiles6432Folder">
